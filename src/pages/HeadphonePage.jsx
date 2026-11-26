@@ -210,7 +210,13 @@ export default function HeadphonePage() {
               exploded: isExploded,
               xray: isXray,
               showHotspots: showHotspots,
+              focusTarget: focusTarget,
             });
+            setTimeout(() => {
+              if (riveInstance) {
+                riveInstance.resizeDrawingSurfaceToCanvas();
+              }
+            }, 100);
           }
           setIsLoaded(true);
           setHasError(false);
@@ -476,404 +482,454 @@ export default function HeadphonePage() {
             </div>
           </div>
 
-          {/* Main Visual Display */}
-          <div
-            style={{
-              position: 'relative',
-              width: '100%',
-              aspectRatio: '1200 / 720',
-              background: '#0D0E12',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              overflow: 'hidden',
-            }}
-          >
-            {/* Loading / Fallback Image Overlay */}
-            {!isLoaded && (
-              <div
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  background: '#0D0E12',
-                  zIndex: 2,
-                }}
-              >
-                <div
-                  style={{
-                    padding: '12px 24px',
-                    borderRadius: '12px',
-                    background: 'rgba(15, 17, 23, 0.9)',
-                    border: '1px solid rgba(201, 168, 106, 0.3)',
-                    color: '#C9A86A',
-                    fontSize: '13px',
-                    fontWeight: 600,
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
-                  }}
-                >
-                  <Rotate3d size={16} className="animate-spin" />
-                  <span>Loading Rive 3D Engine & Mesh…</span>
-                </div>
-              </div>
-            )}
-
-            {/* Interactive Rive Canvas */}
-            <canvas
-              ref={canvasRef}
-              width={2400}
-              height={1440}
-              style={{
-                width: '100%',
-                height: '100%',
-                display: 'block',
-                cursor: 'grab',
-                touchAction: 'none',
-              }}
-            />
-
-            {/* Active Camera Target & Zoom Pill */}
-            {focusTarget > 0 && (
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '20px',
-                  left: '24px',
-                  background: 'rgba(15, 17, 23, 0.92)',
-                  backdropFilter: 'blur(12px)',
-                  padding: '8px 14px',
-                  borderRadius: '10px',
-                  border: '1px solid rgba(201, 168, 106, 0.5)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  fontSize: '12px',
-                  color: '#FFFFFF',
-                  zIndex: 3,
-                  boxShadow: '0 8px 30px rgba(0,0,0,0.6)',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Crosshair size={14} color="#C9A86A" />
-                  <span>
-                    <strong>ZOOM LOCKED:</strong> {FOCUS_TARGETS[focusTarget].label.toUpperCase()} (2.5×)
-                  </span>
-                </div>
-                <button
-                  onClick={() => handleFocusChange(0)}
-                  style={{
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    color: '#C9A86A',
-                    padding: '3px 10px',
-                    borderRadius: '6px',
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    transition: 'all 0.15s',
-                  }}
-                >
-                  Reset View
-                </button>
-              </div>
-            )}
-
-            {/* Floating Interaction Hint Overlay */}
+          {/* Main Split Studio Grid: Left 3D Canvas + Right Interactive Panel */}
+          <div className="headphone-studio-grid">
+            {/* Left Column: 3D Stage & Interactive Canvas */}
             <div
               style={{
-                position: 'absolute',
-                bottom: '20px',
-                left: '24px',
-                background: 'rgba(15, 17, 23, 0.85)',
-                backdropFilter: 'blur(12px)',
-                padding: '8px 16px',
-                borderRadius: '8px',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                position: 'relative',
+                background: '#0D0E12',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
-                fontSize: '12px',
-                color: '#B0B5C4',
-                pointerEvents: 'none',
-                zIndex: 3,
+                justifyContent: 'center',
+                minHeight: '600px',
+                borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+                overflow: 'hidden',
               }}
             >
-              <Rotate3d size={13} color="#C9A86A" />
-              <span>Click & Drag to Orbit 3D · Interactive Physics & Momentum</span>
-            </div>
-          </div>
-
-          {/* Interactive Web Controls Panel */}
-          <div
-            style={{
-              padding: '24px 28px',
-              background: '#101218',
-              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: '24px',
-            }}
-          >
-            {/* Control 1: Live Laser Engraving Customizer */}
-            <div style={{ background: '#161822', padding: '18px 20px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#C9A86A', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '10px' }}>
-                <Type size={15} />
-                <span>Custom 3D Laser Engraving</span>
-              </div>
-              <div style={{ position: 'relative', marginBottom: '10px' }}>
-                <input
-                  type="text"
-                  maxLength={10}
-                  value={engravingText}
-                  onFocus={() => handleFocusChange(1)}
-                  onChange={(e) => handleEngravingChange(e.target.value, true)}
-                  placeholder="Type name (e.g. VICTOR)..."
+              {/* Loading / Fallback Image Overlay */}
+              {!isLoaded && (
+                <div
                   style={{
-                    width: '100%',
-                    boxSizing: 'border-box',
-                    padding: '10px 14px',
-                    borderRadius: '8px',
-                    background: '#0D0E14',
-                    border: focusTarget === 1 ? '1px solid #C9A86A' : '1px solid rgba(201, 168, 106, 0.35)',
-                    boxShadow: focusTarget === 1 ? '0 0 12px rgba(201, 168, 106, 0.2)' : 'none',
-                    color: '#FFFFFF',
-                    fontSize: '14px',
-                    fontWeight: 600,
-                    letterSpacing: '1px',
-                    outline: 'none',
-                    transition: 'all 0.2s',
+                    position: 'absolute',
+                    inset: 0,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    background: '#0D0E12',
+                    zIndex: 2,
                   }}
-                />
-              </div>
-              {/* Monogram Preset Chips */}
-              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                {['VICTOR', 'AURA PRO', 'STUDIO 01', 'ALEX', 'JOHNNY'].map((preset) => (
-                  <button
-                    key={preset}
-                    onClick={() => handleEngravingChange(preset, true)}
+                >
+                  <div
                     style={{
-                      padding: '4px 10px',
-                      borderRadius: '6px',
-                      border: engravingText === preset ? '1px solid #C9A86A' : '1px solid rgba(255, 255, 255, 0.1)',
-                      background: engravingText === preset ? 'rgba(201, 168, 106, 0.2)' : 'rgba(255, 255, 255, 0.04)',
-                      color: engravingText === preset ? '#C9A86A' : '#8E94A4',
-                      fontSize: '11px',
+                      padding: '12px 24px',
+                      borderRadius: '12px',
+                      background: 'rgba(15, 17, 23, 0.9)',
+                      border: '1px solid rgba(201, 168, 106, 0.3)',
+                      color: '#C9A86A',
+                      fontSize: '13px',
                       fontWeight: 600,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '10px',
+                      boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
+                    }}
+                  >
+                    <Rotate3d size={16} className="animate-spin" />
+                    <span>Loading Rive 3D Engine & Mesh…</span>
+                  </div>
+                </div>
+              )}
+
+              {/* Interactive Rive Canvas */}
+              <canvas
+                ref={canvasRef}
+                width={2400}
+                height={1440}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  display: 'block',
+                  cursor: 'grab',
+                  touchAction: 'none',
+                }}
+              />
+
+              {/* Active Camera Target & Zoom Pill */}
+              {focusTarget > 0 && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: '20px',
+                    left: '24px',
+                    background: 'rgba(15, 17, 23, 0.92)',
+                    backdropFilter: 'blur(12px)',
+                    padding: '8px 14px',
+                    borderRadius: '10px',
+                    border: '1px solid rgba(201, 168, 106, 0.5)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    fontSize: '12px',
+                    color: '#FFFFFF',
+                    zIndex: 3,
+                    boxShadow: '0 8px 30px rgba(0,0,0,0.6)',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Crosshair size={14} color="#C9A86A" />
+                    <span>
+                      <strong>ZOOM LOCKED:</strong> {FOCUS_TARGETS[focusTarget].label.toUpperCase()} (2.5×)
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => handleFocusChange(0)}
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.1)',
+                      border: '1px solid rgba(255, 255, 255, 0.2)',
+                      color: '#C9A86A',
+                      padding: '3px 10px',
+                      borderRadius: '6px',
+                      fontSize: '11px',
+                      fontWeight: 700,
                       cursor: 'pointer',
                       transition: 'all 0.15s',
                     }}
                   >
-                    {preset}
+                    Reset View
                   </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Control 2: Colorway Selector */}
-            <div style={{ background: '#161822', padding: '18px 20px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#C9A86A', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '12px' }}>
-                <Palette size={15} />
-                <span>Colourway Finishes</span>
-              </div>
-              <div style={{ display: 'flex', gap: '12px' }}>
-                {COLORWAYS.map((c) => {
-                  const isSelected = activeColorway === c.id;
-                  return (
-                    <button
-                      key={c.id}
-                      onClick={() => handleColorChange(c.id)}
-                      style={{
-                        flex: 1,
-                        padding: '10px 8px',
-                        borderRadius: '10px',
-                        border: isSelected ? `2px solid ${c.accent}` : '1px solid rgba(255, 255, 255, 0.08)',
-                        background: isSelected ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.2)',
-                        cursor: 'pointer',
-                        textAlign: 'center',
-                        transition: 'all 0.2s',
-                        outline: 'none',
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: '26px',
-                          height: '26px',
-                          borderRadius: '50%',
-                          background: c.base,
-                          border: `3px solid ${c.accent}`,
-                          margin: '0 auto 6px',
-                          boxShadow: isSelected ? `0 0 12px ${c.accent}80` : 'none',
-                        }}
-                      />
-                      <div style={{ fontSize: '11px', fontWeight: 600, color: isSelected ? '#FFFFFF' : '#8E94A4' }}>
-                        {c.name.split(' ')[1]}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Control 3: Lighting Environment Rig */}
-            <div style={{ background: '#161822', padding: '18px 20px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#C9A86A', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '12px' }}>
-                <Lightbulb size={15} />
-                <span>Studio Lighting Presets</span>
-              </div>
-              <div style={{ display: 'flex', gap: '8px' }}>
-                {LIGHT_PRESETS.map((preset) => {
-                  const isSelected = activeLight === preset.id;
-                  const Icon = preset.icon;
-                  return (
-                    <button
-                      key={preset.id}
-                      onClick={() => handleLightChange(preset.id)}
-                      style={{
-                        flex: 1,
-                        padding: '10px 6px',
-                        borderRadius: '8px',
-                        border: isSelected ? `1px solid ${preset.color}` : '1px solid rgba(255, 255, 255, 0.08)',
-                        background: isSelected ? `${preset.color}20` : 'rgba(0, 0, 0, 0.2)',
-                        color: isSelected ? preset.color : '#8E94A4',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        gap: '6px',
-                        transition: 'all 0.2s',
-                        outline: 'none',
-                      }}
-                    >
-                      <Icon size={16} />
-                      <span style={{ fontSize: '11px', fontWeight: 600 }}>{preset.label.split(' ')[0]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Control 4: Mechanical & Acoustic View Toggles */}
-            <div style={{ background: '#161822', padding: '18px 20px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#C9A86A', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '12px' }}>
-                <Layers size={15} />
-                <span>Mechanical & Blueprint Modes</span>
-              </div>
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <button
-                  onClick={handleToggleExploded}
-                  style={{
-                    flex: 1,
-                    padding: '10px 8px',
-                    borderRadius: '8px',
-                    border: isExploded ? '1px solid #C9A86A' : '1px solid rgba(255, 255, 255, 0.08)',
-                    background: isExploded ? 'rgba(201, 168, 106, 0.2)' : 'rgba(0, 0, 0, 0.2)',
-                    color: isExploded ? '#C9A86A' : '#8E94A4',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    transition: 'all 0.2s',
-                  }}
-                >
-                  Exploded 3D
-                </button>
-                <button
-                  onClick={handleToggleXray}
-                  style={{
-                    flex: 1,
-                    padding: '10px 8px',
-                    borderRadius: '8px',
-                    border: isXray ? '1px solid #00E5FF' : '1px solid rgba(255, 255, 255, 0.08)',
-                    background: isXray ? 'rgba(0, 229, 255, 0.2)' : 'rgba(0, 0, 0, 0.2)',
-                    color: isXray ? '#00E5FF' : '#8E94A4',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    transition: 'all 0.2s',
-                  }}
-                >
-                  X-Ray Blueprint
-                </button>
-                <button
-                  onClick={handleToggleHotspots}
-                  style={{
-                    flex: 1,
-                    padding: '10px 8px',
-                    borderRadius: '8px',
-                    border: showHotspots ? '1px solid #4A90E2' : '1px solid rgba(255, 255, 255, 0.08)',
-                    background: showHotspots ? 'rgba(74, 144, 226, 0.2)' : 'rgba(0, 0, 0, 0.2)',
-                    color: showHotspots ? '#4A90E2' : '#8E94A4',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    transition: 'all 0.2s',
-                  }}
-                >
-                  3D Pins
-                </button>
-              </div>
-            </div>
-
-            {/* Control 5: 3D Camera Target & Macro Zoom */}
-            <div style={{ background: '#161822', padding: '18px 20px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#C9A86A', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                  <Crosshair size={15} />
-                  <span>3D Camera Macro Zoom</span>
                 </div>
-                {focusTarget > 0 && (
-                  <button
-                    onClick={() => handleFocusChange(0)}
+              )}
+
+              {/* Floating Interaction Hint Overlay */}
+              <div
+                style={{
+                  position: 'absolute',
+                  bottom: '20px',
+                  left: '24px',
+                  background: 'rgba(15, 17, 23, 0.85)',
+                  backdropFilter: 'blur(12px)',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  fontSize: '12px',
+                  color: '#B0B5C4',
+                  pointerEvents: 'none',
+                  zIndex: 3,
+                }}
+              >
+                <Rotate3d size={13} color="#C9A86A" />
+                <span>Drag to Orbit 3D · 60 FPS Luau Physics & Inertia</span>
+              </div>
+            </div>
+
+            {/* Right Column: Settings & Customizer Panel */}
+            <div
+              style={{
+                background: '#15171D',
+                display: 'flex',
+                flexDirection: 'column',
+                maxHeight: '740px',
+                overflowY: 'auto',
+                padding: '24px 24px',
+                gap: '20px',
+              }}
+              className="custom-scrollbar"
+            >
+              {/* Product Header & Specs */}
+              <div style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '16px' }}>
+                <div style={{ color: '#C9A86A', fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '4px' }}>
+                  AURA AUDIO · WIRELESS
+                </div>
+                <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#FFFFFF', margin: '0 0 4px', letterSpacing: '-0.5px' }}>
+                  Aura Pro X
+                </h2>
+                <div style={{ fontSize: '13px', fontWeight: 600, color: selectedColor.accent, marginBottom: '12px' }}>
+                  {selectedColor.name} · {selectedColor.subtitle}
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', fontSize: '11px', color: '#8E94A4' }}>
+                  <div><strong style={{ color: '#E0E3EC' }}>MATERIAL:</strong> Aluminum</div>
+                  <div><strong style={{ color: '#E0E3EC' }}>BATTERY:</strong> 40 h reserve</div>
+                  <div><strong style={{ color: '#E0E3EC' }}>DRIVER:</strong> 40 mm Beryllium</div>
+                  <div><strong style={{ color: '#E0E3EC' }}>THD:</strong> &lt; 0.08% Audiophile</div>
+                </div>
+              </div>
+
+              {/* Setting 1: Colourway Selector */}
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#C9A86A', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>
+                    <Palette size={14} />
+                    <span>Colourway Finish</span>
+                  </div>
+                  <span style={{ fontSize: '11px', color: '#8E94A4' }}>Tap to Swap</span>
+                </div>
+                <div style={{ display: 'flex', gap: '10px' }}>
+                  {COLORWAYS.map((c) => {
+                    const isSelected = activeColorway === c.id;
+                    return (
+                      <button
+                        key={c.id}
+                        onClick={() => handleColorChange(c.id)}
+                        style={{
+                          flex: 1,
+                          padding: '10px 6px',
+                          borderRadius: '10px',
+                          border: isSelected ? `2px solid ${c.accent}` : '1px solid rgba(255, 255, 255, 0.08)',
+                          background: isSelected ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.25)',
+                          cursor: 'pointer',
+                          textAlign: 'center',
+                          transition: 'all 0.2s',
+                          outline: 'none',
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: '24px',
+                            height: '24px',
+                            borderRadius: '50%',
+                            background: c.base,
+                            border: `3px solid ${c.accent}`,
+                            margin: '0 auto 6px',
+                            boxShadow: isSelected ? `0 0 12px ${c.accent}80` : 'none',
+                          }}
+                        />
+                        <div style={{ fontSize: '11px', fontWeight: 600, color: isSelected ? '#FFFFFF' : '#8E94A4' }}>
+                          {c.name.split(' ')[1]}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Setting 2: Live Laser Engraving Customizer */}
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#C9A86A', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>
+                    <Type size={14} />
+                    <span>Laser Monogram</span>
+                  </div>
+                  <span style={{ fontSize: '10px', color: '#C9A86A', fontWeight: 600 }}>Auto-Zooms to Disc</span>
+                </div>
+                <div style={{ position: 'relative', marginBottom: '8px' }}>
+                  <input
+                    type="text"
+                    maxLength={10}
+                    value={engravingText}
+                    onFocus={() => handleFocusChange(1)}
+                    onChange={(e) => handleEngravingChange(e.target.value, true)}
+                    placeholder="Type name (e.g. VICTOR)..."
                     style={{
-                      background: 'transparent',
-                      border: 'none',
-                      color: '#C9A86A',
+                      width: '100%',
+                      boxSizing: 'border-box',
+                      padding: '10px 14px',
+                      borderRadius: '8px',
+                      background: '#0D0E14',
+                      border: focusTarget === 1 ? '1px solid #C9A86A' : '1px solid rgba(201, 168, 106, 0.35)',
+                      boxShadow: focusTarget === 1 ? '0 0 12px rgba(201, 168, 106, 0.2)' : 'none',
+                      color: '#FFFFFF',
+                      fontSize: '13px',
+                      fontWeight: 600,
+                      letterSpacing: '1px',
+                      outline: 'none',
+                      transition: 'all 0.2s',
+                    }}
+                  />
+                </div>
+                {/* Monogram Preset Chips */}
+                <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
+                  {['VICTOR', 'AURA PRO', 'STUDIO 01', 'ALEX', 'JOHNNY'].map((preset) => (
+                    <button
+                      key={preset}
+                      onClick={() => handleEngravingChange(preset, true)}
+                      style={{
+                        padding: '4px 9px',
+                        borderRadius: '6px',
+                        border: engravingText === preset ? '1px solid #C9A86A' : '1px solid rgba(255, 255, 255, 0.1)',
+                        background: engravingText === preset ? 'rgba(201, 168, 106, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                        color: engravingText === preset ? '#C9A86A' : '#8E94A4',
+                        fontSize: '10px',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        transition: 'all 0.15s',
+                      }}
+                    >
+                      {preset}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Setting 3: 3D Camera Macro Zoom & Inspection */}
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#C9A86A', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>
+                    <Crosshair size={14} />
+                    <span>Camera Focus & Macro Zoom</span>
+                  </div>
+                  {focusTarget > 0 && (
+                    <button
+                      onClick={() => handleFocusChange(0)}
+                      style={{
+                        background: 'transparent',
+                        border: 'none',
+                        color: '#C9A86A',
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        textDecoration: 'underline',
+                      }}
+                    >
+                      Reset Zoom
+                    </button>
+                  )}
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '6px' }}>
+                  {FOCUS_TARGETS.map((t) => {
+                    const isTarget = focusTarget === t.id;
+                    const Icon = t.icon;
+                    return (
+                      <button
+                        key={t.id}
+                        onClick={() => handleFocusChange(t.id)}
+                        style={{
+                          padding: '8px 10px',
+                          borderRadius: '8px',
+                          border: isTarget ? '1px solid #C9A86A' : '1px solid rgba(255, 255, 255, 0.08)',
+                          background: isTarget ? 'rgba(201, 168, 106, 0.18)' : 'rgba(0, 0, 0, 0.25)',
+                          color: isTarget ? '#C9A86A' : '#8E94A4',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          fontSize: '11px',
+                          fontWeight: 600,
+                          transition: 'all 0.15s',
+                          textAlign: 'left',
+                        }}
+                      >
+                        <Icon size={13} />
+                        <span style={{ color: isTarget ? '#FFFFFF' : '#8E94A4' }}>{t.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Setting 4: Lighting Rig Presets */}
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#C9A86A', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
+                  <Lightbulb size={14} />
+                  <span>Lighting Rig & Environment</span>
+                </div>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  {LIGHT_PRESETS.map((preset) => {
+                    const isSelected = activeLight === preset.id;
+                    const Icon = preset.icon;
+                    return (
+                      <button
+                        key={preset.id}
+                        onClick={() => handleLightChange(preset.id)}
+                        style={{
+                          flex: 1,
+                          padding: '8px 6px',
+                          borderRadius: '8px',
+                          border: isSelected ? `1px solid ${preset.color}` : '1px solid rgba(255, 255, 255, 0.08)',
+                          background: isSelected ? `${preset.color}20` : 'rgba(0, 0, 0, 0.25)',
+                          color: isSelected ? preset.color : '#8E94A4',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          gap: '5px',
+                          transition: 'all 0.2s',
+                          outline: 'none',
+                        }}
+                      >
+                        <Icon size={15} />
+                        <span style={{ fontSize: '10px', fontWeight: 600 }}>{preset.label.split(' ')[0]}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Setting 5: View Modes & Kinematics */}
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#C9A86A', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
+                  <Layers size={14} />
+                  <span>Mechanical & Blueprint</span>
+                </div>
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  <button
+                    onClick={handleToggleExploded}
+                    style={{
+                      flex: 1,
+                      padding: '9px 6px',
+                      borderRadius: '8px',
+                      border: isExploded ? '1px solid #C9A86A' : '1px solid rgba(255, 255, 255, 0.08)',
+                      background: isExploded ? 'rgba(201, 168, 106, 0.2)' : 'rgba(0, 0, 0, 0.25)',
+                      color: isExploded ? '#C9A86A' : '#8E94A4',
                       fontSize: '11px',
                       fontWeight: 600,
                       cursor: 'pointer',
-                      textDecoration: 'underline',
+                      transition: 'all 0.2s',
                     }}
                   >
-                    Reset Zoom
+                    Exploded 3D
                   </button>
-                )}
+                  <button
+                    onClick={handleToggleXray}
+                    style={{
+                      flex: 1,
+                      padding: '9px 6px',
+                      borderRadius: '8px',
+                      border: isXray ? '1px solid #00E5FF' : '1px solid rgba(255, 255, 255, 0.08)',
+                      background: isXray ? 'rgba(0, 229, 255, 0.2)' : 'rgba(0, 0, 0, 0.25)',
+                      color: isXray ? '#00E5FF' : '#8E94A4',
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      transition: 'all 0.2s',
+                    }}
+                  >
+                    X-Ray Core
+                  </button>
+                  <button
+                    onClick={handleToggleHotspots}
+                    style={{
+                      flex: 1,
+                      padding: '9px 6px',
+                      borderRadius: '8px',
+                      border: showHotspots ? '1px solid #4A90E2' : '1px solid rgba(255, 255, 255, 0.08)',
+                      background: showHotspots ? 'rgba(74, 144, 226, 0.2)' : 'rgba(0, 0, 0, 0.25)',
+                      color: showHotspots ? '#4A90E2' : '#8E94A4',
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      transition: 'all 0.2s',
+                    }}
+                  >
+                    3D Pins
+                  </button>
+                </div>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
-                {FOCUS_TARGETS.map((t) => {
-                  const isTarget = focusTarget === t.id;
-                  const Icon = t.icon;
-                  return (
-                    <button
-                      key={t.id}
-                      onClick={() => handleFocusChange(t.id)}
-                      style={{
-                        padding: '9px 10px',
-                        borderRadius: '8px',
-                        border: isTarget ? '1px solid #C9A86A' : '1px solid rgba(255, 255, 255, 0.08)',
-                        background: isTarget ? 'rgba(201, 168, 106, 0.18)' : 'rgba(0, 0, 0, 0.25)',
-                        color: isTarget ? '#C9A86A' : '#8E94A4',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '7px',
-                        fontSize: '11px',
-                        fontWeight: 600,
-                        transition: 'all 0.15s',
-                        textAlign: 'left',
-                      }}
-                    >
-                      <Icon size={14} />
-                      <span style={{ color: isTarget ? '#FFFFFF' : '#8E94A4' }}>{t.label}</span>
-                    </button>
-                  );
-                })}
+
+              {/* Setting 6: Integration Status */}
+              <div
+                style={{
+                  background: 'rgba(0, 0, 0, 0.35)',
+                  padding: '12px 14px',
+                  borderRadius: '10px',
+                  border: '1px solid rgba(255, 255, 255, 0.06)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  fontSize: '11px',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#8E94A4' }}>
+                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#22C55E', display: 'inline-block' }} />
+                  <span>Rive ViewModel Connected</span>
+                </div>
+                <span style={{ color: '#C9A86A', fontWeight: 600 }}>60 FPS Multi-Thread</span>
               </div>
             </div>
-
           </div>
         </div>
 
