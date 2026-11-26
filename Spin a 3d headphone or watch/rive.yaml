@@ -1,0 +1,8 @@
+name: Spin a 3d headphone or watch
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+main: "Product Viewer"
+push:
+  projectId: 1617527
+  fileId: 2754983

@@ -1,0 +1,908 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="1:171" viewModelId="1:173" viewModelInstanceId="1:174" spaceId="1:355" width="1200" height="720" styleId="1:124" name="Product Viewer" id="1:123">
+        <Fill name="Background" id="1:2">
+            <SolidColor colorValue="FF0D0E12" name="C" id="1:3"/>
+        </Fill>
+        <LayoutComponentStyle name="Artboard Style" id="1:124"/>
+        <LayoutComponent width="780" height="720" styleId="1:126" name="Stage" id="1:125">
+            <LayoutComponentStyle layoutAlignmentType="center" layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Stage Style" id="1:126"/>
+            <LayoutComponent width="600" height="600" styleId="1:128" name="Viewport" id="1:127">
+                <ScriptedDrawable scriptAssetId="1:11210" x="300" y="300" name="Headphone 3D" id="1:11211">
+                    <ScriptInputColor propertyValue="FF2E3038" name="baseColor" id="1:11212">
+                        <DataBindContext sourcePathIds="1:173-1:179" propertyKey="836" id="1:11213"/>
+                    </ScriptInputColor>
+                    <ScriptInputColor propertyValue="FFC9A86A" name="accentColor" id="1:11214">
+                        <DataBindContext sourcePathIds="1:173-1:180" propertyKey="836" id="1:11215"/>
+                    </ScriptInputColor>
+                    <ScriptInputNumber name="material" id="1:11216">
+                        <DataBindContext sourcePathIds="1:173-1:181" propertyKey="243" id="1:11217"/>
+                    </ScriptInputNumber>
+                    <ScriptInputNumber propertyValue="0.69999999" name="spinSpeed" id="1:11218"/>
+                    <ScriptInputNumber propertyValue="1.25" name="size" id="1:11219"/>
+                                        <ScriptInputString propertyValue="VICTOR" name="engraving" id="1:11230">
+                        <DataBindContext sourcePathIds="1:173-1:11232" propertyKey="246" id="1:11231"/>
+                    </ScriptInputString>
+                    <ScriptInputBoolean propertyValue="false" name="exploded" id="1:11234">
+                        <DataBindContext sourcePathIds="1:173-1:11235" propertyKey="245" id="1:11236"/>
+                    </ScriptInputBoolean>
+                    <ScriptInputNumber propertyValue="0" name="lightPreset" id="1:11500">
+                        <DataBindContext sourcePathIds="1:173-1:11502" propertyKey="243" id="1:11501"/>
+                    </ScriptInputNumber>
+                    <ScriptInputBoolean propertyValue="false" name="xray" id="1:11503">
+                        <DataBindContext sourcePathIds="1:173-1:11505" propertyKey="245" id="1:11504"/>
+                    </ScriptInputBoolean>
+                    <ScriptInputBoolean propertyValue="true" name="showHotspots" id="1:11506">
+                        <DataBindContext sourcePathIds="1:173-1:11508" propertyKey="245" id="1:11507"/>
+                    </ScriptInputBoolean>
+                </ScriptedDrawable>
+                <Shape x="300" y="300" name="Glow" id="1:4">
+                    <Ellipse width="600" height="600" name="Path" id="1:5"/>
+                    <Fill name="Fill" id="1:6">
+                        <RadialGradient endX="300" name="G" id="1:7">
+                            <GradientStop colorValue="1FFFFFFF" name="S0" id="1:129"/>
+                            <GradientStop colorValue="00FFFFFF" position="1" name="S1" id="1:8"/>
+                        </RadialGradient>
+                    </Fill>
+                </Shape>
+                <Shape x="300" y="520" name="Floor Shadow" id="1:9">
+                    <Ellipse width="320" height="40" name="Path" id="1:10"/>
+                    <Fill name="Fill" id="1:11">
+                        <RadialGradient endX="160" transformScaleY="0.125" name="G" id="1:12">
+                            <GradientStop colorValue="99000000" name="S0" id="1:13"/>
+                            <GradientStop colorValue="00000000" position="1" name="S1" id="1:14"/>
+                        </RadialGradient>
+                    </Fill>
+                </Shape>
+                <LayoutComponentStyle name="Viewport Style" id="1:128"/>
+            </LayoutComponent>
+        </LayoutComponent>
+        <LayoutComponent width="420" height="720" styleId="1:132" name="Panel" id="1:131">
+            <Fill name="Panel Fill" id="1:15">
+                <SolidColor colorValue="FF15171D" name="C" id="1:16"/>
+            </Fill>
+            <Text name="Eyebrow" id="1:17">
+                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Eyebrow Layout" id="1:18"/>
+                <TextStylePaint letterSpacing="2.4000001" fontAssetId="1:130" name="Eyebrow Style" id="1:133">
+                    <Fill name="Fill" id="1:19">
+                        <SolidColor colorValue="FFC9A86A" name="C" id="1:20">
+                            <DataBindContext sourcePathIds="1:173-1:180" propertyKey="37" id="1:21"/>
+                        </SolidColor>
+                    </Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="600" name="Weight" id="1:22"/>
+                </TextStylePaint>
+                <TextValueRun styleId="1:133" text="AURA AUDIO  ·  WIRELESS" name="Run" id="1:23"/>
+            </Text>
+            <Text name="Title" id="1:24">
+                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Title Layout" id="1:25"/>
+                <TextStylePaint fontSize="44" letterSpacing="-1" fontAssetId="1:130" name="Title Style" id="1:134">
+                    <Fill name="Fill" id="1:26">
+                        <SolidColor colorValue="FFFFFFFF" name="C" id="1:27"/>
+                    </Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="700" name="Weight" id="1:28"/>
+                </TextStylePaint>
+                <TextValueRun styleId="1:134" text="Aura Pro X" name="Run" id="1:29"/>
+            </Text>
+            <Text name="Colorway Name" id="1:30">
+                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Colorway Layout" id="1:31"/>
+                <TextStylePaint fontSize="18" fontAssetId="1:130" name="Colorway Style" id="1:135">
+                    <Fill name="Fill" id="1:32">
+                        <SolidColor colorValue="FFB8BCC8" name="C" id="1:33"/>
+                    </Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="500" name="Weight" id="1:34"/>
+                </TextStylePaint>
+                <TextValueRun styleId="1:135" text="Midnight Graphite" name="Run" id="1:35">
+                    <DataBindContext sourcePathIds="1:173-1:175" propertyKey="268" id="1:36"/>
+                </TextValueRun>
+            </Text>
+            <LayoutComponent height="1" styleId="1:137" name="Rule" id="1:136">
+                <Fill name="Fill" id="1:37">
+                    <SolidColor colorValue="FF2A2D36" name="C" id="1:38"/>
+                </Fill>
+                <LayoutComponentStyle marginTop="10" marginBottom="10" layoutWidthScaleType="fill" name="Rule Style" id="1:137"/>
+            </LayoutComponent>
+            <LayoutComponent styleId="1:139" name="Spec Material" id="1:138">
+                <Text name="Label" id="1:39">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Label Layout" id="1:40"/>
+                    <TextStylePaint fontSize="11" letterSpacing="1.6" fontAssetId="1:130" name="Label Style" id="1:140">
+                        <Fill name="Fill" id="1:41">
+                            <SolidColor colorValue="FF6F7483" name="C" id="1:42"/>
+                        </Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="600" name="Weight" id="1:43"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="1:140" text="MATERIAL" name="Run" id="1:44"/>
+                </Text>
+                <Text alignValue="right" name="Value" id="1:45">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Value Layout" id="1:46"/>
+                    <TextStylePaint fontSize="14" fontAssetId="1:130" name="Value Style" id="1:141">
+                        <Fill name="Fill" id="1:47">
+                            <SolidColor colorValue="FFF1F2F5" name="C" id="1:48"/>
+                        </Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="500" name="Weight" id="1:49"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="1:141" text="Anodised aluminium" name="Run" id="1:50">
+                        <DataBindContext sourcePathIds="1:173-1:176" propertyKey="268" id="1:51"/>
+                    </TextValueRun>
+                </Text>
+                <LayoutComponentStyle gapHorizontal="16" layoutAlignmentType="spaceBetweenCenter" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Spec Style" id="1:139"/>
+            </LayoutComponent>
+            <LayoutComponent styleId="1:143" name="Spec Finish" id="1:142">
+                <Text name="Label" id="1:52">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Label Layout" id="1:53"/>
+                    <TextStylePaint fontSize="11" letterSpacing="1.6" fontAssetId="1:130" name="Label Style" id="1:144">
+                        <Fill name="Fill" id="1:54">
+                            <SolidColor colorValue="FF6F7483" name="C" id="1:55"/>
+                        </Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="600" name="Weight" id="1:56"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="1:144" text="FINISH" name="Run" id="1:57"/>
+                </Text>
+                <Text alignValue="right" name="Value" id="1:58">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Value Layout" id="1:59"/>
+                    <TextStylePaint fontSize="14" fontAssetId="1:130" name="Value Style" id="1:145">
+                        <Fill name="Fill" id="1:60">
+                            <SolidColor colorValue="FFF1F2F5" name="C" id="1:61"/>
+                        </Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="500" name="Weight" id="1:62"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="1:145" text="Soft-touch matte" name="Run" id="1:63">
+                        <DataBindContext sourcePathIds="1:173-1:177" propertyKey="268" id="1:64"/>
+                    </TextValueRun>
+                </Text>
+                <LayoutComponentStyle gapHorizontal="16" layoutAlignmentType="spaceBetweenCenter" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Spec Style" id="1:143"/>
+            </LayoutComponent>
+            <LayoutComponent styleId="1:147" name="Spec Battery" id="1:146">
+                <Text name="Label" id="1:65">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Label Layout" id="1:66"/>
+                    <TextStylePaint fontSize="11" letterSpacing="1.6" fontAssetId="1:130" name="Label Style" id="1:148">
+                        <Fill name="Fill" id="1:67">
+                            <SolidColor colorValue="FF6F7483" name="C" id="1:68"/>
+                        </Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="600" name="Weight" id="1:69"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="1:148" text="BATTERY  ·  DRIVER" name="Run" id="1:70"/>
+                </Text>
+                <Text alignValue="right" name="Value" id="1:71">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Value Layout" id="1:72"/>
+                    <TextStylePaint fontSize="14" fontAssetId="1:130" name="Value Style" id="1:149">
+                        <Fill name="Fill" id="1:73">
+                            <SolidColor colorValue="FFF1F2F5" name="C" id="1:74"/>
+                        </Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="500" name="Weight" id="1:75"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="1:149" text="40 h  ·  40 mm" name="Run" id="1:76"/>
+                </Text>
+                <LayoutComponentStyle gapHorizontal="16" layoutAlignmentType="spaceBetweenCenter" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Spec Style" id="1:147"/>
+            </LayoutComponent>
+            <Text sizingValue="autoHeight" width="324" name="Detail" id="1:77">
+                <LayoutParticipant layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Detail Layout" id="1:78"/>
+                <TextStylePaint fontSize="14" lineHeight="22" fontAssetId="1:130" name="Detail Style" id="1:150">
+                    <Fill name="Fill" id="1:79">
+                        <SolidColor colorValue="FF9EA3B0" name="C" id="1:80"/>
+                    </Fill>
+                </TextStylePaint>
+                <TextValueRun styleId="1:150" text="Precision-milled yokes wrapped in a velvet soft-touch coating that shrugs off fingerprints." name="Run" id="1:81">
+                    <DataBindContext sourcePathIds="1:173-1:178" propertyKey="268" id="1:82"/>
+                </TextValueRun>
+            </Text>
+            <LayoutComponent height="1" styleId="1:152" name="Rule 2" id="1:151">
+                <Fill name="Fill" id="1:83">
+                    <SolidColor colorValue="FF2A2D36" name="C" id="1:84"/>
+                </Fill>
+                <LayoutComponentStyle marginTop="10" marginBottom="4" layoutWidthScaleType="fill" name="Rule Style" id="1:152"/>
+            </LayoutComponent>
+            <Text name="Colorway Label" id="1:85">
+                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Colorway Label Layout" id="1:86"/>
+                <TextStylePaint fontSize="11" letterSpacing="1.6" fontAssetId="1:130" name="Label Style" id="1:153">
+                    <Fill name="Fill" id="1:87">
+                        <SolidColor colorValue="FF6F7483" name="C" id="1:88"/>
+                    </Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="600" name="Weight" id="1:89"/>
+                </TextStylePaint>
+                <TextValueRun styleId="1:153" text="COLOURWAY  ·  TAP TO SWAP" name="Run" id="1:90"/>
+            </Text>
+                        <LayoutComponentStyle gapVertical="8" paddingLeft="40" paddingRight="40" paddingTop="24" paddingBottom="24" layoutAlignmentType="centerLeft" flexDirectionValue="column" layoutHeightScaleType="fill" name="Panel Style" id="1:132"/>
+            <LayoutComponent styleId="1:155" name="Swatches" id="1:154">
+                <LayoutComponentStyle gapHorizontal="12" layoutAlignmentType="centerLeft" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Swatches Style" id="1:155"/>
+                <LayoutComponent width="48" height="48" styleId="1:157" name="Swatch Graphite" id="1:156">
+                    <Fill name="Hit" id="1:91">
+                        <SolidColor colorValue="0115171D" name="C" id="1:92"/>
+                    </Fill>
+                    <Stroke thickness="2" name="Ring" id="1:93">
+                        <SolidColor colorValue="FFFFFFFF" name="Ring Color" id="1:158"/>
+                    </Stroke>
+                    <LayoutComponentStyle layoutAlignmentType="center" cornerRadiusTL="24" name="Swatch Style" id="1:157"/>
+                    <LayoutComponent width="36" height="36" styleId="1:160" name="Chip" id="1:159">
+                        <Fill name="Fill" id="1:94">
+                            <SolidColor colorValue="FF2E3038" name="C" id="1:95"/>
+                        </Fill>
+                        <Stroke thickness="3" name="Accent" id="1:96">
+                            <SolidColor colorValue="FFC9A86A" name="C" id="1:97"/>
+                        </Stroke>
+                        <LayoutComponentStyle cornerRadiusTL="18" name="Chip Style" id="1:160"/>
+                    </LayoutComponent>
+                </LayoutComponent>
+                <LayoutComponent width="48" height="48" styleId="1:162" name="Swatch Silver" id="1:161">
+                    <Fill name="Hit" id="1:98">
+                        <SolidColor colorValue="0115171D" name="C" id="1:99"/>
+                    </Fill>
+                    <Stroke thickness="2" name="Ring" id="1:100">
+                        <SolidColor colorValue="00FFFFFF" name="Ring Color" id="1:163"/>
+                    </Stroke>
+                    <LayoutComponentStyle layoutAlignmentType="center" cornerRadiusTL="24" name="Swatch Style" id="1:162"/>
+                    <LayoutComponent width="36" height="36" styleId="1:165" name="Chip" id="1:164">
+                        <Fill name="Fill" id="1:101">
+                            <SolidColor colorValue="FFD7DAE0" name="C" id="1:102"/>
+                        </Fill>
+                        <Stroke thickness="3" name="Accent" id="1:103">
+                            <SolidColor colorValue="FF4FA3FF" name="C" id="1:104"/>
+                        </Stroke>
+                        <LayoutComponentStyle cornerRadiusTL="18" name="Chip Style" id="1:165"/>
+                    </LayoutComponent>
+                </LayoutComponent>
+                <LayoutComponent width="48" height="48" styleId="1:167" name="Swatch Coral" id="1:166">
+                    <Fill name="Hit" id="1:105">
+                        <SolidColor colorValue="0115171D" name="C" id="1:106"/>
+                    </Fill>
+                    <Stroke thickness="2" name="Ring" id="1:107">
+                        <SolidColor colorValue="00FFFFFF" name="Ring Color" id="1:168"/>
+                    </Stroke>
+                    <LayoutComponentStyle layoutAlignmentType="center" cornerRadiusTL="24" name="Swatch Style" id="1:167"/>
+                    <LayoutComponent width="36" height="36" styleId="1:170" name="Chip" id="1:169">
+                        <Fill name="Fill" id="1:108">
+                            <SolidColor colorValue="FFD9694F" name="C" id="1:109"/>
+                        </Fill>
+                        <Stroke thickness="3" name="Accent" id="1:110">
+                            <SolidColor colorValue="FFF2E2CF" name="C" id="1:111"/>
+                        </Stroke>
+                        <LayoutComponentStyle cornerRadiusTL="18" name="Chip Style" id="1:170"/>
+                    </LayoutComponent>
+                </LayoutComponent>
+            </LayoutComponent>
+            <LayoutComponent height="1" styleId="1:11601" name="Rule Light" id="1:11600">
+                <Fill name="Fill" id="1:11602">
+                    <SolidColor colorValue="FF2A2D36" name="C" id="1:11603"/>
+                </Fill>
+                <LayoutComponentStyle marginTop="2" marginBottom="1" layoutWidthScaleType="fill" name="Rule Style" id="1:11601"/>
+            </LayoutComponent>
+            <Text name="Lighting Label" id="1:11604">
+                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:11605"/>
+                <TextStylePaint fontSize="10" letterSpacing="1.6" fontAssetId="1:130" name="S" id="1:11606">
+                    <Fill name="F" id="1:11607">
+                        <SolidColor colorValue="FF6F7483" name="C" id="1:11608"/>
+                    </Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:11609"/>
+                </TextStylePaint>
+                <TextValueRun styleId="1:11606" text="LIGHTING RIG  ·  STUDIO ENVIRONMENT" name="Run" id="1:11610"/>
+            </Text>
+            <LayoutComponent styleId="1:11612" name="Lighting Row" id="1:11611">
+                <LayoutComponentStyle gapHorizontal="8" layoutAlignmentType="centerLeft" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Row Style" id="1:11612"/>
+                <LayoutComponent styleId="1:11614" name="Btn Clean Studio" id="1:11613">
+                    <Fill name="Fill" id="1:11615">
+                        <SolidColor colorValue="FF20222A" name="C" id="1:116151"/>
+                    </Fill>
+                    <Stroke thickness="1" name="Border" id="1:11616">
+                        <SolidColor colorValue="FF363A48" name="C" id="1:116161"/>
+                    </Stroke>
+                    <LayoutComponentStyle cornerRadiusTL="12" paddingLeft="10" paddingRight="10" paddingTop="5" paddingBottom="5" layoutAlignmentType="center" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Btn Style" id="1:11614"/>
+                    <Text name="Label" id="1:11617">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:116171"/>
+                        <TextStylePaint fontSize="11" fontAssetId="1:130" name="S" id="1:116172">
+                            <Fill name="F" id="1:116173">
+                                <SolidColor colorValue="FFF0F2F8" name="C" id="1:116174"/>
+                            </Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:116175"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="1:116172" text="Clean Studio" name="Run" id="1:11618"/>
+                    </Text>
+                </LayoutComponent>
+                <LayoutComponent styleId="1:11620" name="Btn Cyber Neon" id="1:11619">
+                    <Fill name="Fill" id="1:11621">
+                        <SolidColor colorValue="FF20222A" name="C" id="1:116211"/>
+                    </Fill>
+                    <Stroke thickness="1" name="Border" id="1:11622">
+                        <SolidColor colorValue="FF363A48" name="C" id="1:116221"/>
+                    </Stroke>
+                    <LayoutComponentStyle cornerRadiusTL="12" paddingLeft="10" paddingRight="10" paddingTop="5" paddingBottom="5" layoutAlignmentType="center" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Btn Style" id="1:11620"/>
+                    <Text name="Label" id="1:11623">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:116231"/>
+                        <TextStylePaint fontSize="11" fontAssetId="1:130" name="S" id="1:116232">
+                            <Fill name="F" id="1:116233">
+                                <SolidColor colorValue="FF00E5FF" name="C" id="1:116234"/>
+                            </Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:116235"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="1:116232" text="Cyber Neon" name="Run" id="1:11624"/>
+                    </Text>
+                </LayoutComponent>
+                <LayoutComponent styleId="1:11626" name="Btn Warm Sunset" id="1:11625">
+                    <Fill name="Fill" id="1:11627">
+                        <SolidColor colorValue="FF20222A" name="C" id="1:116271"/>
+                    </Fill>
+                    <Stroke thickness="1" name="Border" id="1:11628">
+                        <SolidColor colorValue="FF363A48" name="C" id="1:116281"/>
+                    </Stroke>
+                    <LayoutComponentStyle cornerRadiusTL="12" paddingLeft="10" paddingRight="10" paddingTop="5" paddingBottom="5" layoutAlignmentType="center" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Btn Style" id="1:11626"/>
+                    <Text name="Label" id="1:11629">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:116291"/>
+                        <TextStylePaint fontSize="11" fontAssetId="1:130" name="S" id="1:116292">
+                            <Fill name="F" id="1:116293">
+                                <SolidColor colorValue="FFFFA834" name="C" id="1:116294"/>
+                            </Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:116295"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="1:116292" text="Warm Sunset" name="Run" id="1:11630"/>
+                    </Text>
+                </LayoutComponent>
+            </LayoutComponent>
+            <LayoutComponent height="1" styleId="1:11641" name="Rule View" id="1:11640">
+                <Fill name="Fill" id="1:11642">
+                    <SolidColor colorValue="FF2A2D36" name="C" id="1:11643"/>
+                </Fill>
+                <LayoutComponentStyle marginTop="2" marginBottom="1" layoutWidthScaleType="fill" name="Rule Style" id="1:11641"/>
+            </LayoutComponent>
+            <Text name="View Mode Label" id="1:11644">
+                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:11645"/>
+                <TextStylePaint fontSize="10" letterSpacing="1.6" fontAssetId="1:130" name="S" id="1:11646">
+                    <Fill name="F" id="1:11647">
+                        <SolidColor colorValue="FF6F7483" name="C" id="1:11648"/>
+                    </Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:11649"/>
+                </TextStylePaint>
+                <TextValueRun styleId="1:11646" text="VIEW MODE  ·  EXPLODED &amp; X-RAY" name="Run" id="1:11650"/>
+            </Text>
+            <LayoutComponent styleId="1:11652" name="View Row" id="1:11651">
+                <LayoutComponentStyle gapHorizontal="8" layoutAlignmentType="centerLeft" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Row Style" id="1:11652"/>
+                <LayoutComponent styleId="1:11654" name="Btn Assembled" id="1:11653">
+                    <Fill name="Fill" id="1:11655">
+                        <SolidColor colorValue="FF20222A" name="C" id="1:116551"/>
+                    </Fill>
+                    <Stroke thickness="1" name="Border" id="1:11656">
+                        <SolidColor colorValue="FF363A48" name="C" id="1:116561"/>
+                    </Stroke>
+                    <LayoutComponentStyle cornerRadiusTL="12" paddingLeft="10" paddingRight="10" paddingTop="5" paddingBottom="5" layoutAlignmentType="center" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Btn Style" id="1:11654"/>
+                    <Text name="Label" id="1:11657">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:116571"/>
+                        <TextStylePaint fontSize="11" fontAssetId="1:130" name="S" id="1:116572">
+                            <Fill name="F" id="1:116573">
+                                <SolidColor colorValue="FFF0F2F8" name="C" id="1:116574"/>
+                            </Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:116575"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="1:116572" text="Assembled" name="Run" id="1:11658"/>
+                    </Text>
+                </LayoutComponent>
+                <LayoutComponent styleId="1:11660" name="Btn Exploded" id="1:11659">
+                    <Fill name="Fill" id="1:11661">
+                        <SolidColor colorValue="FF20222A" name="C" id="1:116611"/>
+                    </Fill>
+                    <Stroke thickness="1" name="Border" id="1:11662">
+                        <SolidColor colorValue="FF363A48" name="C" id="1:116621"/>
+                    </Stroke>
+                    <LayoutComponentStyle cornerRadiusTL="12" paddingLeft="10" paddingRight="10" paddingTop="5" paddingBottom="5" layoutAlignmentType="center" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Btn Style" id="1:11660"/>
+                    <Text name="Label" id="1:11663">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:116631"/>
+                        <TextStylePaint fontSize="11" fontAssetId="1:130" name="S" id="1:116632">
+                            <Fill name="F" id="1:116633">
+                                <SolidColor colorValue="FFC9A86A" name="C" id="1:116634"/>
+                            </Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:116635"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="1:116632" text="Exploded 3D" name="Run" id="1:11664"/>
+                    </Text>
+                </LayoutComponent>
+                <LayoutComponent styleId="1:11666" name="Btn XRay" id="1:11665">
+                    <Fill name="Fill" id="1:11667">
+                        <SolidColor colorValue="FF20222A" name="C" id="1:116671"/>
+                    </Fill>
+                    <Stroke thickness="1" name="Border" id="1:11668">
+                        <SolidColor colorValue="FF363A48" name="C" id="1:116681"/>
+                    </Stroke>
+                    <LayoutComponentStyle cornerRadiusTL="12" paddingLeft="10" paddingRight="10" paddingTop="5" paddingBottom="5" layoutAlignmentType="center" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Btn Style" id="1:11666"/>
+                    <Text name="Label" id="1:11669">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:116691"/>
+                        <TextStylePaint fontSize="11" fontAssetId="1:130" name="S" id="1:116692">
+                            <Fill name="F" id="1:116693">
+                                <SolidColor colorValue="FF00E5FF" name="C" id="1:116694"/>
+                            </Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:116695"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="1:116692" text="X-Ray 3D" name="Run" id="1:11670"/>
+                    </Text>
+                </LayoutComponent>
+            </LayoutComponent>
+            <LayoutComponent height="1" styleId="1:11681" name="Rule Hotspots" id="1:11680">
+                <Fill name="Fill" id="1:11682">
+                    <SolidColor colorValue="FF2A2D36" name="C" id="1:11683"/>
+                </Fill>
+                <LayoutComponentStyle marginTop="2" marginBottom="1" layoutWidthScaleType="fill" name="Rule Style" id="1:11681"/>
+            </LayoutComponent>
+            <Text name="Hotspots Label" id="1:11684">
+                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:11685"/>
+                <TextStylePaint fontSize="10" letterSpacing="1.6" fontAssetId="1:130" name="S" id="1:11686">
+                    <Fill name="F" id="1:11687">
+                        <SolidColor colorValue="FF6F7483" name="C" id="1:11688"/>
+                    </Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:11689"/>
+                </TextStylePaint>
+                <TextValueRun styleId="1:11686" text="3D HOTSPOTS &amp; MONOGRAM" name="Run" id="1:11690"/>
+            </Text>
+            <LayoutComponent styleId="1:11692" name="Hotspot Row" id="1:11691">
+                <LayoutComponentStyle gapHorizontal="8" layoutAlignmentType="centerLeft" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Row Style" id="1:11692"/>
+                <LayoutComponent styleId="1:11694" name="Btn Pins" id="1:11693">
+                    <Fill name="Fill" id="1:11695">
+                        <SolidColor colorValue="FF20222A" name="C" id="1:116951"/>
+                    </Fill>
+                    <Stroke thickness="1" name="Border" id="1:11696">
+                        <SolidColor colorValue="FF363A48" name="C" id="1:116961"/>
+                    </Stroke>
+                    <LayoutComponentStyle cornerRadiusTL="12" paddingLeft="8" paddingRight="8" paddingTop="5" paddingBottom="5" layoutAlignmentType="center" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Btn Style" id="1:11694"/>
+                    <Text name="Label" id="1:11697">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:116971"/>
+                        <TextStylePaint fontSize="10" fontAssetId="1:130" name="S" id="1:116972">
+                            <Fill name="F" id="1:116973">
+                                <SolidColor colorValue="FFF0F2F8" name="C" id="1:116974"/>
+                            </Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:116975"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="1:116972" text="Pins" name="Run" id="1:11698"/>
+                    </Text>
+                </LayoutComponent>
+                <LayoutComponent styleId="1:11701" name="Chip Victor" id="1:11700">
+                    <Fill name="Fill" id="1:11702">
+                        <SolidColor colorValue="FF20222A" name="C" id="1:117021"/>
+                    </Fill>
+                    <Stroke thickness="1" name="Border" id="1:11703">
+                        <SolidColor colorValue="FF363A48" name="C" id="1:117031"/>
+                    </Stroke>
+                    <LayoutComponentStyle cornerRadiusTL="12" paddingLeft="8" paddingRight="8" paddingTop="5" paddingBottom="5" layoutAlignmentType="center" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Btn Style" id="1:11701"/>
+                    <Text name="Label" id="1:11704">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:117041"/>
+                        <TextStylePaint fontSize="10" fontAssetId="1:130" name="S" id="1:117042">
+                            <Fill name="F" id="1:117043">
+                                <SolidColor colorValue="FFF0F2F8" name="C" id="1:117044"/>
+                            </Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:117045"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="1:117042" text="VICTOR" name="Run" id="1:11705"/>
+                    </Text>
+                </LayoutComponent>
+                <LayoutComponent styleId="1:11707" name="Chip ProX" id="1:11706">
+                    <Fill name="Fill" id="1:11708">
+                        <SolidColor colorValue="FF20222A" name="C" id="1:117081"/>
+                    </Fill>
+                    <Stroke thickness="1" name="Border" id="1:11709">
+                        <SolidColor colorValue="FF363A48" name="C" id="1:117091"/>
+                    </Stroke>
+                    <LayoutComponentStyle cornerRadiusTL="12" paddingLeft="8" paddingRight="8" paddingTop="5" paddingBottom="5" layoutAlignmentType="center" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Btn Style" id="1:11707"/>
+                    <Text name="Label" id="1:11710">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:117101"/>
+                        <TextStylePaint fontSize="10" fontAssetId="1:130" name="S" id="1:117102">
+                            <Fill name="F" id="1:117103">
+                                <SolidColor colorValue="FFF0F2F8" name="C" id="1:117104"/>
+                            </Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:117105"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="1:117102" text="AURA PRO" name="Run" id="1:11711"/>
+                    </Text>
+                </LayoutComponent>
+                <LayoutComponent styleId="1:11713" name="Chip Studio" id="1:11712">
+                    <Fill name="Fill" id="1:11714">
+                        <SolidColor colorValue="FF20222A" name="C" id="1:117141"/>
+                    </Fill>
+                    <Stroke thickness="1" name="Border" id="1:11715">
+                        <SolidColor colorValue="FF363A48" name="C" id="1:117151"/>
+                    </Stroke>
+                    <LayoutComponentStyle cornerRadiusTL="12" paddingLeft="8" paddingRight="8" paddingTop="5" paddingBottom="5" layoutAlignmentType="center" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Btn Style" id="1:11713"/>
+                    <Text name="Label" id="1:11716">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="L" id="1:117161"/>
+                        <TextStylePaint fontSize="10" fontAssetId="1:130" name="S" id="1:117162">
+                            <Fill name="F" id="1:117163">
+                                <SolidColor colorValue="FFF0F2F8" name="C" id="1:117164"/>
+                            </Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="W" id="1:117165"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="1:117162" text="STUDIO 01" name="Run" id="1:11717"/>
+                    </Text>
+                </LayoutComponent>
+            </LayoutComponent>
+        </LayoutComponent>
+        <StateMachine name="Viewer" id="1:171">
+            <StateMachineLayer name="Selection" id="1:172">
+                <AnyState y="200" id="1:112"/>
+                <ExitState x="515" y="7" id="1:113"/>
+                <EntryState id="1:114">
+                    <StateTransition stateToId="1:352" id="1:183"/>
+                </EntryState>
+                <AnimationState animationId="1:349" x="200" y="-150" id="1:352">
+                    <StateTransition stateToId="1:353" duration="250" id="1:184">
+                        <TransitionViewModelCondition id="1:185">
+                            <TransitionPropertyViewModelComparator id="1:186">
+                                <BindablePropertyNumber id="1:187">
+                                    <DataBindContext sourcePathIds="1:173-1:182" propertyKey="636" id="1:188"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" id="1:189"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="1:354" duration="250" id="1:190">
+                        <TransitionViewModelCondition id="1:191">
+                            <TransitionPropertyViewModelComparator id="1:192">
+                                <BindablePropertyNumber id="1:193">
+                                    <DataBindContext sourcePathIds="1:173-1:182" propertyKey="636" id="1:194"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2" id="1:195"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="1:350" x="450" y="-150" id="1:353">
+                    <StateTransition stateToId="1:352" duration="250" id="1:196">
+                        <TransitionViewModelCondition id="1:197">
+                            <TransitionPropertyViewModelComparator id="1:198">
+                                <BindablePropertyNumber id="1:199">
+                                    <DataBindContext sourcePathIds="1:173-1:182" propertyKey="636" id="1:200"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator id="1:201"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="1:354" duration="250" id="1:202">
+                        <TransitionViewModelCondition id="1:203">
+                            <TransitionPropertyViewModelComparator id="1:204">
+                                <BindablePropertyNumber id="1:205">
+                                    <DataBindContext sourcePathIds="1:173-1:182" propertyKey="636" id="1:206"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2" id="1:207"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="1:351" x="325" y="100" id="1:354">
+                    <StateTransition stateToId="1:352" duration="250" id="1:208">
+                        <TransitionViewModelCondition id="1:209">
+                            <TransitionPropertyViewModelComparator id="1:210">
+                                <BindablePropertyNumber id="1:211">
+                                    <DataBindContext sourcePathIds="1:173-1:182" propertyKey="636" id="1:212"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator id="1:213"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="1:353" duration="250" id="1:214">
+                        <TransitionViewModelCondition id="1:215">
+                            <TransitionPropertyViewModelComparator id="1:216">
+                                <BindablePropertyNumber id="1:217">
+                                    <DataBindContext sourcePathIds="1:173-1:182" propertyKey="636" id="1:218"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1" id="1:219"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+            <StateMachineListenerSingle listenerTypeValue="click" targetId="1:156" name="Pick Graphite" id="1:220">
+                <ListenerViewModelChange id="1:221">
+                    <BindablePropertyNumber id="1:222">
+                        <DataBindContext sourcePathIds="1:173-1:182" propertyKey="636" direction="true" id="1:223"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:224">
+                    <BindablePropertyNumber id="1:225">
+                        <DataBindContext sourcePathIds="1:173-1:181" propertyKey="636" direction="true" id="1:226"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:227">
+                    <BindablePropertyColor propertyValue="FF2E3038" id="1:228">
+                        <DataBindContext sourcePathIds="1:173-1:179" propertyKey="638" direction="true" id="1:229"/>
+                    </BindablePropertyColor>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:230">
+                    <BindablePropertyColor propertyValue="FFC9A86A" id="1:231">
+                        <DataBindContext sourcePathIds="1:173-1:180" propertyKey="638" direction="true" id="1:232"/>
+                    </BindablePropertyColor>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:233">
+                    <BindablePropertyString propertyValue="Midnight Graphite" id="1:234">
+                        <DataBindContext sourcePathIds="1:173-1:175" propertyKey="635" direction="true" id="1:235"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:236">
+                    <BindablePropertyString propertyValue="Anodised aluminium" id="1:237">
+                        <DataBindContext sourcePathIds="1:173-1:176" propertyKey="635" direction="true" id="1:238"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:239">
+                    <BindablePropertyString propertyValue="Soft-touch matte" id="1:240">
+                        <DataBindContext sourcePathIds="1:173-1:177" propertyKey="635" direction="true" id="1:241"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:242">
+                    <BindablePropertyString propertyValue="Precision-milled yokes wrapped in a velvet soft-touch coating that shrugs off fingerprints." id="1:243">
+                        <DataBindContext sourcePathIds="1:173-1:178" propertyKey="635" direction="true" id="1:244"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="click" targetId="1:161" name="Pick Silver" id="1:245">
+                <ListenerViewModelChange id="1:246">
+                    <BindablePropertyNumber propertyValue="1" id="1:247">
+                        <DataBindContext sourcePathIds="1:173-1:182" propertyKey="636" direction="true" id="1:248"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:249">
+                    <BindablePropertyNumber propertyValue="1" id="1:250">
+                        <DataBindContext sourcePathIds="1:173-1:181" propertyKey="636" direction="true" id="1:251"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:252">
+                    <BindablePropertyColor propertyValue="FFD7DAE0" id="1:253">
+                        <DataBindContext sourcePathIds="1:173-1:179" propertyKey="638" direction="true" id="1:254"/>
+                    </BindablePropertyColor>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:255">
+                    <BindablePropertyColor propertyValue="FF4FA3FF" id="1:256">
+                        <DataBindContext sourcePathIds="1:173-1:180" propertyKey="638" direction="true" id="1:257"/>
+                    </BindablePropertyColor>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:258">
+                    <BindablePropertyString propertyValue="Arctic Silver" id="1:259">
+                        <DataBindContext sourcePathIds="1:173-1:175" propertyKey="635" direction="true" id="1:260"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:261">
+                    <BindablePropertyString propertyValue="Brushed aluminium" id="1:262">
+                        <DataBindContext sourcePathIds="1:173-1:176" propertyKey="635" direction="true" id="1:263"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:264">
+                    <BindablePropertyString propertyValue="Mirror-polished metal" id="1:265">
+                        <DataBindContext sourcePathIds="1:173-1:177" propertyKey="635" direction="true" id="1:266"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:267">
+                    <BindablePropertyString propertyValue="CNC-brushed aluminium cups with diamond-cut chamfers that catch the light as they turn." id="1:268">
+                        <DataBindContext sourcePathIds="1:173-1:178" propertyKey="635" direction="true" id="1:269"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="click" targetId="1:166" name="Pick Coral" id="1:270">
+                <ListenerViewModelChange id="1:271">
+                    <BindablePropertyNumber propertyValue="2" id="1:272">
+                        <DataBindContext sourcePathIds="1:173-1:182" propertyKey="636" direction="true" id="1:273"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:274">
+                    <BindablePropertyNumber propertyValue="2" id="1:275">
+                        <DataBindContext sourcePathIds="1:173-1:181" propertyKey="636" direction="true" id="1:276"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:277">
+                    <BindablePropertyColor propertyValue="FFD9694F" id="1:278">
+                        <DataBindContext sourcePathIds="1:173-1:179" propertyKey="638" direction="true" id="1:279"/>
+                    </BindablePropertyColor>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:280">
+                    <BindablePropertyColor propertyValue="FFF2E2CF" id="1:281">
+                        <DataBindContext sourcePathIds="1:173-1:180" propertyKey="638" direction="true" id="1:282"/>
+                    </BindablePropertyColor>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:283">
+                    <BindablePropertyString propertyValue="Coral Leather" id="1:284">
+                        <DataBindContext sourcePathIds="1:173-1:175" propertyKey="635" direction="true" id="1:285"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:286">
+                    <BindablePropertyString propertyValue="Full-grain leather" id="1:287">
+                        <DataBindContext sourcePathIds="1:173-1:176" propertyKey="635" direction="true" id="1:288"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:289">
+                    <BindablePropertyString propertyValue="Hand-stitched satin" id="1:290">
+                        <DataBindContext sourcePathIds="1:173-1:177" propertyKey="635" direction="true" id="1:291"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:292">
+                    <BindablePropertyString propertyValue="Full-grain leather cups, hand-stitched by artisans, that soften to your shape over time." id="1:293">
+                        <DataBindContext sourcePathIds="1:173-1:178" propertyKey="635" direction="true" id="1:294"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="click" targetId="1:11613" name="Pick Clean Studio" id="1:11730">
+                <ListenerViewModelChange id="1:11731">
+                    <BindablePropertyNumber propertyValue="0" id="1:11732">
+                        <DataBindContext sourcePathIds="1:173-1:11502" propertyKey="636" direction="true" id="1:11733"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="click" targetId="1:11619" name="Pick Cyber Neon" id="1:11734">
+                <ListenerViewModelChange id="1:11735">
+                    <BindablePropertyNumber propertyValue="1" id="1:11736">
+                        <DataBindContext sourcePathIds="1:173-1:11502" propertyKey="636" direction="true" id="1:11737"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="click" targetId="1:11625" name="Pick Warm Sunset" id="1:11738">
+                <ListenerViewModelChange id="1:11739">
+                    <BindablePropertyNumber propertyValue="2" id="1:11740">
+                        <DataBindContext sourcePathIds="1:173-1:11502" propertyKey="636" direction="true" id="1:11741"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="click" targetId="1:11653" name="Pick Assembled" id="1:11742">
+                <ListenerViewModelChange id="1:11743">
+                    <BindablePropertyBoolean propertyValue="false" id="1:11744">
+                        <DataBindContext sourcePathIds="1:173-1:11235" propertyKey="634" direction="true" id="1:11745"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:11746">
+                    <BindablePropertyBoolean propertyValue="false" id="1:11747">
+                        <DataBindContext sourcePathIds="1:173-1:11505" propertyKey="634" direction="true" id="1:11748"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="click" targetId="1:11659" name="Pick Exploded" id="1:11750">
+                <ListenerViewModelChange id="1:11751">
+                    <BindablePropertyBoolean propertyValue="true" id="1:11752">
+                        <DataBindContext sourcePathIds="1:173-1:11235" propertyKey="634" direction="true" id="1:11753"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange id="1:11754">
+                    <BindablePropertyBoolean propertyValue="false" id="1:11755">
+                        <DataBindContext sourcePathIds="1:173-1:11505" propertyKey="634" direction="true" id="1:11756"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="click" targetId="1:11665" name="Pick XRay" id="1:11760">
+                <ListenerViewModelChange id="1:11761">
+                    <BindablePropertyBoolean propertyValue="true" id="1:11762">
+                        <DataBindContext sourcePathIds="1:173-1:11505" propertyKey="634" direction="true" id="1:11763"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="click" targetId="1:11700" name="Pick Victor" id="1:11770">
+                <ListenerViewModelChange id="1:11771">
+                    <BindablePropertyString propertyValue="VICTOR" id="1:11772">
+                        <DataBindContext sourcePathIds="1:173-1:11232" propertyKey="635" direction="true" id="1:11773"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="click" targetId="1:11706" name="Pick Aura" id="1:11774">
+                <ListenerViewModelChange id="1:11775">
+                    <BindablePropertyString propertyValue="AURA PRO" id="1:11776">
+                        <DataBindContext sourcePathIds="1:173-1:11232" propertyKey="635" direction="true" id="1:11777"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle listenerTypeValue="click" targetId="1:11712" name="Pick Studio" id="1:11778">
+                <ListenerViewModelChange id="1:11779">
+                    <BindablePropertyString propertyValue="STUDIO 01" id="1:11780">
+                        <DataBindContext sourcePathIds="1:173-1:11232" propertyKey="635" direction="true" id="1:11781"/>
+                    </BindablePropertyString>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+        </StateMachine>
+        <LinearAnimation duration="24" name="Select Graphite" id="1:349">
+            <KeyedObject objectId="1:158" id="1:295">
+                <KeyedProperty property="colorValue" id="1:296">
+                    <KeyFrameColor value="FFFFFFFF" id="1:297"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:163" id="1:298">
+                <KeyedProperty property="colorValue" id="1:299">
+                    <KeyFrameColor value="00FFFFFF" id="1:300"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:168" id="1:301">
+                <KeyedProperty property="colorValue" id="1:302">
+                    <KeyFrameColor value="00FFFFFF" id="1:303"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:159" id="1:304">
+                <KeyedProperty property="width" id="1:305">
+                    <KeyFrameDouble value="32" interpolationType="linear" id="1:306"/>
+                    <KeyFrameDouble value="46" interpolationType="linear" frame="12" id="1:307"/>
+                    <KeyFrameDouble value="42" frame="24" id="1:308"/>
+                </KeyedProperty>
+                <KeyedProperty property="height" id="1:309">
+                    <KeyFrameDouble value="32" interpolationType="linear" id="1:310"/>
+                    <KeyFrameDouble value="46" interpolationType="linear" frame="12" id="1:311"/>
+                    <KeyFrameDouble value="42" frame="24" id="1:312"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="24" name="Select Silver" id="1:350">
+            <KeyedObject objectId="1:158" id="1:313">
+                <KeyedProperty property="colorValue" id="1:314">
+                    <KeyFrameColor value="00FFFFFF" id="1:315"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:163" id="1:316">
+                <KeyedProperty property="colorValue" id="1:317">
+                    <KeyFrameColor value="FFFFFFFF" id="1:318"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:168" id="1:319">
+                <KeyedProperty property="colorValue" id="1:320">
+                    <KeyFrameColor value="00FFFFFF" id="1:321"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:164" id="1:322">
+                <KeyedProperty property="width" id="1:323">
+                    <KeyFrameDouble value="32" interpolationType="linear" id="1:324"/>
+                    <KeyFrameDouble value="46" interpolationType="linear" frame="12" id="1:325"/>
+                    <KeyFrameDouble value="42" frame="24" id="1:326"/>
+                </KeyedProperty>
+                <KeyedProperty property="height" id="1:327">
+                    <KeyFrameDouble value="32" interpolationType="linear" id="1:328"/>
+                    <KeyFrameDouble value="46" interpolationType="linear" frame="12" id="1:329"/>
+                    <KeyFrameDouble value="42" frame="24" id="1:330"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="24" name="Select Coral" id="1:351">
+            <KeyedObject objectId="1:158" id="1:331">
+                <KeyedProperty property="colorValue" id="1:332">
+                    <KeyFrameColor value="00FFFFFF" id="1:333"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:163" id="1:334">
+                <KeyedProperty property="colorValue" id="1:335">
+                    <KeyFrameColor value="00FFFFFF" id="1:336"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:168" id="1:337">
+                <KeyedProperty property="colorValue" id="1:338">
+                    <KeyFrameColor value="FFFFFFFF" id="1:339"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="1:169" id="1:340">
+                <KeyedProperty property="width" id="1:341">
+                    <KeyFrameDouble value="32" interpolationType="linear" id="1:342"/>
+                    <KeyFrameDouble value="46" interpolationType="linear" frame="12" id="1:343"/>
+                    <KeyFrameDouble value="42" frame="24" id="1:344"/>
+                </KeyedProperty>
+                <KeyedProperty property="height" id="1:345">
+                    <KeyFrameDouble value="32" interpolationType="linear" id="1:346"/>
+                    <KeyFrameDouble value="46" interpolationType="linear" frame="12" id="1:347"/>
+                    <KeyFrameDouble value="42" frame="24" id="1:348"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <FontAsset file="Inter.ttf" isCustom="false" assetId="4228759" name="Inter" id="1:130"/>
+    <BlobAsset file="headphone.bin" name="headphone" id="1:11220"/>
+    <ImageAsset file="tex_leather.png" name="leather" id="1:11221"/>
+    <ImageAsset file="tex_fabric.png" name="fabric" id="1:11222"/>
+    <ImageAsset file="tex_micro.png" name="micro" id="1:11223"/>
+    <ScriptAsset file="Headphone3D.luau" compilationOrder="1" scriptProtocolValue="node" codeFileId="1:356" name="Headphone3D" id="1:11210"/>
+    <Space name="Space 1" id="1:355"/>
+    <ViewModel defaultInstanceId="1:174" name="Headphone" id="1:173">
+        <ViewModelPropertyString name="colorName" id="1:175"/>
+        <ViewModelPropertyString name="materialText" id="1:176"/>
+        <ViewModelPropertyString name="finishText" id="1:177"/>
+        <ViewModelPropertyString name="detailText" id="1:178"/>
+        <ViewModelPropertyColor name="baseColor" id="1:179"/>
+        <ViewModelPropertyColor name="accentColor" id="1:180"/>
+        <ViewModelPropertyNumber name="materialIndex" id="1:181"/>
+        <ViewModelPropertyNumber name="variant" id="1:182"/>
+                <ViewModelPropertyString name="engraving" id="1:11232"/>
+        <ViewModelPropertyBoolean name="exploded" id="1:11235"/>
+        <ViewModelPropertyNumber name="lightPreset" id="1:11502"/>
+        <ViewModelPropertyBoolean name="xray" id="1:11505"/>
+        <ViewModelPropertyBoolean name="showHotspots" id="1:11508"/>
+        <ViewModelInstance exports="true" name="Default" id="1:174">
+            <ViewModelInstanceString propertyValue="Midnight Graphite" viewModelPropertyId="1:175" id="1:115"/>
+            <ViewModelInstanceString propertyValue="Anodised aluminium" viewModelPropertyId="1:176" id="1:116"/>
+            <ViewModelInstanceString propertyValue="Soft-touch matte" viewModelPropertyId="1:177" id="1:117"/>
+            <ViewModelInstanceString propertyValue="Precision-milled yokes wrapped in a velvet soft-touch coating that shrugs off fingerprints." viewModelPropertyId="1:178" id="1:118"/>
+            <ViewModelInstanceColor propertyValue="FF2E3038" viewModelPropertyId="1:179" id="1:119"/>
+            <ViewModelInstanceColor propertyValue="FFC9A86A" viewModelPropertyId="1:180" id="1:120"/>
+            <ViewModelInstanceNumber viewModelPropertyId="1:181" id="1:121"/>
+            <ViewModelInstanceNumber viewModelPropertyId="1:182" id="1:122"/>
+                        <ViewModelInstanceString propertyValue="VICTOR" viewModelPropertyId="1:11232" id="1:11233"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="1:11235" id="1:11237"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:11502" id="1:11509"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="1:11505" id="1:11510"/>
+            <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="1:11508" id="1:11511"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>

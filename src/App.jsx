@@ -3,11 +3,13 @@ import ShowcaseNav from './components/ShowcaseNav.jsx';
 
 const DeskLampPage = lazy(() => import('./pages/DeskLampPage.jsx'));
 const WardrobePage = lazy(() => import('./pages/WardrobePage.jsx'));
+const HeadphonePage = lazy(() => import('./pages/HeadphonePage.jsx'));
 
 /*
  * Tiny dependency-free router.
  * "/"          -> Desk lamp (the original Lamplight site)
  * "/wardrobe"  -> Interactive oak wardrobe pitch
+ * "/headphone" -> Aura Pro X (Interactive 3D Headphone Showcase)
  */
 const PAGES = {
   'desk-lamp': {
@@ -20,11 +22,18 @@ const PAGES = {
     title: 'A Concept Piece — Interactive Oak Wardrobe for Product Pages',
     Component: WardrobePage,
   },
+  headphone: {
+    path: '/headphone',
+    title: 'Aura Pro X — 3D Spatial Audio & Rive Showcase',
+    Component: HeadphonePage,
+  },
 };
 
 function pageFromPath(pathname) {
   const clean = pathname.replace(/\/+$/, '') || '/';
-  return clean === '/wardrobe' ? 'wardrobe' : 'desk-lamp';
+  if (clean === '/wardrobe') return 'wardrobe';
+  if (clean === '/headphone') return 'headphone';
+  return 'desk-lamp';
 }
 
 export default function App() {
