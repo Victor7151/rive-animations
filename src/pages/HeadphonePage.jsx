@@ -16,57 +16,43 @@ import {
   Shield,
   Zap,
   Rotate3d,
+  Type,
+  Palette,
+  Lightbulb,
+  Pin,
 } from 'lucide-react';
 
-const PREVIEW_MODES = [
+const COLORWAYS = [
   {
-    id: 'hotspots',
-    label: '3D Hotspots',
-    image: '/headphone/hotspots.png',
-    badge: 'Interactive Perspective Pins',
-    description: '3D indicator pins tracked across camera rotation with leader lines and engineering badges.',
+    id: 0,
+    name: 'Midnight Graphite',
+    subtitle: 'Stealth Anodized Black · Champagne Gold Yokes',
+    base: '#2E3038',
     accent: '#C9A86A',
+    finish: 'Soft-touch velvet matte',
   },
   {
-    id: 'exploded',
-    label: 'Exploded 3D',
-    image: '/headphone/exploded.png',
-    badge: 'Kinematic Separation',
-    description: 'Separates 24 structural assemblies along geometric axes with synchronized monogram tracking.',
-    accent: '#C9A86A',
+    id: 1,
+    name: 'Platinum Silver',
+    subtitle: 'Raw Bead-Blasted Aluminum · Sapphire Blue Accents',
+    base: '#E2E4E9',
+    accent: '#4A90E2',
+    finish: 'Brushed aerospace aluminum',
   },
   {
-    id: 'xray',
-    label: 'X-Ray Anatomy',
-    image: '/headphone/xray.png',
-    badge: 'Holographic Blueprint',
-    description: 'Translucent frosted shell revealing the 40mm beryllium driver, copper coils, and neodymium magnets.',
-    accent: '#00E5FF',
+    id: 2,
+    name: 'Sunset Coral',
+    subtitle: 'Warm Terracotta Satin · Golden Amber Highlights',
+    base: '#E05638',
+    accent: '#FFB300',
+    finish: 'Anodized satin sheen',
   },
-  {
-    id: 'cyber',
-    label: 'Cyber Neon',
-    image: '/headphone/cyber.png',
-    badge: 'Studio Environment',
-    description: 'Vibrant electric cyan key lighting combined with vivid magenta rim speculars and navy shadows.',
-    accent: '#00E5FF',
-  },
-  {
-    id: 'sunset',
-    label: 'Warm Sunset',
-    image: '/headphone/sunset.png',
-    badge: 'Golden Hour Lighting',
-    description: 'Rich amber key illumination with champagne rose edge sheen and chocolate bronze undertones.',
-    accent: '#FFA834',
-  },
-  {
-    id: 'studio',
-    label: 'Clean Studio',
-    image: '/headphone/studio.png',
-    badge: 'Apple-Style High-Key',
-    description: 'Ultra-crisp softbox studio reflections with balanced fill light and dual-layer micro-grain.',
-    accent: '#FFFFFF',
-  },
+];
+
+const LIGHT_PRESETS = [
+  { id: 0, label: 'Clean Studio', icon: Sun, color: '#FFFFFF' },
+  { id: 1, label: 'Cyber Neon', icon: Zap, color: '#00E5FF' },
+  { id: 2, label: 'Warm Sunset', icon: Flame, color: '#FFA834' },
 ];
 
 const SPECS = [
@@ -77,43 +63,91 @@ const SPECS = [
 ];
 
 export default function HeadphonePage() {
-  const [activeMode, setActiveMode] = useState(PREVIEW_MODES[0]);
-  const [activeEngraving, setActiveEngraving] = useState('VICTOR');
+  const [activeColorway, setActiveColorway] = useState(0);
+  const [activeLight, setActiveLight] = useState(0);
+  const [isExploded, setIsExploded] = useState(false);
+  const [isXray, setIsXray] = useState(false);
+  const [showHotspots, setShowHotspots] = useState(true);
+  const [engravingText, setEngravingText] = useState('VICTOR');
+
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const canvasRef = useRef(null);
   const riveRef = useRef(null);
 
-  const handleSelectMode = (mode) => {
-    setActiveMode(mode);
+  const RIVE_URL = 'https://editor.rive.app/file/spin-a-3d-headphone-or-watch/2754983';
+
+  // Core synchronization bridge to Rive 3D ViewModel
+  const updateRiveState = (updates) => {
     try {
-      const vmi = riveRef.current?.viewModelInstance;
-      if (vmi) {
-        if (mode.id === 'hotspots') {
-          vmi.showHotspots = true;
-          vmi.exploded = false;
-          vmi.xray = false;
-        } else if (mode.id === 'exploded') {
-          vmi.exploded = true;
-          vmi.xray = false;
-        } else if (mode.id === 'xray') {
-          vmi.xray = true;
-          vmi.exploded = false;
-        } else if (mode.id === 'cyber') {
-          vmi.lightPreset = 1;
-        } else if (mode.id === 'sunset') {
-          vmi.lightPreset = 2;
-        } else if (mode.id === 'studio') {
-          vmi.lightPreset = 0;
+      const rive = riveRef.current;
+      if (!rive) return;
+      const vmi = rive.viewModelInstance;
+      if (!vmi) {
+        console.warn('[Headphone Rive] No viewModelInstance found');
+        return;
+      }
+
+      if ('engraving' in updates) {
+        const val = String(updates.engraving).trim().toUpperCase() || 'AURA';
+        const p = vmi.string('engraving');
+        if (p) p.value = val;
+      }
+
+      if ('colorway' in updates) {
+        const c = Number(updates.colorway);
+        const varP = vmi.number('variant');
+        if (varP) varP.value = c;
+        const matP = vmi.number('materialIndex');
+        if (matP) matP.value = c;
+
+        const nameP = vmi.string('colorName');
+        const baseP = vmi.color('baseColor');
+        const accP = vmi.color('accentColor');
+
+        if (c === 0) {
+          if (nameP) nameP.value = 'Midnight Graphite';
+          if (baseP) baseP.value = 0xFF2E3038;
+          if (accP) accP.value = 0xFFC9A86A;
+        } else if (c === 1) {
+          if (nameP) nameP.value = 'Platinum Silver';
+          if (baseP) baseP.value = 0xFFE2E4E9;
+          if (accP) accP.value = 0xFF4A90E2;
+        } else if (c === 2) {
+          if (nameP) nameP.value = 'Sunset Coral';
+          if (baseP) baseP.value = 0xFFE05638;
+          if (accP) accP.value = 0xFFFFB300;
         }
       }
-    } catch (err) {
-      console.warn('[Headphone Rive] Error setting mode on viewModelInstance:', err);
+
+      if ('lightPreset' in updates) {
+        const p = vmi.number('lightPreset');
+        if (p) p.value = Number(updates.lightPreset);
+      }
+
+      if ('exploded' in updates) {
+        const p = vmi.boolean('exploded');
+        if (p) p.value = Boolean(updates.exploded);
+      }
+
+      if ('xray' in updates) {
+        const p = vmi.boolean('xray');
+        if (p) p.value = Boolean(updates.xray);
+      }
+
+      if ('showHotspots' in updates) {
+        const p = vmi.boolean('showHotspots');
+        if (p) p.value = Boolean(updates.showHotspots);
+      }
+
+      // Reapply data bindings across the artboard & refresh canvas
+      rive.bind();
+      rive.startRendering();
+    } catch (e) {
+      console.error('[Headphone Rive] Error updating state:', e);
     }
   };
-
-  const RIVE_URL = 'https://editor.rive.app/file/spin-a-3d-headphone-or-watch/2754983';
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -125,7 +159,6 @@ export default function HeadphonePage() {
       RuntimeLoader.setWasmUrl('/rive.wasm');
       RuntimeLoader.setWasmFallbackUrl('/rive_fallback.wasm');
       RuntimeLoader.setWasmThreadsUrl('/rive_threads.wasm');
-      console.log('[Headphone Rive] RuntimeLoader refusal reason:', RuntimeLoader.threadsRefusal);
 
       riveInstance = new Rive({
         src: '/headphone.riv',
@@ -141,6 +174,17 @@ export default function HeadphonePage() {
           console.log('[Headphone Rive] Loaded successfully!');
           if (riveInstance) {
             riveInstance.resizeDrawingSurfaceToCanvas();
+            // Sync initial state once loaded
+            setTimeout(() => {
+              updateRiveState({
+                engraving: engravingText,
+                colorway: activeColorway,
+                lightPreset: activeLight,
+                exploded: isExploded,
+                xray: isXray,
+                showHotspots: showHotspots,
+              });
+            }, 50);
           }
           setIsLoaded(true);
           setHasError(false);
@@ -174,6 +218,43 @@ export default function HeadphonePage() {
       setErrorMessage(err?.message || 'Error creating Rive instance');
     }
   }, []);
+
+  const handleColorChange = (id) => {
+    setActiveColorway(id);
+    updateRiveState({ colorway: id });
+  };
+
+  const handleLightChange = (id) => {
+    setActiveLight(id);
+    updateRiveState({ lightPreset: id });
+  };
+
+  const handleToggleExploded = () => {
+    const next = !isExploded;
+    setIsExploded(next);
+    if (next && isXray) setIsXray(false);
+    updateRiveState({ exploded: next, xray: false });
+  };
+
+  const handleToggleXray = () => {
+    const next = !isXray;
+    setIsXray(next);
+    if (next && isExploded) setIsExploded(false);
+    updateRiveState({ xray: next, exploded: false });
+  };
+
+  const handleToggleHotspots = () => {
+    const next = !showHotspots;
+    setShowHotspots(next);
+    updateRiveState({ showHotspots: next });
+  };
+
+  const handleEngravingChange = (text) => {
+    setEngravingText(text);
+    updateRiveState({ engraving: text });
+  };
+
+  const selectedColor = COLORWAYS[activeColorway];
 
   return (
     <div className="headphone-page" style={{ background: '#090A0E', color: '#F1F2F5', minHeight: '100vh', fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}>
@@ -254,7 +335,7 @@ export default function HeadphonePage() {
             border: '1px solid rgba(255, 255, 255, 0.08)',
             boxShadow: '0 30px 80px -20px rgba(0,0,0,0.8), 0 0 60px -20px rgba(201, 168, 106, 0.15)',
             overflow: 'hidden',
-            marginBottom: '40px',
+            marginBottom: '32px',
           }}
         >
           {/* Top Bar */}
@@ -277,13 +358,13 @@ export default function HeadphonePage() {
                   width: '10px',
                   height: '10px',
                   borderRadius: '50%',
-                  background: activeMode.accent,
-                  boxShadow: `0 0 10px ${activeMode.accent}`,
+                  background: selectedColor.accent,
+                  boxShadow: `0 0 10px ${selectedColor.accent}`,
                   display: 'inline-block',
                 }}
               />
               <span style={{ fontSize: '13px', fontWeight: 600, color: '#FFFFFF', letterSpacing: '0.5px' }}>
-                ACTIVE VIEW: {activeMode.badge.toUpperCase()}
+                ACTIVE COLORWAY: {selectedColor.name.toUpperCase()}
               </span>
             </div>
 
@@ -339,20 +420,8 @@ export default function HeadphonePage() {
                   zIndex: 2,
                 }}
               >
-                <img
-                  src={activeMode.image}
-                  alt={`Aura Pro X - ${activeMode.label}`}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    opacity: 0.6,
-                    filter: 'blur(2px)',
-                  }}
-                />
                 <div
                   style={{
-                    position: 'absolute',
                     padding: '12px 24px',
                     borderRadius: '12px',
                     background: 'rgba(15, 17, 23, 0.9)',
@@ -407,73 +476,217 @@ export default function HeadphonePage() {
               }}
             >
               <Rotate3d size={13} color="#C9A86A" />
-              <span>Click & Drag to Orbit 3D · Click Swatches & Presets inside Canvas</span>
+              <span>Click & Drag to Orbit 3D · Interactive Physics & Momentum</span>
             </div>
           </div>
 
-          {/* Mode Switcher Buttons */}
+          {/* Interactive Web Controls Panel */}
           <div
             style={{
+              padding: '24px 28px',
+              background: '#101218',
+              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
-              gap: '1px',
-              background: 'rgba(255, 255, 255, 0.06)',
-              borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gap: '24px',
             }}
           >
-            {PREVIEW_MODES.map((mode) => {
-              const isSelected = activeMode.id === mode.id;
-              return (
-                <button
-                  key={mode.id}
-                  onClick={() => handleSelectMode(mode)}
+            {/* Control 1: Live Laser Engraving Customizer */}
+            <div style={{ background: '#161822', padding: '18px 20px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#C9A86A', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '10px' }}>
+                <Type size={15} />
+                <span>Custom 3D Laser Engraving</span>
+              </div>
+              <div style={{ position: 'relative', marginBottom: '10px' }}>
+                <input
+                  type="text"
+                  maxLength={10}
+                  value={engravingText}
+                  onChange={(e) => handleEngravingChange(e.target.value)}
+                  placeholder="Type name (e.g. VICTOR)..."
                   style={{
-                    background: isSelected ? 'rgba(255, 255, 255, 0.08)' : '#12141A',
-                    border: 'none',
-                    padding: '16px 14px',
-                    textAlign: 'left',
-                    cursor: 'pointer',
-                    position: 'relative',
-                    transition: 'background 0.2s',
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    padding: '10px 14px',
+                    borderRadius: '8px',
+                    background: '#0D0E14',
+                    border: '1px solid rgba(201, 168, 106, 0.35)',
+                    color: '#FFFFFF',
+                    fontSize: '14px',
+                    fontWeight: 600,
+                    letterSpacing: '1px',
                     outline: 'none',
                   }}
-                >
-                  {isSelected && (
-                    <div
-                      style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        height: '3px',
-                        background: mode.accent,
-                      }}
-                    />
-                  )}
-                  <div
+                />
+              </div>
+              {/* Monogram Preset Chips */}
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                {['VICTOR', 'AURA PRO', 'STUDIO 01', 'ALEX', 'JOHNNY'].map((preset) => (
+                  <button
+                    key={preset}
+                    onClick={() => handleEngravingChange(preset)}
                     style={{
+                      padding: '4px 10px',
+                      borderRadius: '6px',
+                      border: engravingText === preset ? '1px solid #C9A86A' : '1px solid rgba(255, 255, 255, 0.1)',
+                      background: engravingText === preset ? 'rgba(201, 168, 106, 0.2)' : 'rgba(255, 255, 255, 0.04)',
+                      color: engravingText === preset ? '#C9A86A' : '#8E94A4',
                       fontSize: '11px',
                       fontWeight: 600,
-                      color: isSelected ? mode.accent : '#6F7483',
-                      letterSpacing: '0.8px',
-                      textTransform: 'uppercase',
-                      marginBottom: '4px',
+                      cursor: 'pointer',
+                      transition: 'all 0.15s',
                     }}
                   >
-                    {mode.badge}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: '14px',
-                      fontWeight: 600,
-                      color: isSelected ? '#FFFFFF' : '#A0A5B4',
-                    }}
-                  >
-                    {mode.label}
-                  </div>
+                    {preset}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Control 2: Colorway Selector */}
+            <div style={{ background: '#161822', padding: '18px 20px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#C9A86A', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '12px' }}>
+                <Palette size={15} />
+                <span>Colourway Finishes</span>
+              </div>
+              <div style={{ display: 'flex', gap: '12px' }}>
+                {COLORWAYS.map((c) => {
+                  const isSelected = activeColorway === c.id;
+                  return (
+                    <button
+                      key={c.id}
+                      onClick={() => handleColorChange(c.id)}
+                      style={{
+                        flex: 1,
+                        padding: '10px 8px',
+                        borderRadius: '10px',
+                        border: isSelected ? `2px solid ${c.accent}` : '1px solid rgba(255, 255, 255, 0.08)',
+                        background: isSelected ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.2)',
+                        cursor: 'pointer',
+                        textAlign: 'center',
+                        transition: 'all 0.2s',
+                        outline: 'none',
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: '26px',
+                          height: '26px',
+                          borderRadius: '50%',
+                          background: c.base,
+                          border: `3px solid ${c.accent}`,
+                          margin: '0 auto 6px',
+                          boxShadow: isSelected ? `0 0 12px ${c.accent}80` : 'none',
+                        }}
+                      />
+                      <div style={{ fontSize: '11px', fontWeight: 600, color: isSelected ? '#FFFFFF' : '#8E94A4' }}>
+                        {c.name.split(' ')[1]}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Control 3: Lighting Environment Rig */}
+            <div style={{ background: '#161822', padding: '18px 20px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#C9A86A', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '12px' }}>
+                <Lightbulb size={15} />
+                <span>Studio Lighting Presets</span>
+              </div>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                {LIGHT_PRESETS.map((preset) => {
+                  const isSelected = activeLight === preset.id;
+                  const Icon = preset.icon;
+                  return (
+                    <button
+                      key={preset.id}
+                      onClick={() => handleLightChange(preset.id)}
+                      style={{
+                        flex: 1,
+                        padding: '10px 6px',
+                        borderRadius: '8px',
+                        border: isSelected ? `1px solid ${preset.color}` : '1px solid rgba(255, 255, 255, 0.08)',
+                        background: isSelected ? `${preset.color}20` : 'rgba(0, 0, 0, 0.2)',
+                        color: isSelected ? preset.color : '#8E94A4',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: '6px',
+                        transition: 'all 0.2s',
+                        outline: 'none',
+                      }}
+                    >
+                      <Icon size={16} />
+                      <span style={{ fontSize: '11px', fontWeight: 600 }}>{preset.label.split(' ')[0]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Control 4: Mechanical & Acoustic View Toggles */}
+            <div style={{ background: '#161822', padding: '18px 20px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#C9A86A', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '12px' }}>
+                <Layers size={15} />
+                <span>Mechanical & Blueprint Modes</span>
+              </div>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  onClick={handleToggleExploded}
+                  style={{
+                    flex: 1,
+                    padding: '10px 8px',
+                    borderRadius: '8px',
+                    border: isExploded ? '1px solid #C9A86A' : '1px solid rgba(255, 255, 255, 0.08)',
+                    background: isExploded ? 'rgba(201, 168, 106, 0.2)' : 'rgba(0, 0, 0, 0.2)',
+                    color: isExploded ? '#C9A86A' : '#8E94A4',
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    transition: 'all 0.2s',
+                  }}
+                >
+                  Exploded 3D
                 </button>
-              );
-            })}
+                <button
+                  onClick={handleToggleXray}
+                  style={{
+                    flex: 1,
+                    padding: '10px 8px',
+                    borderRadius: '8px',
+                    border: isXray ? '1px solid #00E5FF' : '1px solid rgba(255, 255, 255, 0.08)',
+                    background: isXray ? 'rgba(0, 229, 255, 0.2)' : 'rgba(0, 0, 0, 0.2)',
+                    color: isXray ? '#00E5FF' : '#8E94A4',
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    transition: 'all 0.2s',
+                  }}
+                >
+                  X-Ray Blueprint
+                </button>
+                <button
+                  onClick={handleToggleHotspots}
+                  style={{
+                    flex: 1,
+                    padding: '10px 8px',
+                    borderRadius: '8px',
+                    border: showHotspots ? '1px solid #4A90E2' : '1px solid rgba(255, 255, 255, 0.08)',
+                    background: showHotspots ? 'rgba(74, 144, 226, 0.2)' : 'rgba(0, 0, 0, 0.2)',
+                    color: showHotspots ? '#4A90E2' : '#8E94A4',
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    transition: 'all 0.2s',
+                  }}
+                >
+                  3D Pins
+                </button>
+              </div>
+            </div>
+
           </div>
         </div>
 
