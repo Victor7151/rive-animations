@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Rive, Layout, Fit, Alignment } from '@rive-app/canvas';
 import {
   Sparkles,
   Layers,
@@ -14,6 +15,7 @@ import {
   Volume2,
   Shield,
   Zap,
+  Rotate3d,
 } from 'lucide-react';
 
 const PREVIEW_MODES = [
@@ -77,8 +79,96 @@ const SPECS = [
 export default function HeadphonePage() {
   const [activeMode, setActiveMode] = useState(PREVIEW_MODES[0]);
   const [activeEngraving, setActiveEngraving] = useState('VICTOR');
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const canvasRef = useRef(null);
+  const riveRef = useRef(null);
+
+  const handleSelectMode = (mode) => {
+    setActiveMode(mode);
+    try {
+      const vmi = riveRef.current?.viewModelInstance;
+      if (vmi) {
+        if (mode.id === 'hotspots') {
+          vmi.showHotspots = true;
+          vmi.exploded = false;
+          vmi.xray = false;
+        } else if (mode.id === 'exploded') {
+          vmi.exploded = true;
+          vmi.xray = false;
+        } else if (mode.id === 'xray') {
+          vmi.xray = true;
+          vmi.exploded = false;
+        } else if (mode.id === 'cyber') {
+          vmi.lightPreset = 1;
+        } else if (mode.id === 'sunset') {
+          vmi.lightPreset = 2;
+        } else if (mode.id === 'studio') {
+          vmi.lightPreset = 0;
+        }
+      }
+    } catch (err) {
+      console.warn('[Headphone Rive] Error setting mode on viewModelInstance:', err);
+    }
+  };
 
   const RIVE_URL = 'https://editor.rive.app/file/spin-a-3d-headphone-or-watch/2754983';
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    let riveInstance = null;
+
+    try {
+      riveInstance = new Rive({
+        src: '/headphone.riv',
+        canvas: canvas,
+        artboard: 'Product Viewer',
+        stateMachine: 'Viewer',
+        autoplay: true,
+        layout: new Layout({
+          fit: Fit.Contain,
+          alignment: Alignment.Center,
+        }),
+        onLoad: () => {
+          console.log('[Headphone Rive] Loaded successfully!');
+          if (riveInstance) {
+            riveInstance.resizeDrawingSurfaceToCanvas();
+          }
+          setIsLoaded(true);
+          setHasError(false);
+        },
+        onLoadError: (err) => {
+          console.error('[Headphone Rive] Load error:', err);
+          setHasError(true);
+          setErrorMessage(typeof err === 'string' ? err : 'Failed to initialize Rive 3D runtime.');
+        },
+      });
+
+      riveRef.current = riveInstance;
+
+      const handleResize = () => {
+        if (riveInstance) {
+          riveInstance.resizeDrawingSurfaceToCanvas();
+        }
+      };
+
+      window.addEventListener('resize', handleResize);
+
+      return () => {
+        window.removeEventListener('resize', handleResize);
+        if (riveInstance) {
+          riveInstance.cleanup();
+        }
+      };
+    } catch (err) {
+      console.error('[Headphone Rive] Init exception:', err);
+      setHasError(true);
+      setErrorMessage(err?.message || 'Error creating Rive instance');
+    }
+  }, []);
 
   return (
     <div className="headphone-page" style={{ background: '#090A0E', color: '#F1F2F5', minHeight: '100vh', fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}>
@@ -231,19 +321,67 @@ export default function HeadphonePage() {
               overflow: 'hidden',
             }}
           >
-            <img
-              src={activeMode.image}
-              alt={`Aura Pro X - ${activeMode.label}`}
+            {/* Loading / Fallback Image Overlay */}
+            {!isLoaded && (
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: '#0D0E12',
+                  zIndex: 2,
+                }}
+              >
+                <img
+                  src={activeMode.image}
+                  alt={`Aura Pro X - ${activeMode.label}`}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    opacity: 0.6,
+                    filter: 'blur(2px)',
+                  }}
+                />
+                <div
+                  style={{
+                    position: 'absolute',
+                    padding: '12px 24px',
+                    borderRadius: '12px',
+                    background: 'rgba(15, 17, 23, 0.9)',
+                    border: '1px solid rgba(201, 168, 106, 0.3)',
+                    color: '#C9A86A',
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
+                  }}
+                >
+                  <Rotate3d size={16} className="animate-spin" />
+                  <span>Loading Rive 3D Engine & Mesh…</span>
+                </div>
+              </div>
+            )}
+
+            {/* Interactive Rive Canvas */}
+            <canvas
+              ref={canvasRef}
+              width={2400}
+              height={1440}
               style={{
                 width: '100%',
                 height: '100%',
-                objectFit: 'contain',
                 display: 'block',
-                transition: 'opacity 0.3s ease-in-out',
+                cursor: 'grab',
+                touchAction: 'none',
               }}
             />
 
-            {/* Floating Hint Overlay */}
+            {/* Floating Interaction Hint Overlay */}
             <div
               style={{
                 position: 'absolute',
@@ -259,10 +397,12 @@ export default function HeadphonePage() {
                 gap: '8px',
                 fontSize: '12px',
                 color: '#B0B5C4',
+                pointerEvents: 'none',
+                zIndex: 3,
               }}
             >
-              <Radio size={13} color={activeMode.accent} />
-              <span>{activeMode.description}</span>
+              <Rotate3d size={13} color="#C9A86A" />
+              <span>Click & Drag to Orbit 3D · Click Swatches & Presets inside Canvas</span>
             </div>
           </div>
 
@@ -281,7 +421,7 @@ export default function HeadphonePage() {
               return (
                 <button
                   key={mode.id}
-                  onClick={() => setActiveMode(mode)}
+                  onClick={() => handleSelectMode(mode)}
                   style={{
                     background: isSelected ? 'rgba(255, 255, 255, 0.08)' : '#12141A',
                     border: 'none',
