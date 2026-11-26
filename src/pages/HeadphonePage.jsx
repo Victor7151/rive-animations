@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Rive, Layout, Fit, Alignment } from '@rive-app/canvas';
+import { Rive, Layout, Fit, Alignment, RuntimeLoader } from '@rive-app/webgl2-threads';
 import {
   Sparkles,
   Layers,
@@ -122,6 +122,11 @@ export default function HeadphonePage() {
     let riveInstance = null;
 
     try {
+      RuntimeLoader.setWasmUrl('/rive.wasm');
+      RuntimeLoader.setWasmFallbackUrl('/rive_fallback.wasm');
+      RuntimeLoader.setWasmThreadsUrl('/rive_threads.wasm');
+      console.log('[Headphone Rive] RuntimeLoader refusal reason:', RuntimeLoader.threadsRefusal);
+
       riveInstance = new Rive({
         src: '/headphone.riv',
         canvas: canvas,
