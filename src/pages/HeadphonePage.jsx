@@ -83,7 +83,14 @@ export default function HeadphonePage() {
     try {
       const rive = riveRef.current;
       if (!rive) return;
-      const vmi = rive.viewModelInstance;
+      let vmi = rive.viewModelInstance;
+      if (!vmi) {
+        const vm = rive.viewModelByName('Headphone');
+        if (vm) {
+          vmi = vm.defaultInstance();
+          rive.bindViewModelInstance(vmi);
+        }
+      }
       if (!vmi) {
         console.warn('[Headphone Rive] No viewModelInstance found');
         return;
@@ -172,19 +179,23 @@ export default function HeadphonePage() {
         }),
         onLoad: () => {
           console.log('[Headphone Rive] Loaded successfully!');
+          window.__riveInstance = riveInstance;
           if (riveInstance) {
             riveInstance.resizeDrawingSurfaceToCanvas();
+            const vm = riveInstance.viewModelByName('Headphone');
+            if (vm) {
+              const vmi = vm.defaultInstance();
+              riveInstance.bindViewModelInstance(vmi);
+            }
             // Sync initial state once loaded
-            setTimeout(() => {
-              updateRiveState({
-                engraving: engravingText,
-                colorway: activeColorway,
-                lightPreset: activeLight,
-                exploded: isExploded,
-                xray: isXray,
-                showHotspots: showHotspots,
-              });
-            }, 50);
+            updateRiveState({
+              engraving: engravingText,
+              colorway: activeColorway,
+              lightPreset: activeLight,
+              exploded: isExploded,
+              xray: isXray,
+              showHotspots: showHotspots,
+            });
           }
           setIsLoaded(true);
           setHasError(false);
