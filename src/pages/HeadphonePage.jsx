@@ -20,6 +20,8 @@ import {
   Palette,
   Lightbulb,
   Pin,
+  Search,
+  Crosshair,
 } from 'lucide-react';
 
 const COLORWAYS = [
@@ -55,6 +57,13 @@ const LIGHT_PRESETS = [
   { id: 2, label: 'Warm Sunset', icon: Flame, color: '#FFA834' },
 ];
 
+const FOCUS_TARGETS = [
+  { id: 0, label: 'Full Overview', short: 'Overview', icon: Maximize2, desc: 'Complete 3D perspective' },
+  { id: 1, label: 'Laser Monogram', short: 'Monogram', icon: Type, desc: 'Laser-etched outer cap disc' },
+  { id: 2, label: '40mm Driver', short: 'Driver', icon: Volume2, desc: 'Acoustic beryllium chamber' },
+  { id: 3, label: 'CNC Slider', short: 'Slider', icon: Layers, desc: 'Stepless micrometer rail' },
+];
+
 const SPECS = [
   { label: 'Transducer', value: '40mm Custom Beryllium Diaphragm', icon: Volume2 },
   { label: 'Chamber Material', value: 'CNC-Milled Aerospace Aluminum', icon: Cpu },
@@ -68,6 +77,7 @@ export default function HeadphonePage() {
   const [isExploded, setIsExploded] = useState(false);
   const [isXray, setIsXray] = useState(false);
   const [showHotspots, setShowHotspots] = useState(true);
+  const [focusTarget, setFocusTarget] = useState(0);
   const [engravingText, setEngravingText] = useState('VICTOR');
 
   const [isLoaded, setIsLoaded] = useState(false);
@@ -146,6 +156,11 @@ export default function HeadphonePage() {
       if ('showHotspots' in updates) {
         const p = vmi.boolean('showHotspots');
         if (p) p.value = Boolean(updates.showHotspots);
+      }
+
+      if ('focusTarget' in updates) {
+        const p = vmi.number('focusTarget');
+        if (p) p.value = Number(updates.focusTarget);
       }
 
       // Reapply data bindings across the artboard & refresh canvas
@@ -260,9 +275,19 @@ export default function HeadphonePage() {
     updateRiveState({ showHotspots: next });
   };
 
-  const handleEngravingChange = (text) => {
+  const handleFocusChange = (targetId) => {
+    setFocusTarget(targetId);
+    updateRiveState({ focusTarget: targetId });
+  };
+
+  const handleEngravingChange = (text, zoomIn = false) => {
     setEngravingText(text);
-    updateRiveState({ engraving: text });
+    if (zoomIn && focusTarget !== 1) {
+      setFocusTarget(1);
+      updateRiveState({ engraving: text, focusTarget: 1 });
+    } else {
+      updateRiveState({ engraving: text });
+    }
   };
 
   const selectedColor = COLORWAYS[activeColorway];
@@ -379,6 +404,52 @@ export default function HeadphonePage() {
               </span>
             </div>
 
+            {/* Camera Focus & Zoom Quick Switcher */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
+                background: 'rgba(0, 0, 0, 0.45)',
+                padding: '4px 6px',
+                borderRadius: '10px',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginRight: '4px', color: '#8E94A4', fontSize: '11px', fontWeight: 600 }}>
+                <Crosshair size={13} color="#C9A86A" />
+                <span style={{ display: 'none', md: 'inline' }}>CAMERA:</span>
+              </div>
+              {FOCUS_TARGETS.map((t) => {
+                const isTarget = focusTarget === t.id;
+                const Icon = t.icon;
+                return (
+                  <button
+                    key={t.id}
+                    onClick={() => handleFocusChange(t.id)}
+                    title={t.desc}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      padding: '5px 10px',
+                      borderRadius: '7px',
+                      background: isTarget ? '#C9A86A' : 'transparent',
+                      color: isTarget ? '#0D0E12' : '#8E94A4',
+                      border: 'none',
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      transition: 'all 0.15s',
+                    }}
+                  >
+                    <Icon size={12} />
+                    <span>{t.short}</span>
+                  </button>
+                );
+              })}
+            </div>
+
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <a
                 href={RIVE_URL}
@@ -466,6 +537,52 @@ export default function HeadphonePage() {
               }}
             />
 
+            {/* Active Camera Target & Zoom Pill */}
+            {focusTarget > 0 && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '20px',
+                  left: '24px',
+                  background: 'rgba(15, 17, 23, 0.92)',
+                  backdropFilter: 'blur(12px)',
+                  padding: '8px 14px',
+                  borderRadius: '10px',
+                  border: '1px solid rgba(201, 168, 106, 0.5)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  fontSize: '12px',
+                  color: '#FFFFFF',
+                  zIndex: 3,
+                  boxShadow: '0 8px 30px rgba(0,0,0,0.6)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <Crosshair size={14} color="#C9A86A" />
+                  <span>
+                    <strong>ZOOM LOCKED:</strong> {FOCUS_TARGETS[focusTarget].label.toUpperCase()} (2.5×)
+                  </span>
+                </div>
+                <button
+                  onClick={() => handleFocusChange(0)}
+                  style={{
+                    background: 'rgba(255, 255, 255, 0.1)',
+                    border: '1px solid rgba(255, 255, 255, 0.2)',
+                    color: '#C9A86A',
+                    padding: '3px 10px',
+                    borderRadius: '6px',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    transition: 'all 0.15s',
+                  }}
+                >
+                  Reset View
+                </button>
+              </div>
+            )}
+
             {/* Floating Interaction Hint Overlay */}
             <div
               style={{
@@ -513,7 +630,8 @@ export default function HeadphonePage() {
                   type="text"
                   maxLength={10}
                   value={engravingText}
-                  onChange={(e) => handleEngravingChange(e.target.value)}
+                  onFocus={() => handleFocusChange(1)}
+                  onChange={(e) => handleEngravingChange(e.target.value, true)}
                   placeholder="Type name (e.g. VICTOR)..."
                   style={{
                     width: '100%',
@@ -521,12 +639,14 @@ export default function HeadphonePage() {
                     padding: '10px 14px',
                     borderRadius: '8px',
                     background: '#0D0E14',
-                    border: '1px solid rgba(201, 168, 106, 0.35)',
+                    border: focusTarget === 1 ? '1px solid #C9A86A' : '1px solid rgba(201, 168, 106, 0.35)',
+                    boxShadow: focusTarget === 1 ? '0 0 12px rgba(201, 168, 106, 0.2)' : 'none',
                     color: '#FFFFFF',
                     fontSize: '14px',
                     fontWeight: 600,
                     letterSpacing: '1px',
                     outline: 'none',
+                    transition: 'all 0.2s',
                   }}
                 />
               </div>
@@ -535,7 +655,7 @@ export default function HeadphonePage() {
                 {['VICTOR', 'AURA PRO', 'STUDIO 01', 'ALEX', 'JOHNNY'].map((preset) => (
                   <button
                     key={preset}
-                    onClick={() => handleEngravingChange(preset)}
+                    onClick={() => handleEngravingChange(preset, true)}
                     style={{
                       padding: '4px 10px',
                       borderRadius: '6px',
@@ -695,6 +815,62 @@ export default function HeadphonePage() {
                 >
                   3D Pins
                 </button>
+              </div>
+            </div>
+
+            {/* Control 5: 3D Camera Target & Macro Zoom */}
+            <div style={{ background: '#161822', padding: '18px 20px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#C9A86A', fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+                  <Crosshair size={15} />
+                  <span>3D Camera Macro Zoom</span>
+                </div>
+                {focusTarget > 0 && (
+                  <button
+                    onClick={() => handleFocusChange(0)}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      color: '#C9A86A',
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      textDecoration: 'underline',
+                    }}
+                  >
+                    Reset Zoom
+                  </button>
+                )}
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
+                {FOCUS_TARGETS.map((t) => {
+                  const isTarget = focusTarget === t.id;
+                  const Icon = t.icon;
+                  return (
+                    <button
+                      key={t.id}
+                      onClick={() => handleFocusChange(t.id)}
+                      style={{
+                        padding: '9px 10px',
+                        borderRadius: '8px',
+                        border: isTarget ? '1px solid #C9A86A' : '1px solid rgba(255, 255, 255, 0.08)',
+                        background: isTarget ? 'rgba(201, 168, 106, 0.18)' : 'rgba(0, 0, 0, 0.25)',
+                        color: isTarget ? '#C9A86A' : '#8E94A4',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '7px',
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        transition: 'all 0.15s',
+                        textAlign: 'left',
+                      }}
+                    >
+                      <Icon size={14} />
+                      <span style={{ color: isTarget ? '#FFFFFF' : '#8E94A4' }}>{t.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

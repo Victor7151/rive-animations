@@ -44,6 +44,7 @@ type Headphone = {
 	lightPreset: Input<number>, -- 0 = Studio Clean, 1 = Cyber Neon, 2 = Warm Sunset
 	xray: Input<boolean>, -- holographic x-ray acoustic anatomy mode
 	showHotspots: Input<boolean>, -- interactive 3D feature hotspot pins
+	focusTarget: Input<number>, -- 0 = Overview, 1 = Monogram Disc, 2 = Driver, 3 = Slider
 	angle: number,
 	tilt: number,
 	userTilt: number,
@@ -55,6 +56,9 @@ type Headphone = {
 	curExplode: number,
 	curXray: number,
 	curLight: number,
+	curZoom: number,
+	curPanX: number,
+	curPanY: number,
 	activeHotspot: number,
 	time: number,
 	curBase: Color,
@@ -324,6 +328,43 @@ end
 local function rebuild(self: Headphone, seconds: number)
 	self.time += seconds
 
+	-- camera focus & zoom targeting (0 = overview, 1 = disc monogram, 2 = 40mm driver, 3 = slider)
+	local focus = math.round(self.focusTarget)
+	if focus == 0 and self.activeHotspot > 0 then
+		focus = self.activeHotspot
+	end
+
+	local targetZoom = 1.0
+	local targetPanX = 0.0
+	local targetPanY = 0.0
+	local targetAngle: number? = nil
+	local targetTilt: number? = nil
+
+	if focus == 1 then -- Monogram Disc
+		targetZoom = 2.45
+		targetPanX = -45.0
+		targetPanY = -180.0
+		targetAngle = 1.45
+		targetTilt = 0.06
+	elseif focus == 2 then -- 40mm Acoustic Driver
+		targetZoom = 2.2
+		targetPanX = -55.0
+		targetPanY = -160.0
+		targetAngle = 1.25
+		targetTilt = 0.1
+	elseif focus == 3 then -- Stepless Headband Slider
+		targetZoom = 2.25
+		targetPanX = -70.0
+		targetPanY = 60.0
+		targetAngle = 0.95
+		targetTilt = 0.22
+	end
+
+	local zoomEase = if seconds == 0 then 1.0 else (1 - math.exp(-seconds * 6))
+	self.curZoom += (targetZoom - self.curZoom) * zoomEase
+	self.curPanX += (targetPanX - self.curPanX) * zoomEase
+	self.curPanY += (targetPanY - self.curPanY) * zoomEase
+
 	-- 3D orbit pointer drag momentum & idle auto-spin
 	if self.isDragging then
 		-- directly tracking pointer in pointerMove
@@ -331,12 +372,19 @@ local function rebuild(self: Headphone, seconds: number)
 		if math.abs(self.velYaw) > 0.001 then
 			self.angle += self.velYaw * seconds
 			self.velYaw *= math.exp(-seconds * 4)
+		elseif focus > 0 and targetAngle ~= nil then
+			local dAngle = (targetAngle - self.angle)
+			dAngle = (dAngle + math.pi) % (math.pi * 2) - math.pi
+			self.angle += dAngle * (1 - math.exp(-seconds * 4.5))
 		else
 			self.angle += seconds * self.spinSpeed
 		end
+
 		if math.abs(self.velPitch) > 0.001 then
 			self.userTilt = math.clamp(self.userTilt + self.velPitch * seconds, -0.65, 0.65)
 			self.velPitch *= math.exp(-seconds * 5)
+		elseif focus > 0 and targetTilt ~= nil then
+			self.userTilt += (targetTilt - self.userTilt) * (1 - math.exp(-seconds * 4.5))
 		else
 			self.userTilt += (0.22 - self.userTilt) * (1 - math.exp(-seconds * 2))
 		end
@@ -380,7 +428,9 @@ local function rebuild(self: Headphone, seconds: number)
 	self.haloPaint.color = self.curAccent
 	self.badgeStrokePaint.color = self.curAccent
 
-	local scale = self.size
+	local scale = self.size * self.curZoom
+	local panX = self.curPanX
+	local panY = self.curPanY
 	local ca, sa = math.cos(self.angle), math.sin(self.angle)
 	local tilt = self.userTilt + 0.04 * math.sin(self.time * 0.7)
 	self.tilt = tilt
@@ -402,7 +452,7 @@ local function rebuild(self: Headphone, seconds: number)
 		ty[i] = qy
 		tz[i] = qz
 		local s = FOCAL / (FOCAL + qz) * scale
-		sp[i] = Vector.xy(rx * s, qy * s + bob)
+		sp[i] = Vector.xy(rx * s + panX, qy * s + bob + panY)
 
 		local a, b, c = nx[i], ny[i], nz[i]
 		local ra = a * ca + c * sa
@@ -490,7 +540,7 @@ local function rebuild(self: Headphone, seconds: number)
 					local qy = y * cb - rz * sb
 					local qz = y * sb + rz * cb
 					local s = FOCAL / (FOCAL + qz) * scale
-					vb:add(Vector.xy(rx * s, qy * s + bob))
+					vb:add(Vector.xy(rx * s + panX, qy * s + bob + panY))
 				else
 					vb:add(sp[g])
 				end
@@ -517,7 +567,7 @@ local function rebuild(self: Headphone, seconds: number)
 			local qy = y * cb - rz * sb
 			local qz = y * sb + rz * cb
 			local s = FOCAL / (FOCAL + qz) * scale
-			return rx * s, qy * s + bob, qz
+			return rx * s + panX, qy * s + bob + panY, qz
 		end
 
 		for idx, hp in self.hotspots do
@@ -610,6 +660,9 @@ function init(self: Headphone, context: Context): boolean
 	self.curMat = self.material
 	self.curLight = self.lightPreset
 	self.curXray = if self.xray then 1.0 else 0.0
+	self.curZoom = 1.0
+	self.curPanX = 0.0
+	self.curPanY = 0.0
 
 	-- engraving setup
 	local font = context:font('Inter')
@@ -820,7 +873,9 @@ local function drawEngravingOnDisc(
 	cb: number,
 	sb: number,
 	bob: number,
-	scale: number
+	scale: number,
+	panX: number,
+	panY: number
 )
 	local nz = -normX * sa * cb
 	if nz >= -0.05 then
@@ -833,7 +888,7 @@ local function drawEngravingOnDisc(
 		local qy = y * cb - rz * sb
 		local qz = y * sb + rz * cb
 		local s = (FOCAL / (FOCAL + qz)) * scale
-		return rx * s, qy * s + bob
+		return rx * s + panX, qy * s + bob + panY
 	end
 
 	local s0x, s0y = tfProj(cx, cy, cz)
@@ -896,7 +951,9 @@ local function drawInternalAcousticCore(
 	cb: number,
 	sb: number,
 	bob: number,
-	scale: number
+	scale: number,
+	panX: number,
+	panY: number
 )
 	local function tfProj(x: number, y: number, z: number): (number, number)
 		local rx = x * ca + z * sa
@@ -904,7 +961,7 @@ local function drawInternalAcousticCore(
 		local qy = y * cb - rz * sb
 		local qz = y * sb + rz * cb
 		local s = (FOCAL / (FOCAL + qz)) * scale
-		return rx * s, qy * s + bob
+		return rx * s + panX, qy * s + bob + panY
 	end
 
 	local s0x, s0y = tfProj(cx, cy, cz)
@@ -933,7 +990,9 @@ function draw(self: Headphone, renderer: Renderer)
 		return
 	end
 
-	local scale = self.size
+	local scale = self.size * self.curZoom
+	local panX = self.curPanX
+	local panY = self.curPanY
 	local ca, sa = math.cos(self.angle), math.sin(self.angle)
 	local cb, sb = math.cos(self.tilt), math.sin(self.tilt)
 	local bob = math.sin(self.time * 1.3) * 6
@@ -983,7 +1042,9 @@ function draw(self: Headphone, renderer: Renderer)
 				cb,
 				sb,
 				bob,
-				scale
+				scale,
+				panX,
+				panY
 			)
 			if xrayAmt > 0.05 then
 				local coreX = signX * (72.0 - 8 * explodeAmt)
@@ -1000,7 +1061,9 @@ function draw(self: Headphone, renderer: Renderer)
 					cb,
 					sb,
 					bob,
-					scale
+					scale,
+					panX,
+					panY
 				)
 			end
 		end
@@ -1102,6 +1165,7 @@ return function(): Node<Headphone>
 		lightPreset = 0,
 		xray = false,
 		showHotspots = true,
+		focusTarget = 0,
 		angle = 0.6,
 		tilt = 0.22,
 		userTilt = 0.22,
@@ -1113,6 +1177,9 @@ return function(): Node<Headphone>
 		curExplode = 0,
 		curXray = 0,
 		curLight = 0,
+		curZoom = 1.0,
+		curPanX = 0,
+		curPanY = 0,
 		activeHotspot = 0,
 		time = 0,
 		curBase = 0xFF2E3038,

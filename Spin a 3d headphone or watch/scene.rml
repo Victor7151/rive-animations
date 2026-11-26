@@ -34,6 +34,9 @@
                     <ScriptInputBoolean propertyValue="true" name="showHotspots" id="1:11506">
                         <DataBindContext sourcePathIds="1:173-1:11508" propertyKey="245" id="1:11507"/>
                     </ScriptInputBoolean>
+                    <ScriptInputNumber propertyValue="0" name="focusTarget" id="1:11520">
+                        <DataBindContext sourcePathIds="1:173-1:11522" propertyKey="243" id="1:11521"/>
+                    </ScriptInputNumber>
                 </ScriptedDrawable>
                 <Shape x="300" y="300" name="Glow" id="1:4">
                     <Ellipse width="600" height="600" name="Path" id="1:5"/>
@@ -889,6 +892,7 @@
         <ViewModelPropertyNumber name="lightPreset" id="1:11502"/>
         <ViewModelPropertyBoolean name="xray" id="1:11505"/>
         <ViewModelPropertyBoolean name="showHotspots" id="1:11508"/>
+        <ViewModelPropertyNumber name="focusTarget" id="1:11522"/>
         <ViewModelInstance exports="true" name="Default" id="1:174">
             <ViewModelInstanceString propertyValue="Midnight Graphite" viewModelPropertyId="1:175" id="1:115"/>
             <ViewModelInstanceString propertyValue="Anodised aluminium" viewModelPropertyId="1:176" id="1:116"/>
@@ -903,6 +907,7 @@
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:11502" id="1:11509"/>
             <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="1:11505" id="1:11510"/>
             <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="1:11508" id="1:11511"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:11522" id="1:11523"/>
         </ViewModelInstance>
     </ViewModel>
 </Rive>
