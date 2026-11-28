@@ -4,12 +4,14 @@ import ShowcaseNav from './components/ShowcaseNav.jsx';
 const DeskLampPage = lazy(() => import('./pages/DeskLampPage.jsx'));
 const WardrobePage = lazy(() => import('./pages/WardrobePage.jsx'));
 const HeadphonePage = lazy(() => import('./pages/HeadphonePage.jsx'));
+const DesertRangerPage = lazy(() => import('./pages/DesertRangerPage.jsx'));
 
 /*
  * Tiny dependency-free router.
  * "/"          -> Desk lamp (the original Lamplight site)
  * "/wardrobe"  -> Interactive oak wardrobe pitch
  * "/headphone" -> Aura Pro X (Interactive 3D Headphone Showcase)
+ * "/desert-ranger" -> Desert Ranger (the run-and-gun game; keeps its save in localStorage)
  */
 const PAGES = {
   'desk-lamp': {
@@ -27,12 +29,18 @@ const PAGES = {
     title: 'Aura Pro X — 3D Spatial Audio & Rive Showcase',
     Component: HeadphonePage,
   },
+  'desert-ranger': {
+    path: '/desert-ranger',
+    title: 'Desert Ranger — A Rive Run-and-Gun',
+    Component: DesertRangerPage,
+  },
 };
 
 function pageFromPath(pathname) {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/wardrobe') return 'wardrobe';
   if (clean === '/headphone') return 'headphone';
+  if (clean === '/desert-ranger') return 'desert-ranger';
   return 'desk-lamp';
 }
 

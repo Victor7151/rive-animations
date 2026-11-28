@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "desert:publish": "rive desert-ranger --publish && node -e \"require('fs').copyFileSync('desert-ranger/build/desert-ranger.riv','public/desert-ranger.riv')\""
   },
   "dependencies": {
     "@rive-app/canvas": "^2.48.0",

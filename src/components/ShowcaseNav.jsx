@@ -40,6 +40,19 @@ export default function ShowcaseNav({ currentPage, onNavigate }) {
         </svg>
       ),
     },
+    {
+      id: 'desert-ranger',
+      path: '/desert-ranger',
+      title: 'Desert Ranger',
+      badge: 'Game',
+      icon: (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M2 20h20" />
+          <path d="M5 20l5-9 3 5 2-3 4 7" />
+          <circle cx="17" cy="6" r="2" />
+        </svg>
+      ),
+    },
   ];
 
   return (

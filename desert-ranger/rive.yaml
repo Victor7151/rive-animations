@@ -1,0 +1,11 @@
+name: desert-ranger
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+scripting: wasm
+main: Home
+exclude:
+  - work
+  - tools
+  - source
+  - review
