@@ -1,0 +1,7 @@
+name: Loot Chest Reveal
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+push:
+  projectId: 211532
+  fileId: 2762455

@@ -6,6 +6,7 @@ const WardrobePage = lazy(() => import('./pages/WardrobePage.jsx'));
 const HeadphonePage = lazy(() => import('./pages/HeadphonePage.jsx'));
 const DesertRangerPage = lazy(() => import('./pages/DesertRangerPage.jsx'));
 const RacingHudPage = lazy(() => import('./pages/RacingHudPage.jsx'));
+const LootChestPage = lazy(() => import('./pages/LootChestPage.jsx'));
 
 /*
  * Tiny dependency-free router.
@@ -41,6 +42,11 @@ const PAGES = {
     title: 'Apex Racing HUD — Dynamic Game Telemetry for Unity & Web',
     Component: RacingHudPage,
   },
+  'loot-chest': {
+    path: '/loot-chest',
+    title: 'Loot Chest & Card Reveal — Gacha VFX for Unity & Web',
+    Component: LootChestPage,
+  },
 };
 
 function pageFromPath(pathname) {
@@ -49,6 +55,7 @@ function pageFromPath(pathname) {
   if (clean === '/headphone') return 'headphone';
   if (clean === '/desert-ranger') return 'desert-ranger';
   if (clean === '/racing-hud') return 'racing-hud';
+  if (clean === '/loot-chest') return 'loot-chest';
   return 'desk-lamp';
 }
 
