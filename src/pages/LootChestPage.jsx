@@ -23,6 +23,12 @@ const RARITY_TIERS = [
   { id: 4, label: 'Mythic', color: '#F43F5E', glow: 'rgba(244,63,94,0.32)', presetName: 'ASTRAL BLADE', presetStat: '+420 ATK  •  CRIT +18%' },
 ];
 
+const MATERIAL_PRESETS = [
+  { id: 0, label: 'Royal Mahogany', sub: 'Wood & Gold', primary: '#6E2E17', accent: '#D49A34' },
+  { id: 1, label: 'Obsidian Vault', sub: 'Stone & Brass', primary: '#252B3B', accent: '#B07C38' },
+  { id: 2, label: 'Cyber Titanium', sub: 'Steel & Chrome', primary: '#475569', accent: '#DCE6F2' },
+];
+
 const UNITY_CSHARP_SNIPPET = `using Rive;
 using UnityEngine;
 
@@ -39,9 +45,10 @@ public class LootChestController : MonoBehaviour
         _vmi.GetBooleanProperty("autoDemo").Value = false;
     }
 
-    public void TriggerReward(int rarityTier, string itemName, string statLine)
+    public void TriggerReward(int rarityTier, int materialPreset, string itemName, string statLine)
     {
         _vmi.GetNumberProperty("rarity").Value = rarityTier; // 0..4
+        _vmi.GetNumberProperty("materialPreset").Value = materialPreset; // 0..2
         _vmi.GetStringProperty("rewardName").Value = itemName;
         _vmi.GetStringProperty("rewardStat").Value = statLine;
         _vmi.GetBooleanProperty("isFlipped").Value = false;
@@ -56,6 +63,7 @@ const RIVE_EDITOR_URL = 'https://editor.rive.app/file/loot-chest-reveal/2762455'
 
 export default function LootChestPage() {
   const [rarity, setRarity] = useState(4);
+  const [materialPreset, setMaterialPreset] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
   const [isFlipped, setIsFlipped] = useState(false);
   const [autoDemo, setAutoDemo] = useState(true);
@@ -90,6 +98,10 @@ export default function LootChestPage() {
       if ('rarity' in updates) {
         const p = vmi.number('rarity');
         if (p) p.value = Number(updates.rarity);
+      }
+      if ('materialPreset' in updates) {
+        const p = vmi.number('materialPreset');
+        if (p) p.value = Number(updates.materialPreset);
       }
       if ('isOpen' in updates) {
         const p = vmi.boolean('isOpen');
@@ -156,7 +168,7 @@ export default function LootChestPage() {
               const vmi = vm.defaultInstance();
               riveInstance.bindViewModelInstance(vmi);
             }
-            syncRive({ rarity, isOpen, isFlipped, autoDemo, rewardName, rewardStat });
+            syncRive({ rarity, materialPreset, isOpen, isFlipped, autoDemo, rewardName, rewardStat });
             setTimeout(() => {
               if (riveInstance) riveInstance.resizeDrawingSurfaceToCanvas();
             }, 100);
@@ -255,7 +267,7 @@ export default function LootChestPage() {
                 </span>
               </h1>
               <p className="text-xs text-white/45">
-                3D-Perspective Chest, Physics Burst VFX &amp; Holographic Card Flip
+                3D Mesh &amp; PBR Matcap Shading, Drag-to-Orbit &amp; Holographic Card Reveal
               </p>
             </div>
           </div>
@@ -301,7 +313,7 @@ export default function LootChestPage() {
                 {autoDemo ? 'AUTO-DEMO LOOP' : isOpen ? (isFlipped ? 'REWARD REVEALED' : 'TAP CARD TO FLIP') : 'CHEST LOCKED'}
               </span>
               <span className="text-[11px] text-white/40 font-mono hidden sm:inline">
-                Click Chest or Card · Hover for 3D Tilt
+                Drag to Orbit 3D Chest · Tap to Open
               </span>
             </div>
 
@@ -332,16 +344,16 @@ export default function LootChestPage() {
 
             <div className="relative z-10 grid grid-cols-3 gap-3 mt-3">
               <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
-                <p className="text-[10px] font-mono uppercase tracking-wider text-white/40">VFX Engine</p>
-                <p className="text-xs font-medium text-white mt-0.5">28 Burst Particles + Rays</p>
+                <p className="text-[10px] font-mono uppercase tracking-wider text-white/40">3D Renderer</p>
+                <p className="text-xs font-medium text-white mt-0.5">PBR Matcap + Wood Grain</p>
               </div>
               <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
-                <p className="text-[10px] font-mono uppercase tracking-wider text-white/40">Card Shader</p>
-                <p className="text-xs font-medium text-white mt-0.5">3D Flip + Holo Sheen</p>
+                <p className="text-[10px] font-mono uppercase tracking-wider text-white/40">VFX &amp; Card</p>
+                <p className="text-xs font-medium text-white mt-0.5">28 Particles + Holo Flip</p>
               </div>
               <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
                 <p className="text-[10px] font-mono uppercase tracking-wider text-white/40">Integration</p>
-                <p className="text-xs font-medium text-white mt-0.5">8 ViewModel Bindings</p>
+                <p className="text-xs font-medium text-white mt-0.5">9 ViewModel Bindings</p>
               </div>
             </div>
           </div>
@@ -396,7 +408,7 @@ export default function LootChestPage() {
               {/* Rarity Tier Selector */}
               <div className="pt-2 border-t border-white/10">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-white/45 block mb-2.5">
-                  Rarity Tier (Changes VFX, Emblem &amp; Aura)
+                  Rarity Tier (Changes VFX, Gem &amp; Card)
                 </span>
                 <div className="grid grid-cols-5 gap-1.5">
                   {RARITY_TIERS.map((tier) => {
@@ -413,6 +425,39 @@ export default function LootChestPage() {
                       >
                         <span className="w-3 h-3 rounded-full" style={{ backgroundColor: tier.color }} />
                         <span>{tier.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 3D Chest Material Finish Preset */}
+              <div className="pt-2 border-t border-white/10">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-white/45 block mb-2.5">
+                  3D PBR Material Finish
+                </span>
+                <div className="grid grid-cols-3 gap-2">
+                  {MATERIAL_PRESETS.map((mat) => {
+                    const active = materialPreset === mat.id;
+                    return (
+                      <button
+                        key={mat.id}
+                        onClick={() => {
+                          setMaterialPreset(mat.id);
+                          syncRive({ materialPreset: mat.id });
+                        }}
+                        className={`p-2.5 rounded-xl border text-left transition-all ${
+                          active
+                            ? 'bg-white/10 border-white/40 text-white'
+                            : 'bg-white/[0.02] border-white/10 text-white/55 hover:text-white'
+                        }`}
+                      >
+                        <div className="flex items-center gap-1.5 mb-1">
+                          <span className="w-2.5 h-2.5 rounded-full border border-white/25" style={{ backgroundColor: mat.primary }} />
+                          <span className="w-2.5 h-2.5 rounded-full border border-white/25" style={{ backgroundColor: mat.accent }} />
+                        </div>
+                        <p className="text-[11px] font-semibold leading-tight">{mat.label}</p>
+                        <p className="text-[9.5px] font-mono text-white/45 mt-0.5">{mat.sub}</p>
                       </button>
                     );
                   })}

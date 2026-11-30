@@ -10,6 +10,9 @@
             <ScriptInputNumber propertyValue="4" name="rarity" id="0:401">
                 <DataBindContext sourcePathIds="0:500-0:510" propertyKey="243" id="0:402"/>
             </ScriptInputNumber>
+            <ScriptInputNumber propertyValue="0" name="materialPreset" id="0:417">
+                <DataBindContext sourcePathIds="0:500-0:518" propertyKey="243" id="0:418"/>
+            </ScriptInputNumber>
             <ScriptInputBoolean propertyValue="false" name="isOpen" id="0:403">
                 <DataBindContext sourcePathIds="0:500-0:511" propertyKey="245" id="0:404"/>
             </ScriptInputBoolean>
@@ -59,6 +62,7 @@
         <ViewModelPropertyNumber name="pointerX" id="0:515"/>
         <ViewModelPropertyNumber name="pointerY" id="0:516"/>
         <ViewModelPropertyBoolean name="autoDemo" id="0:517"/>
+        <ViewModelPropertyNumber name="materialPreset" id="0:518"/>
         <ViewModelInstance exports="true" name="Default" id="0:501">
             <ViewModelInstanceNumber propertyValue="4" viewModelPropertyId="0:510" id="0:520"/>
             <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:511" id="0:521"/>
@@ -68,6 +72,7 @@
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:515" id="0:525"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:516" id="0:526"/>
             <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:517" id="0:527"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:518" id="0:590"/>
         </ViewModelInstance>
     </ViewModel>
 </Rive>
