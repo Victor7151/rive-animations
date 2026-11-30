@@ -5,6 +5,7 @@ const DeskLampPage = lazy(() => import('./pages/DeskLampPage.jsx'));
 const WardrobePage = lazy(() => import('./pages/WardrobePage.jsx'));
 const HeadphonePage = lazy(() => import('./pages/HeadphonePage.jsx'));
 const DesertRangerPage = lazy(() => import('./pages/DesertRangerPage.jsx'));
+const RacingHudPage = lazy(() => import('./pages/RacingHudPage.jsx'));
 
 /*
  * Tiny dependency-free router.
@@ -12,6 +13,7 @@ const DesertRangerPage = lazy(() => import('./pages/DesertRangerPage.jsx'));
  * "/wardrobe"  -> Interactive oak wardrobe pitch
  * "/headphone" -> Aura Pro X (Interactive 3D Headphone Showcase)
  * "/desert-ranger" -> Desert Ranger (the run-and-gun game; keeps its save in localStorage)
+ * "/racing-hud"    -> Apex Racing HUD (AAA Game Telemetry & Unity HUD)
  */
 const PAGES = {
   'desk-lamp': {
@@ -34,6 +36,11 @@ const PAGES = {
     title: 'Desert Ranger — A Rive Run-and-Gun',
     Component: DesertRangerPage,
   },
+  'racing-hud': {
+    path: '/racing-hud',
+    title: 'Apex Racing HUD — Dynamic Game Telemetry for Unity & Web',
+    Component: RacingHudPage,
+  },
 };
 
 function pageFromPath(pathname) {
@@ -41,6 +48,7 @@ function pageFromPath(pathname) {
   if (clean === '/wardrobe') return 'wardrobe';
   if (clean === '/headphone') return 'headphone';
   if (clean === '/desert-ranger') return 'desert-ranger';
+  if (clean === '/racing-hud') return 'racing-hud';
   return 'desk-lamp';
 }
 

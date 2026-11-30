@@ -1,0 +1,83 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:500" viewModelInstanceId="0:501" styleId="0:5" width="1920" height="1080" name="Apex Racing HUD" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <Fill name="Background" id="0:3">
+            <SolidColor colorValue="00000000" name="Transparent" id="0:4"/>
+        </Fill>
+
+        <ScriptedDrawable scriptAssetId="0:301" x="0" y="0" name="Telemetry HUD" id="0:400">
+            <ScriptInputNumber propertyValue="278" name="speed" id="0:401">
+                <DataBindContext sourcePathIds="0:500-0:510" propertyKey="243" id="0:402"/>
+            </ScriptInputNumber>
+            <ScriptInputNumber propertyValue="8200" name="rpm" id="0:403">
+                <DataBindContext sourcePathIds="0:500-0:511" propertyKey="243" id="0:404"/>
+            </ScriptInputNumber>
+            <ScriptInputNumber propertyValue="6" name="gear" id="0:405">
+                <DataBindContext sourcePathIds="0:500-0:512" propertyKey="243" id="0:406"/>
+            </ScriptInputNumber>
+            <ScriptInputNumber propertyValue="65" name="boost" id="0:407">
+                <DataBindContext sourcePathIds="0:500-0:513" propertyKey="243" id="0:408"/>
+            </ScriptInputNumber>
+            <ScriptInputBoolean propertyValue="false" name="isBoosting" id="0:409">
+                <DataBindContext sourcePathIds="0:500-0:514" propertyKey="245" id="0:410"/>
+            </ScriptInputBoolean>
+            <ScriptInputNumber propertyValue="320" name="heading" id="0:411">
+                <DataBindContext sourcePathIds="0:500-0:515" propertyKey="243" id="0:412"/>
+            </ScriptInputNumber>
+            <ScriptInputBoolean propertyValue="false" name="tcs" id="0:413">
+                <DataBindContext sourcePathIds="0:500-0:516" propertyKey="245" id="0:414"/>
+            </ScriptInputBoolean>
+            <ScriptInputBoolean propertyValue="false" name="abs" id="0:415">
+                <DataBindContext sourcePathIds="0:500-0:517" propertyKey="245" id="0:416"/>
+            </ScriptInputBoolean>
+            <ScriptInputNumber propertyValue="1250" name="comboScore" id="0:417">
+                <DataBindContext sourcePathIds="0:500-0:518" propertyKey="243" id="0:418"/>
+            </ScriptInputNumber>
+            <ScriptInputBoolean propertyValue="true" name="autoDrive" id="0:419">
+                <DataBindContext sourcePathIds="0:500-0:519" propertyKey="245" id="0:420"/>
+            </ScriptInputBoolean>
+        </ScriptedDrawable>
+
+        <StateMachine name="HUD State Machine" id="0:7">
+            <StateMachineLayer name="Base Layer" id="0:8">
+                <AnyState x="200" y="-120" id="0:530"/>
+                <ExitState x="400" y="-120" id="0:531"/>
+                <EntryState id="0:532">
+                    <StateTransition stateToId="0:12" id="0:533"/>
+                </EntryState>
+                <AnimationState x="200" animationId="0:6" id="0:12"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation duration="60" name="Idle" id="0:6"/>
+    </Artboard>
+
+    <FontAsset file="Inter.ttf" name="Inter" id="0:200"/>
+    <ScriptAsset file="TelemetryHUD.luau" compilationOrder="1" scriptProtocolValue="node" codeFileId="0:300" name="TelemetryHUD" id="0:301"/>
+
+    <ViewModel defaultInstanceId="0:501" name="Telemetry" id="0:500">
+        <ViewModelPropertyNumber name="speed" id="0:510"/>
+        <ViewModelPropertyNumber name="rpm" id="0:511"/>
+        <ViewModelPropertyNumber name="gear" id="0:512"/>
+        <ViewModelPropertyNumber name="boost" id="0:513"/>
+        <ViewModelPropertyBoolean name="isBoosting" id="0:514"/>
+        <ViewModelPropertyNumber name="heading" id="0:515"/>
+        <ViewModelPropertyBoolean name="tcs" id="0:516"/>
+        <ViewModelPropertyBoolean name="abs" id="0:517"/>
+        <ViewModelPropertyNumber name="comboScore" id="0:518"/>
+        <ViewModelPropertyBoolean name="autoDrive" id="0:519"/>
+        <ViewModelInstance exports="true" name="Default" id="0:501">
+            <ViewModelInstanceNumber propertyValue="278" viewModelPropertyId="0:510" id="0:520"/>
+            <ViewModelInstanceNumber propertyValue="8200" viewModelPropertyId="0:511" id="0:521"/>
+            <ViewModelInstanceNumber propertyValue="6" viewModelPropertyId="0:512" id="0:522"/>
+            <ViewModelInstanceNumber propertyValue="65" viewModelPropertyId="0:513" id="0:523"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:514" id="0:524"/>
+            <ViewModelInstanceNumber propertyValue="320" viewModelPropertyId="0:515" id="0:525"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:516" id="0:526"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:517" id="0:527"/>
+            <ViewModelInstanceNumber propertyValue="1250" viewModelPropertyId="0:518" id="0:528"/>
+            <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:519" id="0:529"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>
