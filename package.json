@@ -7,7 +7,8 @@
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "desert:publish": "rive desert-ranger --publish && node -e \"require('fs').copyFileSync('desert-ranger/build/desert-ranger.riv','public/desert-ranger.riv')\""
+    "desert:publish": "rive desert-ranger --publish && node -e \"require('fs').copyFileSync('desert-ranger/build/desert-ranger.riv','public/desert-ranger.riv')\"",
+    "shield:publish": "rive energy-shield --publish && node -e \"require('fs').copyFileSync('energy-shield/build/energy-shield.riv','public/energy-shield.riv')\""
   },
   "dependencies": {
     "@rive-app/canvas": "^2.48.0",

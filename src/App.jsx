@@ -7,6 +7,7 @@ const HeadphonePage = lazy(() => import('./pages/HeadphonePage.jsx'));
 const DesertRangerPage = lazy(() => import('./pages/DesertRangerPage.jsx'));
 const RacingHudPage = lazy(() => import('./pages/RacingHudPage.jsx'));
 const LootChestPage = lazy(() => import('./pages/LootChestPage.jsx'));
+const EnergyShieldPage = lazy(() => import('./pages/EnergyShieldPage.jsx'));
 
 /*
  * Tiny dependency-free router.
@@ -15,6 +16,8 @@ const LootChestPage = lazy(() => import('./pages/LootChestPage.jsx'));
  * "/headphone" -> Aura Pro X (Interactive 3D Headphone Showcase)
  * "/desert-ranger" -> Desert Ranger (the run-and-gun game; keeps its save in localStorage)
  * "/racing-hud"    -> Apex Racing HUD (AAA Game Telemetry & Unity HUD)
+ * "/loot-chest"    -> Loot Chest & Card Reveal
+ * "/energy-shield" -> Energy Shield (Blender .glb in a GPU Canvas, WGSL shader)
  */
 const PAGES = {
   'desk-lamp': {
@@ -47,6 +50,11 @@ const PAGES = {
     title: 'Loot Chest & Card Reveal — Gacha VFX for Unity & Web',
     Component: LootChestPage,
   },
+  'energy-shield': {
+    path: '/energy-shield',
+    title: 'Energy Shield — Real-time 3D from Blender in Rive',
+    Component: EnergyShieldPage,
+  },
 };
 
 function pageFromPath(pathname) {
@@ -56,6 +64,7 @@ function pageFromPath(pathname) {
   if (clean === '/desert-ranger') return 'desert-ranger';
   if (clean === '/racing-hud') return 'racing-hud';
   if (clean === '/loot-chest') return 'loot-chest';
+  if (clean === '/energy-shield') return 'energy-shield';
   return 'desk-lamp';
 }
 

@@ -1,0 +1,517 @@
+<Rive version="1" kind="fragment">
+    <!-- Modules are registered in document order: glb before main. -->
+    <ScriptAsset file="glb.luau" isModule="true" name="glb" id="0:92"/>
+    <ScriptAsset file="main.luau" name="main" id="0:91"/>
+    <BlobAsset file="energy_shield.glb" name="energy_shield" id="0:93"/>
+    <FontAsset file="JetBrainsMono.ttf" name="JetBrains Mono" id="0:90"/>
+
+    <!-- health: 100 -> 0.  Hit: -15 (clamped).  Reset: back to 100. -->
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="0" maxOutput="360"
+                              clampLower="true" clampUpper="true" name="Health to width" id="0:120"/>
+    <DataConverterToString decimals="0" round="true" name="Health label" id="0:121"/>
+    <DataConverterFormula name="Health minus hit" id="0:122">
+        <FormulaTokenFunction functionType="1"/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="1"/>
+        <FormulaTokenValue operationValue="15"/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <!-- compact: true -> 1 (display none) hides the in-scene HUD on small screens. -->
+    <DataConverterToNumber name="Compact to display" id="0:123"/>
+
+    <ViewModel defaultInstanceId="0:101" name="Shield" id="0:100">
+        <ViewModelPropertyNumber name="health" id="0:102"/>
+        <ViewModelPropertyTrigger name="hit" id="0:103"/>
+        <ViewModelPropertyTrigger name="reset" id="0:104"/>
+        <ViewModelPropertyBoolean name="compact" id="0:105"/>
+        <ViewModelInstance exports="true" name="Default" id="0:101">
+            <ViewModelInstanceNumber propertyValue="100" viewModelPropertyId="0:102"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:103"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:104"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:105"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:100" viewModelInstanceId="0:101"
+              styleId="0:5" width="960" height="640" name="Energy Shield" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <Fill name="Background">
+            <SolidColor colorValue="FF04070D" name="Color"/>
+        </Fill>
+
+        <LayoutComponent clip="true" width="960" height="640" styleId="0:11" name="Root" id="0:10">
+            <LayoutComponentStyle flexDirectionValue="column"
+                                  layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                  name="Root Style" id="0:11"/>
+
+            <!-- 3D viewport: the script fills this box. -->
+            <LayoutComponent clip="true" width="960" height="543" styleId="0:13" name="Viewport" id="0:12">
+                <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                      name="Viewport Style" id="0:13"/>
+                <ScriptedLayout scriptAssetId="0:91" name="Shield Scene" id="0:20">
+                    <ScriptInputNumber propertyValue="0" name="power" id="0:21"/>
+                    <ScriptInputNumber propertyValue="0" name="damage" id="0:22"/>
+                    <ScriptInputNumber propertyValue="0" name="flash" id="0:23"/>
+                    <ScriptInputNumber propertyValue="0" name="mode" id="0:24"/>
+                </ScriptedLayout>
+            </LayoutComponent>
+
+            <!-- Divider between the viewport and the HUD. -->
+            <LayoutComponent width="960" height="1" styleId="0:27" name="Divider" id="0:26">
+                <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="fixed"
+                                      name="Divider Style" id="0:27">
+                    <DataBindContext sourcePathIds="0:100-0:105" propertyKey="596" converterId="0:123"/>
+                </LayoutComponentStyle>
+                <Fill name="Fill"><SolidColor colorValue="FF12414D" name="C"/></Fill>
+            </LayoutComponent>
+
+            <!-- HUD -->
+            <LayoutComponent clip="false" width="960" height="96" styleId="0:31" name="HUD" id="0:30">
+                <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="spaceBetweenCenter"
+                                      paddingLeft="32" paddingRight="32"
+                                      layoutWidthScaleType="fill" layoutHeightScaleType="fixed"
+                                      name="HUD Style" id="0:31">
+                    <DataBindContext sourcePathIds="0:100-0:105" propertyKey="596" converterId="0:123"/>
+                </LayoutComponentStyle>
+                <Fill name="Fill"><SolidColor colorValue="FF070B12" name="C"/></Fill>
+
+                <LayoutComponent clip="false" styleId="0:33" name="Readout" id="0:32">
+                    <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="centerLeft"
+                                          gapVertical="10"
+                                          layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                          name="Readout Style" id="0:33"/>
+
+                    <LayoutComponent clip="false" styleId="0:35" name="Title Row" id="0:34">
+                        <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="centerLeft"
+                                              gapHorizontal="12"
+                                              layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                              name="Title Row Style" id="0:35"/>
+                        <Text sizingValue="autoWidth" name="Shield Label" id="0:40">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                               name="Shield Label Layout"/>
+                            <TextStylePaint fontSize="13" letterSpacing="2" fontAssetId="0:90"
+                                            name="Label Style" id="0:41">
+                                <Fill name="Fill"><SolidColor colorValue="FF5F7C8A" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:41" text="SHIELD //" name="Run"/>
+                        </Text>
+                        <Text sizingValue="autoWidth" name="Status" id="0:42">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                               name="Status Layout"/>
+                            <TextStylePaint fontSize="13" letterSpacing="2" fontAssetId="0:90"
+                                            name="Status Style" id="0:43">
+                                <Fill name="Fill"><SolidColor colorValue="FF19E6FF" name="C" id="0:45"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:43" text="STABLE" name="Run" id="0:44"/>
+                        </Text>
+                    </LayoutComponent>
+
+                    <LayoutComponent clip="false" styleId="0:37" name="Bar Row" id="0:36">
+                        <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="centerLeft"
+                                              gapHorizontal="16"
+                                              layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                              name="Bar Row Style" id="0:37"/>
+                        <LayoutComponent clip="true" width="360" height="12" styleId="0:39" name="Track" id="0:38">
+                            <LayoutComponentStyle layoutAlignmentType="centerLeft"
+                                                  cornerRadiusTL="3" cornerRadiusTR="3"
+                                                  cornerRadiusBL="3" cornerRadiusBR="3"
+                                                  layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                                  name="Track Style" id="0:39"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF111C26" name="C"/></Fill>
+                            <Shape name="Bar" id="0:50">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                                   name="Bar Layout"/>
+                                <Rectangle width="360" height="12" originX="0" originY="0"
+                                           cornerRadiusTL="3" name="Path" id="0:51">
+                                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="20" converterId="0:120"/>
+                                </Rectangle>
+                                <Fill name="Fill"><SolidColor colorValue="FF19E6FF" name="C" id="0:52"/></Fill>
+                            </Shape>
+                        </LayoutComponent>
+                        <Text sizingValue="autoWidth" name="Health Value" id="0:46">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                               name="Health Value Layout"/>
+                            <TextStylePaint fontSize="20" fontAssetId="0:90" name="Value Style" id="0:47">
+                                <Fill name="Fill"><SolidColor colorValue="FFE6F4F8" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:47" text="100" name="Run">
+                                <DataBindContext sourcePathIds="0:100-0:102" propertyKey="268" converterId="0:121"/>
+                            </TextValueRun>
+                        </Text>
+                    </LayoutComponent>
+                </LayoutComponent>
+
+                <LayoutComponent clip="false" styleId="0:61" name="Buttons" id="0:60">
+                    <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="centerRight"
+                                          gapHorizontal="14"
+                                          layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                          name="Buttons Style" id="0:61"/>
+
+                    <LayoutComponent clip="false" width="132" height="46" styleId="0:63" name="Hit Button" id="0:62">
+                        <LayoutComponentStyle layoutAlignmentType="center"
+                                              cornerRadiusTL="4" cornerRadiusTR="4"
+                                              cornerRadiusBL="4" cornerRadiusBR="4"
+                                              layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                              name="Hit Button Style" id="0:63"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF2A0F10" name="C" id="0:70"/></Fill>
+                        <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FFFF5A3C" name="C"/></Stroke>
+                        <Text sizingValue="autoWidth" name="Hit Label" id="0:64">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                               name="Hit Label Layout"/>
+                            <TextStylePaint fontSize="15" letterSpacing="3" fontAssetId="0:90"
+                                            name="Hit Label Style" id="0:65">
+                                <Fill name="Fill"><SolidColor colorValue="FFFFB4A0" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:65" text="HIT" name="Run"/>
+                        </Text>
+                    </LayoutComponent>
+
+                    <LayoutComponent clip="false" width="132" height="46" styleId="0:67" name="Reset Button" id="0:66">
+                        <LayoutComponentStyle layoutAlignmentType="center"
+                                              cornerRadiusTL="4" cornerRadiusTR="4"
+                                              cornerRadiusBL="4" cornerRadiusBR="4"
+                                              layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                              name="Reset Button Style" id="0:67"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF0B2129" name="C" id="0:71"/></Fill>
+                        <Stroke thickness="1.5" name="Stroke"><SolidColor colorValue="FF19C8E0" name="C"/></Stroke>
+                        <Text sizingValue="autoWidth" name="Reset Label" id="0:68">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                               name="Reset Label Layout"/>
+                            <TextStylePaint fontSize="15" letterSpacing="3" fontAssetId="0:90"
+                                            name="Reset Label Style" id="0:69">
+                                <Fill name="Fill"><SolidColor colorValue="FFA8F2FF" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:69" text="RESET" name="Run"/>
+                        </Text>
+                    </LayoutComponent>
+                </LayoutComponent>
+            </LayoutComponent>
+        </LayoutComponent>
+
+        <StateMachine name="Shield Machine" id="0:7">
+            <StateMachineLayer name="Shield" id="0:8">
+                <EntryState x="0" y="0">
+                    <StateTransition stateToId="0:200"/>
+                </EntryState>
+                <AnyState x="0" y="-160">
+                    <!-- Reset from anywhere. -->
+                    <StateTransition stateToId="0:200" duration="200">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:100-0:104" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <ExitState x="1200" y="-160"/>
+
+                <!-- Off -->
+                <AnimationState x="200" y="0" animationId="0:300" id="0:200">
+                    <StateTransition stateToId="0:201" enableExitTime="true"
+                                     exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+
+                <!-- Activate -->
+                <AnimationState x="400" y="0" animationId="0:301" id="0:201">
+                    <StateTransition stateToId="0:202" duration="150" enableExitTime="true"
+                                     exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+
+                <!-- Idle -->
+                <AnimationState x="600" y="0" animationId="0:302" id="0:202">
+                    <StateTransition stateToId="0:203">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:100-0:103" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:204" duration="300" enableEarlyExit="true">
+                        <TransitionViewModelCondition opValue="lessThan">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="40"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+
+                <!-- Hit: flash, then settle into Break, Damaged or Idle by health. -->
+                <AnimationState x="800" y="0" animationId="0:303" reset="true" id="0:203">
+                    <StateTransition stateToId="0:205" enableExitTime="true"
+                                     exitTimeIsPercetange="true" exitTime="100">
+                        <TransitionViewModelCondition opValue="lessThanOrEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:204" duration="300" enableEarlyExit="true" enableExitTime="true"
+                                     exitTimeIsPercetange="true" exitTime="100">
+                        <TransitionViewModelCondition opValue="lessThan">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="40"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:202" duration="200" enableEarlyExit="true" enableExitTime="true"
+                                     exitTimeIsPercetange="true" exitTime="100">
+                        <TransitionViewModelCondition opValue="greaterThanOrEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="40"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+
+                <!-- Damaged -->
+                <AnimationState x="800" y="200" animationId="0:304" id="0:204">
+                    <StateTransition stateToId="0:203">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:100-0:103" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:205">
+                        <TransitionViewModelCondition opValue="lessThanOrEqual">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+
+                <!-- Break -->
+                <AnimationState x="1000" y="0" animationId="0:305" reset="true" id="0:205"/>
+            </StateMachineLayer>
+
+            <!-- Hit button: health -= 15 (clamped at 0), then fire `hit`. -->
+            <StateMachineListenerSingle targetId="0:62" listenerTypeValue="click" name="Hit Click" id="0:400">
+                <ListenerViewModelChange fromViewModelProperty="true" fromDataBindId="0:401">
+                    <BindablePropertyNumber>
+                        <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636" converterId="0:122" id="0:401"/>
+                        <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636" direction="true"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange>
+                    <BindablePropertyTrigger propertyValue="1">
+                        <DataBindContext sourcePathIds="0:100-0:103" propertyKey="686" direction="true"/>
+                    </BindablePropertyTrigger>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+
+            <!-- Reset button: health = 100, then fire `reset`. -->
+            <StateMachineListenerSingle targetId="0:66" listenerTypeValue="click" name="Reset Click" id="0:402">
+                <ListenerViewModelChange>
+                    <BindablePropertyNumber propertyValue="100">
+                        <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636" direction="true"/>
+                    </BindablePropertyNumber>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange>
+                    <BindablePropertyTrigger propertyValue="1">
+                        <DataBindContext sourcePathIds="0:100-0:104" propertyKey="686" direction="true"/>
+                    </BindablePropertyTrigger>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+        </StateMachine>
+
+        <!-- Off: shield down, everything dark. 0.6 s -->
+        <LinearAnimation duration="36" name="Off" id="0:300">
+            <KeyedObject objectId="0:21">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:22">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:23">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:24">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:44">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="OFFLINE" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:45">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF5F7C8A" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:52">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF3A4652" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Activate: power ramps up with an overshoot. 1.2 s -->
+        <LinearAnimation duration="72" name="Activate" id="0:301">
+            <KeyedObject objectId="0:21">
+                <KeyedProperty propertyKey="243">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.35" frame="10" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.1" frame="16" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.2" frame="48" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:22">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:24">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="1" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:44">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="ACTIVATING" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:45">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF19E6FF" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:52">
+                <KeyedProperty propertyKey="37">
+                    <KeyFrameColor value="FF3A4652" frame="0" interpolationType="linear"/>
+                    <KeyFrameColor value="FF19E6FF" frame="48" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Idle: steady shield. -->
+        <LinearAnimation loopValue="loop" duration="60" name="Idle" id="0:302">
+            <KeyedObject objectId="0:21">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="1" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:22">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:23">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:24">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="2" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:44">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="STABLE" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:45">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF19E6FF" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:52">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF19E6FF" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Hit: a flash that decays. 0.4 s -->
+        <LinearAnimation duration="24" name="Hit" id="0:303">
+            <KeyedObject objectId="0:23">
+                <KeyedProperty propertyKey="243">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="24" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:24">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="3" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:44">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="IMPACT" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:45">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FFFFFFFF" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Damaged: cracks, red, an unsteady field. -->
+        <LinearAnimation loopValue="loop" duration="90" name="Damaged" id="0:304">
+            <KeyedObject objectId="0:21">
+                <KeyedProperty propertyKey="243">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.85" frame="8" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="14" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="52" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.78" frame="56" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="62" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="90" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:22">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="1" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:23">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:24">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="4" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:44">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="CRITICAL" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:45">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FFFF4A33" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:52">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FFFF2E1F" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Break: flicker, then fade out. 1.5 s -->
+        <LinearAnimation duration="90" name="Break" id="0:305">
+            <KeyedObject objectId="0:21">
+                <KeyedProperty propertyKey="243">
+                    <KeyFrameDouble value="1.3" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.15" frame="4" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="8" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.05" frame="13" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.8" frame="18" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.1" frame="24" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.6" frame="30" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="34" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.45" frame="40" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="90" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:22">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="1" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:23">
+                <KeyedProperty propertyKey="243">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="20" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:24">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="5" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:44">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="BREACHED" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:45">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FFFF2E1F" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:52">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF5A1410" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>
