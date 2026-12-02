@@ -8,6 +8,7 @@ const DesertRangerPage = lazy(() => import('./pages/DesertRangerPage.jsx'));
 const RacingHudPage = lazy(() => import('./pages/RacingHudPage.jsx'));
 const LootChestPage = lazy(() => import('./pages/LootChestPage.jsx'));
 const EnergyShieldPage = lazy(() => import('./pages/EnergyShieldPage.jsx'));
+const HeroSelectPage = lazy(() => import('./pages/HeroSelectPage.jsx'));
 
 /*
  * Tiny dependency-free router.
@@ -18,6 +19,7 @@ const EnergyShieldPage = lazy(() => import('./pages/EnergyShieldPage.jsx'));
  * "/racing-hud"    -> Apex Racing HUD (AAA Game Telemetry & Unity HUD)
  * "/loot-chest"    -> Loot Chest & Card Reveal
  * "/energy-shield" -> Energy Shield (Blender .glb in a GPU Canvas, WGSL shader)
+ * "/hero-select"   -> Hero Select (Mixamo hero in Rive, skins, magic VFX, Unity-ready)
  */
 const PAGES = {
   'desk-lamp': {
@@ -55,6 +57,11 @@ const PAGES = {
     title: 'Energy Shield — Real-time 3D from Blender in Rive',
     Component: EnergyShieldPage,
   },
+  'hero-select': {
+    path: '/hero-select',
+    title: 'Hero Select — A 3D Character Select Screen in Rive',
+    Component: HeroSelectPage,
+  },
 };
 
 function pageFromPath(pathname) {
@@ -65,6 +72,7 @@ function pageFromPath(pathname) {
   if (clean === '/racing-hud') return 'racing-hud';
   if (clean === '/loot-chest') return 'loot-chest';
   if (clean === '/energy-shield') return 'energy-shield';
+  if (clean === '/hero-select') return 'hero-select';
   return 'desk-lamp';
 }
 

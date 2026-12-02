@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "desert:publish": "rive desert-ranger --publish && node -e \"require('fs').copyFileSync('desert-ranger/build/desert-ranger.riv','public/desert-ranger.riv')\"",
-    "shield:publish": "rive energy-shield --publish && node -e \"require('fs').copyFileSync('energy-shield/build/energy-shield.riv','public/energy-shield.riv')\""
+    "shield:publish": "rive energy-shield --publish && node -e \"require('fs').copyFileSync('energy-shield/build/energy-shield.riv','public/energy-shield.riv')\"",
+    "hero:publish": "rive hero-select --publish && node -e \"require('fs').copyFileSync('hero-select/build/hero-select.riv','public/hero-select.riv')\""
   },
   "dependencies": {
     "@rive-app/canvas": "^2.48.0",

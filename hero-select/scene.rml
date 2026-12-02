@@ -1,0 +1,853 @@
+<Rive version="1" kind="fragment">
+    <!-- Modules are registered in document order: gltf, then anim, then main. -->
+    <ScriptAsset file="gltf.luau" isModule="true" name="gltf" id="0:92"/>
+    <ScriptAsset file="anim.luau" isModule="true" name="anim" id="0:93"/>
+    <ScriptAsset file="main.luau" name="main" id="0:91"/>
+    <BlobAsset file="remy.glb" name="remy" id="0:94"/>
+    <!-- Remy's colour textures, sampled by hero.wgsl (made by tools/mixamo_convert.py) -->
+    <ImageAsset file="remy_body.jpg" samplerWrapX="1" samplerWrapY="1" name="remy_body" id="0:96"/>
+    <ImageAsset file="remy_top.jpg" samplerWrapX="1" samplerWrapY="1" name="remy_top" id="0:97"/>
+    <ImageAsset file="remy_bottom.jpg" samplerWrapX="1" samplerWrapY="1" name="remy_bottom" id="0:98"/>
+    <ImageAsset file="remy_shoes.jpg" samplerWrapX="1" samplerWrapY="1" name="remy_shoes" id="0:99"/>
+    <ImageAsset file="remy_hair.png" samplerWrapX="1" samplerWrapY="1" name="remy_hair" id="0:89"/>
+    <BlobAsset file="energy_shield.glb" name="energy_shield" id="0:95"/>
+    <FontAsset file="JetBrainsMono.ttf" name="JetBrains Mono" id="0:90"/>
+
+    <!-- Converters -->
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="0" maxOutput="190"
+                              clampLower="true" clampUpper="true" name="Stat to width" id="0:120"/>
+    <DataConverterToString decimals="0" round="true" name="Stat label" id="0:121"/>
+    <!-- skin 0..4 -> highlight x: card 150 + gap 14 = 164 per step, eased. -->
+    <DataConverterRangeMapper minInput="0" maxInput="4" minOutput="0" maxOutput="656"
+                              clampLower="true" clampUpper="true" name="Skin to x" id="0:122"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.18" name="Slide" id="0:123"/>
+    <DataConverterGroup name="Highlight x" id="0:124">
+        <DataConverterGroupItem converterId="0:122"/>
+        <DataConverterGroupItem converterId="0:123"/>
+    </DataConverterGroup>
+    <DataConverterBooleanNegate name="Not" id="0:125"/>
+    <DataConverterToNumber name="To number" id="0:126"/>
+    <DataConverterGroup name="Locked opacity" id="0:127">
+        <DataConverterGroupItem converterId="0:125"/>
+        <DataConverterGroupItem converterId="0:126"/>
+    </DataConverterGroup>
+
+    <ViewModel defaultInstanceId="0:101" name="HeroSelect" id="0:100">
+        <ViewModelPropertyNumber name="skin" id="0:102"/>
+        <ViewModelPropertyBoolean name="mythicUnlocked" id="0:103"/>
+        <ViewModelPropertyTrigger name="emote" id="0:104"/>
+        <ViewModelPropertyTrigger name="attack" id="0:105"/>
+        <ViewModelPropertyTrigger name="confirm" id="0:106"/>
+        <ViewModelPropertyString name="skinName" id="0:108"/>
+        <ViewModelPropertyString name="skinRarity" id="0:109"/>
+        <ViewModelPropertyColor name="rarityColor" id="0:110"/>
+        <ViewModelPropertyNumber name="statPower" id="0:111"/>
+        <ViewModelPropertyNumber name="statSpeed" id="0:112"/>
+        <ViewModelPropertyNumber name="statArmor" id="0:113"/>
+        <ViewModelPropertyNumber name="statTech" id="0:114"/>
+        <ViewModelPropertyNumber name="statRange" id="0:115"/>
+        <ViewModelPropertyBoolean name="compact" id="0:116"/>
+        <ViewModelPropertyTrigger name="lockedIn" id="0:117"/>
+        <ViewModelPropertyTrigger name="denied" id="0:118"/>
+        <ViewModelInstance exports="true" name="Default" id="0:101">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:102"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:103"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:104"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:105"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:106"/>
+            <ViewModelInstanceString propertyValue="STREET" viewModelPropertyId="0:108"/>
+            <ViewModelInstanceString propertyValue="COMMON" viewModelPropertyId="0:109"/>
+            <ViewModelInstanceColor propertyValue="FF94A3B8" viewModelPropertyId="0:110"/>
+            <ViewModelInstanceNumber propertyValue="62" viewModelPropertyId="0:111"/>
+            <ViewModelInstanceNumber propertyValue="78" viewModelPropertyId="0:112"/>
+            <ViewModelInstanceNumber propertyValue="45" viewModelPropertyId="0:113"/>
+            <ViewModelInstanceNumber propertyValue="92" viewModelPropertyId="0:114"/>
+            <ViewModelInstanceNumber propertyValue="58" viewModelPropertyId="0:115"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:116"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:117"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:118"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:100" viewModelInstanceId="0:101"
+              styleId="0:5" width="1280" height="720" name="Hero Select" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+        <Fill name="Background"><SolidColor colorValue="FF05070C" name="Color"/></Fill>
+
+        <LayoutComponent clip="true" width="1280" height="720" styleId="0:11" name="Root" id="0:10">
+            <LayoutComponentStyle flexDirectionValue="row"
+                                  layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                  name="Root Style" id="0:11"/>
+
+            <!-- ============================ Left panel ============================ -->
+            <LayoutComponent clip="true" width="360" height="720" styleId="0:31" name="Panel" id="0:30">
+                <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="topLeft"
+                                      paddingLeft="36" paddingRight="36" paddingTop="40" paddingBottom="36"
+                                      gapVertical="14"
+                                      layoutWidthScaleType="fixed" layoutHeightScaleType="fill"
+                                      name="Panel Style" id="0:31">
+                    <!-- compact (phones): the page shows these controls instead -->
+                    <DataBindContext sourcePathIds="0:100-0:116" propertyKey="596" converterId="0:126"/>
+                </LayoutComponentStyle>
+                <Fill name="Fill"><SolidColor colorValue="FF080B12" name="C"/></Fill>
+
+                <Text sizingValue="autoWidth" name="Eyebrow" id="0:32">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Eyebrow Layout"/>
+                    <TextStylePaint fontSize="11" letterSpacing="4" fontAssetId="0:90" name="Eyebrow Style" id="0:33">
+                        <Fill name="Fill"><SolidColor colorValue="FF19C8E0" name="C"/></Fill>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:33" text="SELECT YOUR HERO" name="Run"/>
+                </Text>
+
+                <Text sizingValue="autoWidth" name="Hero Name" id="0:34">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Hero Name Layout"/>
+                    <TextStylePaint fontSize="42" fontAssetId="0:90" name="Hero Name Style" id="0:35">
+                        <Fill name="Fill"><SolidColor colorValue="FFF2F6FA" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="800" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:35" text="REMY" name="Run"/>
+                </Text>
+
+                <Text sizingValue="autoWidth" name="Hero Class" id="0:36">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Hero Class Layout"/>
+                    <TextStylePaint fontSize="12" letterSpacing="2" fontAssetId="0:90" name="Hero Class Style" id="0:37">
+                        <Fill name="Fill"><SolidColor colorValue="FF6B7A8C" name="C"/></Fill>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:37" text="ARCANIST · AREA CASTER" name="Run"/>
+                </Text>
+
+                <LayoutComponent width="288" height="1" styleId="0:39" name="Rule" id="0:38">
+                    <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="fixed" name="Rule Style" id="0:39"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF1A2230" name="C"/></Fill>
+                </LayoutComponent>
+
+                <!-- Current skin -->
+                <LayoutComponent clip="false" styleId="0:41" name="Skin Info" id="0:40">
+                    <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="topLeft" gapVertical="6"
+                                          layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Skin Info Style" id="0:41"/>
+                    <Text sizingValue="autoWidth" name="Skin Name" id="0:42">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Skin Name Layout"/>
+                        <TextStylePaint fontSize="20" fontAssetId="0:90" name="Skin Name Style" id="0:43">
+                            <Fill name="Fill"><SolidColor colorValue="FFF2F6FA" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:43" text="STREET" name="Run">
+                            <DataBindContext sourcePathIds="0:100-0:108" propertyKey="268"/>
+                        </TextValueRun>
+                    </Text>
+                    <Text sizingValue="autoWidth" name="Skin Rarity" id="0:44">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Skin Rarity Layout"/>
+                        <TextStylePaint fontSize="11" letterSpacing="3" fontAssetId="0:90" name="Skin Rarity Style" id="0:45">
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF94A3B8" name="C" id="0:46">
+                                    <DataBindContext sourcePathIds="0:100-0:110" propertyKey="37"/>
+                                </SolidColor>
+                            </Fill>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:45" text="COMMON" name="Run">
+                            <DataBindContext sourcePathIds="0:100-0:109" propertyKey="268"/>
+                        </TextValueRun>
+                    </Text>
+                </LayoutComponent>
+
+                <Text sizingValue="autoWidth" name="Stats Title" id="0:48">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Stats Title Layout"/>
+                    <TextStylePaint fontSize="10" letterSpacing="3" fontAssetId="0:90" name="Stats Title Style" id="0:49">
+                        <Fill name="Fill"><SolidColor colorValue="FF4D5A6B" name="C"/></Fill>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:49" text="COMBAT PROFILE" name="Run"/>
+                </Text>
+
+                <!-- Stats: one row per stat -->
+                <LayoutComponent clip="false" styleId="0:51" name="Stats" id="0:50">
+                    <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="topLeft" gapVertical="11"
+                                          layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Stats Style" id="0:51"/>
+
+                    <LayoutComponent clip="false" styleId="0:511" name="Power Row" id="0:510">
+                        <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="centerLeft" gapHorizontal="12"
+                                              layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Power Row Style" id="0:511"/>
+                        <Text sizingValue="fixed" width="56" name="Power Label" id="0:512">
+                            <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="hug" width="56" name="Power Label Layout"/>
+                            <TextStylePaint fontSize="11" letterSpacing="1" fontAssetId="0:90" name="Power Label Style" id="0:513">
+                                <Fill name="Fill"><SolidColor colorValue="FF8593A6" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:513" text="POWER" name="Run"/>
+                        </Text>
+                        <LayoutComponent clip="true" width="190" height="6" styleId="0:515" name="Power Track" id="0:514">
+                            <LayoutComponentStyle layoutAlignmentType="centerLeft" cornerRadiusTL="3"
+                                                  layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Power Track Style" id="0:515"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF141B26" name="C"/></Fill>
+                            <Shape name="Power Bar" id="0:516">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Power Bar Layout"/>
+                                <Rectangle width="118" height="6" originX="0" originY="0" name="Path" id="0:517">
+                                    <DataBindContext sourcePathIds="0:100-0:111" propertyKey="20" converterId="0:120"/>
+                                </Rectangle>
+                                <Fill name="Fill"><SolidColor colorValue="FF94A3B8" name="C">
+                                    <DataBindContext sourcePathIds="0:100-0:110" propertyKey="37"/>
+                                </SolidColor></Fill>
+                            </Shape>
+                        </LayoutComponent>
+                        <Text sizingValue="autoWidth" name="Power Value" id="0:518">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Power Value Layout"/>
+                            <TextStylePaint fontSize="11" fontAssetId="0:90" name="Power Value Style" id="0:519">
+                                <Fill name="Fill"><SolidColor colorValue="FFD8E1EA" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:519" text="62" name="Run">
+                                <DataBindContext sourcePathIds="0:100-0:111" propertyKey="268" converterId="0:121"/>
+                            </TextValueRun>
+                        </Text>
+                    </LayoutComponent>
+
+                    <LayoutComponent clip="false" styleId="0:521" name="Speed Row" id="0:520">
+                        <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="centerLeft" gapHorizontal="12"
+                                              layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Speed Row Style" id="0:521"/>
+                        <Text sizingValue="fixed" width="56" name="Speed Label" id="0:522">
+                            <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="hug" width="56" name="Speed Label Layout"/>
+                            <TextStylePaint fontSize="11" letterSpacing="1" fontAssetId="0:90" name="Speed Label Style" id="0:523">
+                                <Fill name="Fill"><SolidColor colorValue="FF8593A6" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:523" text="SPEED" name="Run"/>
+                        </Text>
+                        <LayoutComponent clip="true" width="190" height="6" styleId="0:525" name="Speed Track" id="0:524">
+                            <LayoutComponentStyle layoutAlignmentType="centerLeft" cornerRadiusTL="3"
+                                                  layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Speed Track Style" id="0:525"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF141B26" name="C"/></Fill>
+                            <Shape name="Speed Bar" id="0:526">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Speed Bar Layout"/>
+                                <Rectangle width="148" height="6" originX="0" originY="0" name="Path" id="0:527">
+                                    <DataBindContext sourcePathIds="0:100-0:112" propertyKey="20" converterId="0:120"/>
+                                </Rectangle>
+                                <Fill name="Fill"><SolidColor colorValue="FF94A3B8" name="C">
+                                    <DataBindContext sourcePathIds="0:100-0:110" propertyKey="37"/>
+                                </SolidColor></Fill>
+                            </Shape>
+                        </LayoutComponent>
+                        <Text sizingValue="autoWidth" name="Speed Value" id="0:528">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Speed Value Layout"/>
+                            <TextStylePaint fontSize="11" fontAssetId="0:90" name="Speed Value Style" id="0:529">
+                                <Fill name="Fill"><SolidColor colorValue="FFD8E1EA" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:529" text="78" name="Run">
+                                <DataBindContext sourcePathIds="0:100-0:112" propertyKey="268" converterId="0:121"/>
+                            </TextValueRun>
+                        </Text>
+                    </LayoutComponent>
+
+                    <LayoutComponent clip="false" styleId="0:531" name="Armor Row" id="0:530">
+                        <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="centerLeft" gapHorizontal="12"
+                                              layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Armor Row Style" id="0:531"/>
+                        <Text sizingValue="fixed" width="56" name="Armor Label" id="0:532">
+                            <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="hug" width="56" name="Armor Label Layout"/>
+                            <TextStylePaint fontSize="11" letterSpacing="1" fontAssetId="0:90" name="Armor Label Style" id="0:533">
+                                <Fill name="Fill"><SolidColor colorValue="FF8593A6" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:533" text="ARMOR" name="Run"/>
+                        </Text>
+                        <LayoutComponent clip="true" width="190" height="6" styleId="0:535" name="Armor Track" id="0:534">
+                            <LayoutComponentStyle layoutAlignmentType="centerLeft" cornerRadiusTL="3"
+                                                  layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Armor Track Style" id="0:535"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF141B26" name="C"/></Fill>
+                            <Shape name="Armor Bar" id="0:536">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Armor Bar Layout"/>
+                                <Rectangle width="86" height="6" originX="0" originY="0" name="Path" id="0:537">
+                                    <DataBindContext sourcePathIds="0:100-0:113" propertyKey="20" converterId="0:120"/>
+                                </Rectangle>
+                                <Fill name="Fill"><SolidColor colorValue="FF94A3B8" name="C">
+                                    <DataBindContext sourcePathIds="0:100-0:110" propertyKey="37"/>
+                                </SolidColor></Fill>
+                            </Shape>
+                        </LayoutComponent>
+                        <Text sizingValue="autoWidth" name="Armor Value" id="0:538">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Armor Value Layout"/>
+                            <TextStylePaint fontSize="11" fontAssetId="0:90" name="Armor Value Style" id="0:539">
+                                <Fill name="Fill"><SolidColor colorValue="FFD8E1EA" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:539" text="45" name="Run">
+                                <DataBindContext sourcePathIds="0:100-0:113" propertyKey="268" converterId="0:121"/>
+                            </TextValueRun>
+                        </Text>
+                    </LayoutComponent>
+
+                    <LayoutComponent clip="false" styleId="0:541" name="Tech Row" id="0:540">
+                        <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="centerLeft" gapHorizontal="12"
+                                              layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Tech Row Style" id="0:541"/>
+                        <Text sizingValue="fixed" width="56" name="Tech Label" id="0:542">
+                            <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="hug" width="56" name="Tech Label Layout"/>
+                            <TextStylePaint fontSize="11" letterSpacing="1" fontAssetId="0:90" name="Tech Label Style" id="0:543">
+                                <Fill name="Fill"><SolidColor colorValue="FF8593A6" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:543" text="TECH" name="Run"/>
+                        </Text>
+                        <LayoutComponent clip="true" width="190" height="6" styleId="0:545" name="Tech Track" id="0:544">
+                            <LayoutComponentStyle layoutAlignmentType="centerLeft" cornerRadiusTL="3"
+                                                  layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Tech Track Style" id="0:545"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF141B26" name="C"/></Fill>
+                            <Shape name="Tech Bar" id="0:546">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Tech Bar Layout"/>
+                                <Rectangle width="175" height="6" originX="0" originY="0" name="Path" id="0:547">
+                                    <DataBindContext sourcePathIds="0:100-0:114" propertyKey="20" converterId="0:120"/>
+                                </Rectangle>
+                                <Fill name="Fill"><SolidColor colorValue="FF94A3B8" name="C">
+                                    <DataBindContext sourcePathIds="0:100-0:110" propertyKey="37"/>
+                                </SolidColor></Fill>
+                            </Shape>
+                        </LayoutComponent>
+                        <Text sizingValue="autoWidth" name="Tech Value" id="0:548">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Tech Value Layout"/>
+                            <TextStylePaint fontSize="11" fontAssetId="0:90" name="Tech Value Style" id="0:549">
+                                <Fill name="Fill"><SolidColor colorValue="FFD8E1EA" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:549" text="92" name="Run">
+                                <DataBindContext sourcePathIds="0:100-0:114" propertyKey="268" converterId="0:121"/>
+                            </TextValueRun>
+                        </Text>
+                    </LayoutComponent>
+
+                    <LayoutComponent clip="false" styleId="0:551" name="Range Row" id="0:550">
+                        <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="centerLeft" gapHorizontal="12"
+                                              layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Range Row Style" id="0:551"/>
+                        <Text sizingValue="fixed" width="56" name="Range Label" id="0:552">
+                            <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="hug" width="56" name="Range Label Layout"/>
+                            <TextStylePaint fontSize="11" letterSpacing="1" fontAssetId="0:90" name="Range Label Style" id="0:553">
+                                <Fill name="Fill"><SolidColor colorValue="FF8593A6" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:553" text="RANGE" name="Run"/>
+                        </Text>
+                        <LayoutComponent clip="true" width="190" height="6" styleId="0:555" name="Range Track" id="0:554">
+                            <LayoutComponentStyle layoutAlignmentType="centerLeft" cornerRadiusTL="3"
+                                                  layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Range Track Style" id="0:555"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF141B26" name="C"/></Fill>
+                            <Shape name="Range Bar" id="0:556">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Range Bar Layout"/>
+                                <Rectangle width="110" height="6" originX="0" originY="0" name="Path" id="0:557">
+                                    <DataBindContext sourcePathIds="0:100-0:115" propertyKey="20" converterId="0:120"/>
+                                </Rectangle>
+                                <Fill name="Fill"><SolidColor colorValue="FF94A3B8" name="C">
+                                    <DataBindContext sourcePathIds="0:100-0:110" propertyKey="37"/>
+                                </SolidColor></Fill>
+                            </Shape>
+                        </LayoutComponent>
+                        <Text sizingValue="autoWidth" name="Range Value" id="0:558">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Range Value Layout"/>
+                            <TextStylePaint fontSize="11" fontAssetId="0:90" name="Range Value Style" id="0:559">
+                                <Fill name="Fill"><SolidColor colorValue="FFD8E1EA" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:559" text="58" name="Run">
+                                <DataBindContext sourcePathIds="0:100-0:115" propertyKey="268" converterId="0:121"/>
+                            </TextValueRun>
+                        </Text>
+                    </LayoutComponent>
+                </LayoutComponent>
+
+                <!-- Pushes the buttons to the bottom. -->
+                <LayoutComponent width="288" height="10" styleId="0:61" name="Spacer" id="0:60">
+                    <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Spacer Style" id="0:61"/>
+                </LayoutComponent>
+
+                <LayoutComponent clip="false" styleId="0:63" name="Action Row" id="0:62">
+                    <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="centerLeft" gapHorizontal="12"
+                                          layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Action Row Style" id="0:63"/>
+                    <LayoutComponent clip="false" width="138" height="44" styleId="0:65" name="Emote Button" id="0:64">
+                        <LayoutComponentStyle layoutAlignmentType="center" cornerRadiusTL="4"
+                                              layoutWidthScaleType="fill" layoutHeightScaleType="fixed" name="Emote Button Style" id="0:65"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF0E141E" name="C"/></Fill>
+                        <Stroke thickness="1" name="Stroke"><SolidColor colorValue="FF2A3647" name="C"/></Stroke>
+                        <Text sizingValue="autoWidth" name="Emote Label" id="0:66">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Emote Label Layout"/>
+                            <TextStylePaint fontSize="12" letterSpacing="3" fontAssetId="0:90" name="Emote Label Style" id="0:67">
+                                <Fill name="Fill"><SolidColor colorValue="FFB9C6D4" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:67" text="EMOTE" name="Run"/>
+                        </Text>
+                    </LayoutComponent>
+                    <LayoutComponent clip="false" width="138" height="44" styleId="0:69" name="Attack Button" id="0:68">
+                        <LayoutComponentStyle layoutAlignmentType="center" cornerRadiusTL="4"
+                                              layoutWidthScaleType="fill" layoutHeightScaleType="fixed" name="Attack Button Style" id="0:69"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF0E141E" name="C"/></Fill>
+                        <Stroke thickness="1" name="Stroke"><SolidColor colorValue="FF2A3647" name="C"/></Stroke>
+                        <Text sizingValue="autoWidth" name="Attack Label" id="0:70">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Attack Label Layout"/>
+                            <TextStylePaint fontSize="12" letterSpacing="3" fontAssetId="0:90" name="Attack Label Style" id="0:71">
+                                <Fill name="Fill"><SolidColor colorValue="FFB9C6D4" name="C"/></Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:71" text="CAST" name="Run"/>
+                        </Text>
+                    </LayoutComponent>
+                </LayoutComponent>
+
+                <LayoutComponent clip="false" width="288" height="56" styleId="0:73" name="Select Button" id="0:72">
+                    <LayoutComponentStyle layoutAlignmentType="center" cornerRadiusTL="4"
+                                          layoutWidthScaleType="fill" layoutHeightScaleType="fixed" name="Select Button Style" id="0:73"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF19C8E0" name="C" id="0:74"/></Fill>
+                    <Text sizingValue="autoWidth" name="Select Label" id="0:76">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Select Label Layout"/>
+                        <TextStylePaint fontSize="14" letterSpacing="4" fontAssetId="0:90" name="Select Label Style" id="0:77">
+                            <Fill name="Fill"><SolidColor colorValue="FF041017" name="C" id="0:79"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="800" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:77" text="SELECT HERO" name="Run" id="0:78"/>
+                    </Text>
+                </LayoutComponent>
+            </LayoutComponent>
+
+            <!-- Divider -->
+            <LayoutComponent width="1" height="720" styleId="0:27" name="Panel Edge" id="0:26">
+                <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fill" name="Panel Edge Style" id="0:27">
+                    <DataBindContext sourcePathIds="0:100-0:116" propertyKey="596" converterId="0:126"/>
+                </LayoutComponentStyle>
+                <Fill name="Fill"><SolidColor colorValue="FF141B26" name="C"/></Fill>
+            </LayoutComponent>
+
+            <!-- ============================ Stage column ============================ -->
+            <LayoutComponent clip="true" width="919" height="720" styleId="0:13" name="Stage Column" id="0:12">
+                <LayoutComponentStyle flexDirectionValue="column"
+                                      layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Stage Column Style" id="0:13"/>
+
+                <LayoutComponent clip="false" width="919" height="54" styleId="0:81" name="Top Bar" id="0:80">
+                    <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="spaceBetweenCenter"
+                                          paddingLeft="28" paddingRight="28"
+                                          layoutWidthScaleType="fill" layoutHeightScaleType="fixed" name="Top Bar Style" id="0:81"/>
+                    <Text sizingValue="autoWidth" name="Status" id="0:82">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Status Layout"/>
+                        <TextStylePaint fontSize="12" letterSpacing="3" fontAssetId="0:90" name="Status Style" id="0:83">
+                            <Fill name="Fill"><SolidColor colorValue="FF8FA3B8" name="C" id="0:85"/></Fill>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:83" text="CHOOSE YOUR LOOK" name="Run" id="0:84"/>
+                    </Text>
+                    <Text sizingValue="autoWidth" name="Hint" id="0:86">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Hint Layout"/>
+                        <TextStylePaint fontSize="10" letterSpacing="3" fontAssetId="0:90" name="Hint Style" id="0:87">
+                            <Fill name="Fill"><SolidColor colorValue="FF3E4A5A" name="C"/></Fill>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:87" text="DRAG TO ROTATE" name="Run"/>
+                    </Text>
+                </LayoutComponent>
+
+                <LayoutComponent clip="true" width="919" height="516" styleId="0:15" name="Viewport" id="0:14">
+                    <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Viewport Style" id="0:15"/>
+                    <ScriptedLayout scriptAssetId="0:91" name="Hero Stage" id="0:20">
+                        <ScriptInputNumber propertyValue="1" name="mode" id="0:21"/>
+                        <ScriptInputNumber propertyValue="1" name="power" id="0:22"/>
+                    </ScriptedLayout>
+                </LayoutComponent>
+
+                <!-- Skin bar -->
+                <LayoutComponent clip="false" width="919" height="150" styleId="0:151" name="Skin Bar" id="0:150">
+                    <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="center"
+                                          layoutWidthScaleType="fill" layoutHeightScaleType="fixed" name="Skin Bar Style" id="0:151">
+                        <DataBindContext sourcePathIds="0:100-0:116" propertyKey="596" converterId="0:126"/>
+                    </LayoutComponentStyle>
+                    <Fill name="Fill"><SolidColor colorValue="FF080B12" name="C"/></Fill>
+
+                    <LayoutComponent clip="false" styleId="0:153" name="Card Row" id="0:152">
+                        <LayoutComponentStyle flexDirectionValue="row" layoutAlignmentType="centerLeft" gapHorizontal="14"
+                                              layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Card Row Style" id="0:153"/>
+
+                        <!-- Selection frame: declared first so it paints on top; slides to the skin. -->
+                        <LayoutComponent clip="false" width="150" height="104" styleId="0:155" name="Highlight" id="0:154">
+                            <LayoutComponentStyle positionTypeValue="absolute"
+                                                  positionLeft="0" positionLeftUnitsValue="points"
+                                                  positionTop="-2" positionTopUnitsValue="points"
+                                                  cornerRadiusTL="6"
+                                                  layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Highlight Style" id="0:155">
+                                <DataBindContext sourcePathIds="0:100-0:102" propertyKey="516" converterId="0:124"/>
+                            </LayoutComponentStyle>
+                            <Stroke thickness="2" name="Stroke">
+                                <SolidColor colorValue="FF94A3B8" name="C">
+                                    <DataBindContext sourcePathIds="0:100-0:110" propertyKey="37"/>
+                                </SolidColor>
+                            </Stroke>
+                        </LayoutComponent>
+
+                        <LayoutComponent clip="true" width="150" height="100" styleId="0:1601" name="Card Common" id="0:1600">
+                            <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="center" gapVertical="7"
+                                                  cornerRadiusTL="6" layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                                  name="Card Common Style" id="0:1601"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF0D121B" name="C"/></Fill>
+                            <LayoutComponent width="26" height="26" styleId="0:1604" name="Swatch Common" id="0:1603">
+                                <LayoutComponentStyle cornerRadiusTL="13" layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Swatch Common Style" id="0:1604"/>
+                                <Fill name="Fill"><SolidColor colorValue="FFE07A3A" name="C"/></Fill>
+                            </LayoutComponent>
+                            <Text sizingValue="autoWidth" name="Name Common" id="0:1605">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Name Common Layout"/>
+                                <TextStylePaint fontSize="11" letterSpacing="1" fontAssetId="0:90" name="Name Common Style" id="0:1606">
+                                    <Fill name="Fill"><SolidColor colorValue="FFDCE4EC" name="C"/></Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:1606" text="STREET" name="Run"/>
+                            </Text>
+                            <Text sizingValue="autoWidth" name="Rarity Common" id="0:1607">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Rarity Common Layout"/>
+                                <TextStylePaint fontSize="9" letterSpacing="2" fontAssetId="0:90" name="Rarity Common Style" id="0:1608">
+                                    <Fill name="Fill"><SolidColor colorValue="FF94A3B8" name="C"/></Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:1608" text="COMMON" name="Run"/>
+                            </Text>
+                        </LayoutComponent>
+
+                        <LayoutComponent clip="true" width="150" height="100" styleId="0:1611" name="Card Rare" id="0:1610">
+                            <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="center" gapVertical="7"
+                                                  cornerRadiusTL="6" layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                                  name="Card Rare Style" id="0:1611"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF0D121B" name="C"/></Fill>
+                            <LayoutComponent width="26" height="26" styleId="0:1614" name="Swatch Rare" id="0:1613">
+                                <LayoutComponentStyle cornerRadiusTL="13" layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Swatch Rare Style" id="0:1614"/>
+                                <Fill name="Fill"><SolidColor colorValue="FF38B8FF" name="C"/></Fill>
+                            </LayoutComponent>
+                            <Text sizingValue="autoWidth" name="Name Rare" id="0:1615">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Name Rare Layout"/>
+                                <TextStylePaint fontSize="11" letterSpacing="1" fontAssetId="0:90" name="Name Rare Style" id="0:1616">
+                                    <Fill name="Fill"><SolidColor colorValue="FFDCE4EC" name="C"/></Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:1616" text="FROST BYTE" name="Run"/>
+                            </Text>
+                            <Text sizingValue="autoWidth" name="Rarity Rare" id="0:1617">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Rarity Rare Layout"/>
+                                <TextStylePaint fontSize="9" letterSpacing="2" fontAssetId="0:90" name="Rarity Rare Style" id="0:1618">
+                                    <Fill name="Fill"><SolidColor colorValue="FF38BDF8" name="C"/></Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:1618" text="RARE" name="Run"/>
+                            </Text>
+                        </LayoutComponent>
+
+                        <LayoutComponent clip="true" width="150" height="100" styleId="0:1621" name="Card Epic" id="0:1620">
+                            <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="center" gapVertical="7"
+                                                  cornerRadiusTL="6" layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                                  name="Card Epic Style" id="0:1621"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF0D121B" name="C"/></Fill>
+                            <LayoutComponent width="26" height="26" styleId="0:1624" name="Swatch Epic" id="0:1623">
+                                <LayoutComponentStyle cornerRadiusTL="13" layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Swatch Epic Style" id="0:1624"/>
+                                <Fill name="Fill"><SolidColor colorValue="FF8C33F2" name="C"/></Fill>
+                            </LayoutComponent>
+                            <Text sizingValue="autoWidth" name="Name Epic" id="0:1625">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Name Epic Layout"/>
+                                <TextStylePaint fontSize="11" letterSpacing="1" fontAssetId="0:90" name="Name Epic Style" id="0:1626">
+                                    <Fill name="Fill"><SolidColor colorValue="FFDCE4EC" name="C"/></Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:1626" text="VOID WALKER" name="Run"/>
+                            </Text>
+                            <Text sizingValue="autoWidth" name="Rarity Epic" id="0:1627">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Rarity Epic Layout"/>
+                                <TextStylePaint fontSize="9" letterSpacing="2" fontAssetId="0:90" name="Rarity Epic Style" id="0:1628">
+                                    <Fill name="Fill"><SolidColor colorValue="FFA855F7" name="C"/></Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:1628" text="EPIC" name="Run"/>
+                            </Text>
+                        </LayoutComponent>
+
+                        <LayoutComponent clip="true" width="150" height="100" styleId="0:1631" name="Card Legendary" id="0:1630">
+                            <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="center" gapVertical="7"
+                                                  cornerRadiusTL="6" layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                                  name="Card Legendary Style" id="0:1631"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF0D121B" name="C"/></Fill>
+                            <LayoutComponent width="26" height="26" styleId="0:1634" name="Swatch Legendary" id="0:1633">
+                                <LayoutComponentStyle cornerRadiusTL="13" layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Swatch Legendary Style" id="0:1634"/>
+                                <Fill name="Fill"><SolidColor colorValue="FFFFB31F" name="C"/></Fill>
+                            </LayoutComponent>
+                            <Text sizingValue="autoWidth" name="Name Legendary" id="0:1635">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Name Legendary Layout"/>
+                                <TextStylePaint fontSize="11" letterSpacing="1" fontAssetId="0:90" name="Name Legendary Style" id="0:1636">
+                                    <Fill name="Fill"><SolidColor colorValue="FFDCE4EC" name="C"/></Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:1636" text="SOLAR CROWN" name="Run"/>
+                            </Text>
+                            <Text sizingValue="autoWidth" name="Rarity Legendary" id="0:1637">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Rarity Legendary Layout"/>
+                                <TextStylePaint fontSize="9" letterSpacing="2" fontAssetId="0:90" name="Rarity Legendary Style" id="0:1638">
+                                    <Fill name="Fill"><SolidColor colorValue="FFFBBF24" name="C"/></Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:1638" text="LEGENDARY" name="Run"/>
+                            </Text>
+                        </LayoutComponent>
+
+                        <LayoutComponent clip="true" width="150" height="100" styleId="0:1641" name="Card Mythic" id="0:1640">
+                            <LayoutComponentStyle flexDirectionValue="column" layoutAlignmentType="center" gapVertical="7"
+                                                  cornerRadiusTL="6" layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                                  name="Card Mythic Style" id="0:1641"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF0D121B" name="C"/></Fill>
+                            <LayoutComponent width="26" height="26" styleId="0:1644" name="Swatch Mythic" id="0:1643">
+                                <LayoutComponentStyle cornerRadiusTL="13" layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Swatch Mythic Style" id="0:1644"/>
+                                <Fill name="Fill">
+                                    <LinearGradient startX="0" startY="0" endX="26" endY="26" name="G">
+                                        <GradientStop colorValue="FFF24D99" position="0" name="S0"/>
+                                        <GradientStop colorValue="FF7C5CFF" position="0.5" name="S1"/>
+                                        <GradientStop colorValue="FF38E1C8" position="1" name="S2"/>
+                                    </LinearGradient>
+                                </Fill>
+                            </LayoutComponent>
+                            <Text sizingValue="autoWidth" name="Name Mythic" id="0:1645">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Name Mythic Layout"/>
+                                <TextStylePaint fontSize="11" letterSpacing="1" fontAssetId="0:90" name="Name Mythic Style" id="0:1646">
+                                    <Fill name="Fill"><SolidColor colorValue="FFDCE4EC" name="C"/></Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:1646" text="PRISM" name="Run"/>
+                            </Text>
+                            <Text sizingValue="autoWidth" name="Rarity Mythic" id="0:1647">
+                                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Rarity Mythic Layout"/>
+                                <TextStylePaint fontSize="9" letterSpacing="2" fontAssetId="0:90" name="Rarity Mythic Style" id="0:1648">
+                                    <Fill name="Fill"><SolidColor colorValue="FFF43F5E" name="C"/></Fill>
+                                </TextStylePaint>
+                                <TextValueRun styleId="0:1648" text="MYTHIC · LOCKED" name="Run" id="0:1649">
+                                </TextValueRun>
+                            </Text>
+                        </LayoutComponent>
+                    </LayoutComponent>
+                </LayoutComponent>
+            </LayoutComponent>
+        </LayoutComponent>
+
+        <StateMachine name="Hero Machine" id="0:7">
+            <StateMachineLayer name="Flow" id="0:8">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:201"/></EntryState>
+                <AnyState x="0" y="-160"/>
+                <ExitState x="1000" y="-160"/>
+
+                <!-- Intro: power up, panel fades in -->
+                <AnimationState x="200" y="0" animationId="0:301" id="0:201">
+                    <StateTransition stateToId="0:202" duration="150" enableExitTime="true"
+                                     exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+
+                <!-- Browse -->
+                <AnimationState x="400" y="0" animationId="0:302" id="0:202">
+                    <!-- Locked Mythic: confirm while skin = 4 and not unlocked. -->
+                    <StateTransition stateToId="0:203" duration="120">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:100-0:106" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="greaterThan">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="3.5"/>
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:100-0:103" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <!-- Any other skin locks in. -->
+                    <StateTransition stateToId="0:204" duration="150">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:100-0:106" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="lessThan">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="3.5"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <!-- The Mythic locks in once unlocked. -->
+                    <StateTransition stateToId="0:204" duration="150">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:100-0:106" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:100-0:103" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+
+                <!-- Denied: the Mythic is locked -->
+                <AnimationState x="600" y="120" animationId="0:303" reset="true" id="0:203">
+                    <!-- Tells the host (web page, Unity) through the view model. -->
+                    <StateMachineFireTrigger viewModelPathIds="0:100-0:118" occursValue="atStart"/>
+                    <StateTransition stateToId="0:202" duration="200" enableExitTime="true"
+                                     exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+
+                <!-- Locked in -->
+                <AnimationState x="600" y="-120" animationId="0:304" id="0:204">
+                    <StateMachineFireTrigger viewModelPathIds="0:100-0:117" occursValue="atStart"/>
+                    <StateTransition stateToId="0:202" duration="150">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:100-0:106" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <!-- Skin cards -->
+            <StateMachineListenerSingle targetId="0:1600" listenerTypeValue="click" name="Pick Common" id="0:400">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="0">
+                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636" direction="true"/>
+                </BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:1610" listenerTypeValue="click" name="Pick Rare" id="0:401">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="1">
+                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636" direction="true"/>
+                </BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:1620" listenerTypeValue="click" name="Pick Epic" id="0:402">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="2">
+                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636" direction="true"/>
+                </BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:1630" listenerTypeValue="click" name="Pick Legendary" id="0:403">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="3">
+                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636" direction="true"/>
+                </BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:1640" listenerTypeValue="click" name="Pick Mythic" id="0:404">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="4">
+                    <DataBindContext sourcePathIds="0:100-0:102" propertyKey="636" direction="true"/>
+                </BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+
+            <!-- Buttons -->
+            <StateMachineListenerSingle targetId="0:64" listenerTypeValue="click" name="Emote Click" id="0:410">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1">
+                    <DataBindContext sourcePathIds="0:100-0:104" propertyKey="686" direction="true"/>
+                </BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:68" listenerTypeValue="click" name="Attack Click" id="0:411">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1">
+                    <DataBindContext sourcePathIds="0:100-0:105" propertyKey="686" direction="true"/>
+                </BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:72" listenerTypeValue="click" name="Select Click" id="0:412">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1">
+                    <DataBindContext sourcePathIds="0:100-0:106" propertyKey="686" direction="true"/>
+                </BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+        </StateMachine>
+
+        <!-- Intro: 1 s -->
+        <LinearAnimation duration="60" name="Intro" id="0:301">
+            <KeyedObject objectId="0:21">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:22">
+                <KeyedProperty propertyKey="243">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.3" frame="12" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.1" frame="18" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="50" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:30">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="40" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:84">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="INITIALIZING" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:85">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF4D5A6B" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Browse -->
+        <LinearAnimation loopValue="loop" duration="60" name="Browse" id="0:302">
+            <KeyedObject objectId="0:21">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="1" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:22">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="1" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:30">
+                <KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:84">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="CHOOSE YOUR LOOK" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:85">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF8FA3B8" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:78">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="SELECT HERO" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:74">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF19C8E0" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:79">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF041017" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Denied: 1.8 s, the button flashes red -->
+        <LinearAnimation duration="108" name="Denied" id="0:303">
+            <KeyedObject objectId="0:21">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="2" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:84">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="LOCKED · SEASON 3 REWARD" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:85">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FFF43F5E" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:78">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="LOCKED" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:74">
+                <KeyedProperty propertyKey="37">
+                    <KeyFrameColor value="FFF43F5E" frame="0" interpolationType="linear"/>
+                    <KeyFrameColor value="FF5A1420" frame="10" interpolationType="linear"/>
+                    <KeyFrameColor value="FFF43F5E" frame="20" interpolationType="linear"/>
+                    <KeyFrameColor value="FF5A1420" frame="30" interpolationType="linear"/>
+                    <KeyFrameColor value="FF3A1018" frame="108" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:79">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FFFFE4E8" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Locked in -->
+        <LinearAnimation loopValue="loop" duration="60" name="LockedIn" id="0:304">
+            <KeyedObject objectId="0:21">
+                <KeyedProperty propertyKey="243"><KeyFrameDouble value="3" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:84">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="LOCKED IN · READY TO DEPLOY" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:85">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF4ADE80" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:78">
+                <KeyedProperty propertyKey="268"><KeyFrameString value="CHANGE SKIN" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:74">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF12301F" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:79">
+                <KeyedProperty propertyKey="37"><KeyFrameColor value="FF4ADE80" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>

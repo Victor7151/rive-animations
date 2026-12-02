@@ -91,6 +91,22 @@ export default function ShowcaseNav({ currentPage, onNavigate }) {
         </svg>
       ),
     },
+    {
+      id: 'hero-select',
+      path: '/hero-select',
+      title: 'Hero Select',
+      badge: '3D Character',
+      icon: (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="6" y="3" width="12" height="8" rx="2" />
+          <path d="M9 7h.01" />
+          <path d="M15 7h.01" />
+          <path d="M9 11v3h6v-3" />
+          <path d="M7 21l2-7" />
+          <path d="M17 21l-2-7" />
+        </svg>
+      ),
+    },
   ];
 
   return (
