@@ -1,0 +1,7 @@
+build/
+# Mixamo-derived assets: Adobe's terms don't allow redistributing them on
+# their own, so they stay local. Rebuild them with tools/mixamo_convert.py;
+# only the built .riv (public/hero-select.riv) is committed.
+remy.glb
+remy_*.jpg
+remy_*.png
