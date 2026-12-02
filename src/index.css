@@ -1017,7 +1017,9 @@
   display: none;
 }
 
-@media (max-width: 480px) {
+/* Phones and small tablets: seven labelled tabs do not fit, so inactive tabs
+   collapse to their icon and the row scrolls sideways if it still overflows. */
+@media (max-width: 900px) {
   .showcase-nav-label,
   .showcase-nav-divider {
     display: none;
@@ -1025,11 +1027,37 @@
 
   .showcase-nav-pill {
     padding: 0.35rem;
+    max-width: calc(100vw - 24px);
+  }
+
+  .showcase-nav-links {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .showcase-nav-links::-webkit-scrollbar {
+    display: none;
   }
 
   .showcase-nav-button {
-    padding: 0.5rem 0.8rem;
+    padding: 0.55rem 0.7rem;
     font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .showcase-nav-button:not(.is-active) .showcase-button-text {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .showcase-nav-button {
+    padding: 0.55rem 0.6rem;
+  }
+
+  .showcase-nav-button .showcase-button-text {
+    display: none;
   }
 }
 
