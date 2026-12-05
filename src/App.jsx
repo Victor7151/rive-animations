@@ -9,6 +9,7 @@ const RacingHudPage = lazy(() => import('./pages/RacingHudPage.jsx'));
 const LootChestPage = lazy(() => import('./pages/LootChestPage.jsx'));
 const EnergyShieldPage = lazy(() => import('./pages/EnergyShieldPage.jsx'));
 const HeroSelectPage = lazy(() => import('./pages/HeroSelectPage.jsx'));
+const LanternfallPage = lazy(() => import('./pages/LanternfallPage.jsx'));
 
 /*
  * Tiny dependency-free router.
@@ -20,6 +21,7 @@ const HeroSelectPage = lazy(() => import('./pages/HeroSelectPage.jsx'));
  * "/loot-chest"    -> Loot Chest & Card Reveal
  * "/energy-shield" -> Energy Shield (Blender .glb in a GPU Canvas, WGSL shader)
  * "/hero-select"   -> Hero Select (Mixamo hero in Rive, skins, magic VFX, Unity-ready)
+ * "/lanternfall"   -> Lanternfall (game menu system over a live 3D lighthouse scene)
  */
 const PAGES = {
   'desk-lamp': {
@@ -62,6 +64,11 @@ const PAGES = {
     title: 'Hero Select — A 3D Character Select Screen in Rive',
     Component: HeroSelectPage,
   },
+  lanternfall: {
+    path: '/lanternfall',
+    title: 'Lanternfall — A Game Menu System in Rive',
+    Component: LanternfallPage,
+  },
 };
 
 function pageFromPath(pathname) {
@@ -73,6 +80,7 @@ function pageFromPath(pathname) {
   if (clean === '/loot-chest') return 'loot-chest';
   if (clean === '/energy-shield') return 'energy-shield';
   if (clean === '/hero-select') return 'hero-select';
+  if (clean === '/lanternfall') return 'lanternfall';
   return 'desk-lamp';
 }
 

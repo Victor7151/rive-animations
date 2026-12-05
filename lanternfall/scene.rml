@@ -1,0 +1,1862 @@
+<Rive version="1" kind="fragment">
+    <ScriptAsset file="gltf.luau" isModule="true" name="gltf" id="0:93"/>
+    <ScriptAsset file="background.luau" name="background" id="0:91"/>
+    <BlobAsset file="models/lighthouse.glb" name="lighthouse" id="0:94"/>
+    <ScriptAsset file="menu.luau" name="menu" id="0:92"/>
+
+    <FontAsset file="CinzelDecorative-Black.ttf" name="Cinzel Decorative Black" id="0:80"/>
+    <FontAsset file="CinzelDecorative-Regular.ttf" name="Cinzel Decorative" id="0:81"/>
+    <FontAsset file="CinzelDecorative-Bold.ttf" name="Cinzel Decorative Bold" id="0:82"/>
+    <FontAsset file="Inter.ttf" name="Inter" id="0:83"/>
+    <ComponentAsset artboardId="1:1" name="MenuItem"/>
+    <ComponentAsset artboardId="2:1" name="SaveSlot"/>
+    <ComponentAsset artboardId="3:1" name="TabButton"/>
+    <ComponentAsset artboardId="7:1" name="OptionRow"/>
+
+    <!-- ============================================================ -->
+    <!-- Host: the menu scene                                          -->
+    <!-- ============================================================ -->
+    <Artboard defaultStateMachineId="0:7" viewModelId="4:1" viewModelInstanceId="4:19" styleId="0:5"
+              width="1600" height="900" name="Lanternfall" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+        <Fill name="Background"><SolidColor colorValue="FF05080A" name="Color"/></Fill>
+
+        <!-- Toast line (credits, new game, quit feedback) -->
+        <Text x="800" y="776" originX="0.5" originY="0.5" sizingValue="autoWidth" opacity="0" name="Toast" id="0:170">
+            <DataBindContext sourcePathIds="4:1-4:15" propertyKey="18"/>
+            <TextStylePaint fontSize="17" fontAssetId="0:83" letterSpacing="1.5" name="Toast Style" id="0:171">
+                <Fill name="Fill"><SolidColor colorValue="FFF2D6A2" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+            </TextStylePaint>
+            <TextValueRun styleId="0:171" text="toast" name="Run">
+                <DataBindContext sourcePathIds="4:1-4:14" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+
+        <!-- ===================== CONTINUE SCREEN ===================== -->
+        <Node name="Continue Screen" id="0:400">
+            <DataBindContext sourcePathIds="4:1-4:9" propertyKey="18"/>
+            <DataBindContext sourcePathIds="4:1-4:9" propertyKey="13" converterId="5:10"/>
+            <Text x="100" y="150" originY="0.5" sizingValue="autoWidth" name="Header" id="0:401">
+                <TextStylePaint fontSize="54" fontAssetId="0:82" letterSpacing="3" name="Header Style" id="0:402">
+                    <Fill name="Fill">
+                        <LinearGradient startX="0" startY="-26" endX="0" endY="26" name="Ink">
+                            <GradientStop colorValue="FFFBF3E2" position="0" name="Top"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1" name="Bottom"/>
+                        </LinearGradient>
+                    </Fill>
+                </TextStylePaint>
+                <TextValueRun styleId="0:402" text="Continue" name="Run"/>
+            </Text>
+            <Text x="104" y="206" originY="0.5" sizingValue="autoWidth" name="Subheader" id="0:403">
+                <TextStylePaint fontSize="14" fontAssetId="0:83" letterSpacing="6" name="Sub Style" id="0:404">
+                    <Fill name="Fill"><SolidColor colorValue="FFE3B06A" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="500" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="0:404" text="CHOOSE WHERE THE WATCH RESUMES" name="Run"/>
+            </Text>
+            <Shape x="100" y="290" name="Hit Slot 0" id="0:410">
+                <Rectangle width="420" height="440" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="570" y="290" name="Hit Slot 1" id="0:411">
+                <Rectangle width="420" height="440" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="1040" y="290" name="Hit Slot 2" id="0:412">
+                <Rectangle width="420" height="440" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <NestedArtboard artboardId="2:1" isStateful="true" x="100" y="290" name="Slot 1" id="0:420">
+                <DataBindContext sourcePathIds="4:1-4:3" propertyKey="14" converterId="5:64"/>
+                <ViewModelInstance viewModelId="4:40" exports="true" name="Slot 1" id="4:140">
+                    <ViewModelInstanceNumber propertyValue="10" viewModelPropertyId="4:41"/>
+                    <ViewModelInstanceNumber propertyValue="10" viewModelPropertyId="4:42">
+                        <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                    </ViewModelInstanceNumber>
+                    <ViewModelInstanceString propertyValue="The Drowned Stair" viewModelPropertyId="4:43"/>
+                    <ViewModelInstanceString propertyValue="Gull Rock Lighthouse" viewModelPropertyId="4:44"/>
+                    <ViewModelInstanceString propertyValue="AUTOSAVE" viewModelPropertyId="4:45"/>
+                    <ViewModelInstanceString propertyValue="12H 41M PLAYED" viewModelPropertyId="4:46"/>
+                    <ViewModelInstanceString propertyValue="14 NOV  ·  23:12" viewModelPropertyId="4:47"/>
+                    <ViewModelInstanceNumber propertyValue="0.64" viewModelPropertyId="4:48"/>
+                    <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:49"/>
+                    <ViewModelInstanceString propertyValue="CHAPTER III" viewModelPropertyId="4:50"/>
+                </ViewModelInstance>
+            </NestedArtboard>
+            <NestedArtboard artboardId="2:1" isStateful="true" x="570" y="290" name="Slot 2" id="0:421">
+                <DataBindContext sourcePathIds="4:1-4:3" propertyKey="14" converterId="5:65"/>
+                <ViewModelInstance viewModelId="4:40" exports="true" name="Slot 2" id="4:141">
+                    <ViewModelInstanceNumber propertyValue="11" viewModelPropertyId="4:41"/>
+                    <ViewModelInstanceNumber propertyValue="10" viewModelPropertyId="4:42">
+                        <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                    </ViewModelInstanceNumber>
+                    <ViewModelInstanceString propertyValue="Salt and Signal" viewModelPropertyId="4:43"/>
+                    <ViewModelInstanceString propertyValue="The Keeper's Cottage" viewModelPropertyId="4:44"/>
+                    <ViewModelInstanceString propertyValue="MANUAL SAVE" viewModelPropertyId="4:45"/>
+                    <ViewModelInstanceString propertyValue="8H 05M PLAYED" viewModelPropertyId="4:46"/>
+                    <ViewModelInstanceString propertyValue="11 NOV  ·  21:47" viewModelPropertyId="4:47"/>
+                    <ViewModelInstanceNumber propertyValue="0.41" viewModelPropertyId="4:48"/>
+                    <ViewModelInstanceNumber propertyValue="2" viewModelPropertyId="4:49"/>
+                    <ViewModelInstanceString propertyValue="CHAPTER II" viewModelPropertyId="4:50"/>
+                </ViewModelInstance>
+            </NestedArtboard>
+            <NestedArtboard artboardId="2:1" isStateful="true" x="1040" y="290" name="Slot 3" id="0:422">
+                <DataBindContext sourcePathIds="4:1-4:3" propertyKey="14" converterId="5:66"/>
+                <ViewModelInstance viewModelId="4:40" exports="true" name="Slot 3" id="4:142">
+                    <ViewModelInstanceNumber propertyValue="12" viewModelPropertyId="4:41"/>
+                    <ViewModelInstanceNumber propertyValue="10" viewModelPropertyId="4:42">
+                        <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                    </ViewModelInstanceNumber>
+                    <ViewModelInstanceString propertyValue="Where the Gulls Sleep" viewModelPropertyId="4:43"/>
+                    <ViewModelInstanceString propertyValue="Wreckers' Cove" viewModelPropertyId="4:44"/>
+                    <ViewModelInstanceString propertyValue="CHECKPOINT" viewModelPropertyId="4:45"/>
+                    <ViewModelInstanceString propertyValue="2H 18M PLAYED" viewModelPropertyId="4:46"/>
+                    <ViewModelInstanceString propertyValue="02 NOV  ·  19:30" viewModelPropertyId="4:47"/>
+                    <ViewModelInstanceNumber propertyValue="0.12" viewModelPropertyId="4:48"/>
+                    <ViewModelInstanceNumber propertyValue="3" viewModelPropertyId="4:49"/>
+                    <ViewModelInstanceString propertyValue="CHAPTER I" viewModelPropertyId="4:50"/>
+                </ViewModelInstance>
+            </NestedArtboard>
+            <Text x="104" y="840" originY="0.5" sizingValue="autoWidth" name="Hints" id="0:430">
+                <TextStylePaint fontSize="13" fontAssetId="0:83" letterSpacing="1.5" name="Cap" id="0:431">
+                    <Fill name="Fill"><SolidColor colorValue="FF0B0E10" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="700" name="Weight"/>
+                    <TextStyleBackground cornerRadius="4" name="Key">
+                        <Fill name="Fill"><SolidColor colorValue="E6E9DFC9" name="C"/></Fill>
+                    </TextStyleBackground>
+                </TextStylePaint>
+                <TextStylePaint fontSize="13" fontAssetId="0:83" letterSpacing="2.5" name="Hint" id="0:432">
+                    <Fill name="Fill"><SolidColor colorValue="B3EDE6D6" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="500" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="0:431" text=" ← → " name="K0"/>
+                <TextValueRun styleId="0:432" text="  SELECT        " name="L0"/>
+                <TextValueRun styleId="0:431" text=" ENTER " name="K1"/>
+                <TextValueRun styleId="0:432" text="  LOAD        " name="L1"/>
+                <TextValueRun styleId="0:431" text=" ESC " name="K2"/>
+                <TextValueRun styleId="0:432" text="  BACK" name="L2"/>
+            </Text>
+            <Shape x="428" y="822" name="Hit Back" id="0:435">
+                <Rectangle width="110" height="36" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- ===================== SETTINGS SCREEN ===================== -->
+        <Node name="Settings Screen" id="0:500">
+            <DataBindContext sourcePathIds="4:1-4:10" propertyKey="18"/>
+            <DataBindContext sourcePathIds="4:1-4:10" propertyKey="13" converterId="5:10"/>
+            <Text x="100" y="150" originY="0.5" sizingValue="autoWidth" name="Header" id="0:501">
+                <TextStylePaint fontSize="54" fontAssetId="0:82" letterSpacing="3" name="Header Style" id="0:502">
+                    <Fill name="Fill">
+                        <LinearGradient startX="0" startY="-26" endX="0" endY="26" name="Ink">
+                            <GradientStop colorValue="FFFBF3E2" position="0" name="Top"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1" name="Bottom"/>
+                        </LinearGradient>
+                    </Fill>
+                </TextStylePaint>
+                <TextValueRun styleId="0:502" text="Settings" name="Run"/>
+            </Text>
+            <Text x="104" y="206" originY="0.5" sizingValue="autoWidth" name="Subheader" id="0:503">
+                <TextStylePaint fontSize="14" fontAssetId="0:83" letterSpacing="6" name="Sub Style" id="0:504">
+                    <Fill name="Fill"><SolidColor colorValue="FFE3B06A" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="500" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="0:504" text="TUNE THE WATCH TO YOUR LIKING" name="Run"/>
+            </Text>
+            <Text x="82" y="272" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Cap Q" id="0:505">
+                <TextStylePaint fontSize="13" fontAssetId="0:83" name="Cap" id="0:506">
+                    <Fill name="Fill"><SolidColor colorValue="FF0B0E10" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="700" name="Weight"/>
+                    <TextStyleBackground cornerRadius="4" name="Key">
+                        <Fill name="Fill"><SolidColor colorValue="CCE9DFC9" name="C"/></Fill>
+                    </TextStyleBackground>
+                </TextStylePaint>
+                <TextValueRun styleId="0:506" text=" Q " name="Run"/>
+            </Text>
+            <Text x="918" y="272" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Cap E" id="0:507">
+                <TextStylePaint fontSize="13" fontAssetId="0:83" name="Cap" id="0:508">
+                    <Fill name="Fill"><SolidColor colorValue="FF0B0E10" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="700" name="Weight"/>
+                    <TextStyleBackground cornerRadius="4" name="Key">
+                        <Fill name="Fill"><SolidColor colorValue="CCE9DFC9" name="C"/></Fill>
+                    </TextStyleBackground>
+                </TextStylePaint>
+                <TextValueRun styleId="0:508" text=" E " name="Run"/>
+            </Text>
+            <Shape x="100" y="248" name="Hit Tab 0" id="0:515">
+                <Rectangle width="200" height="50" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="300" y="248" name="Hit Tab 1" id="0:516">
+                <Rectangle width="200" height="50" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="500" y="248" name="Hit Tab 2" id="0:517">
+                <Rectangle width="200" height="50" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="700" y="248" name="Hit Tab 3" id="0:518">
+                <Rectangle width="200" height="50" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <NestedArtboard artboardId="3:1" isStateful="true" x="100" y="248" name="Tab Game" id="0:510">
+                <ViewModelInstance viewModelId="4:70" exports="true" name="Tab Game" id="4:150">
+                    <ViewModelInstanceString propertyValue="GAME" viewModelPropertyId="4:71"/>
+                    <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:72"/>
+                    <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:73">
+                        <DataBindContext sourcePathIds="4:1-4:100" propertyKey="575"/>
+                    </ViewModelInstanceNumber>
+                </ViewModelInstance>
+            </NestedArtboard>
+            <NestedArtboard artboardId="3:1" isStateful="true" x="300" y="248" name="Tab Graphics" id="0:511">
+                <ViewModelInstance viewModelId="4:70" exports="true" name="Tab Graphics" id="4:151">
+                    <ViewModelInstanceString propertyValue="GRAPHICS" viewModelPropertyId="4:71"/>
+                    <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:72"/>
+                    <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:73">
+                        <DataBindContext sourcePathIds="4:1-4:100" propertyKey="575"/>
+                    </ViewModelInstanceNumber>
+                </ViewModelInstance>
+            </NestedArtboard>
+            <NestedArtboard artboardId="3:1" isStateful="true" x="500" y="248" name="Tab Audio" id="0:512">
+                <ViewModelInstance viewModelId="4:70" exports="true" name="Tab Audio" id="4:152">
+                    <ViewModelInstanceString propertyValue="AUDIO" viewModelPropertyId="4:71"/>
+                    <ViewModelInstanceNumber propertyValue="2" viewModelPropertyId="4:72"/>
+                    <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:73">
+                        <DataBindContext sourcePathIds="4:1-4:100" propertyKey="575"/>
+                    </ViewModelInstanceNumber>
+                </ViewModelInstance>
+            </NestedArtboard>
+            <NestedArtboard artboardId="3:1" isStateful="true" x="700" y="248" name="Tab Controls" id="0:513">
+                <ViewModelInstance viewModelId="4:70" exports="true" name="Tab Controls" id="4:153">
+                    <ViewModelInstanceString propertyValue="CONTROLS" viewModelPropertyId="4:71"/>
+                    <ViewModelInstanceNumber propertyValue="3" viewModelPropertyId="4:72"/>
+                    <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:73">
+                        <DataBindContext sourcePathIds="4:1-4:100" propertyKey="575"/>
+                    </ViewModelInstanceNumber>
+                </ViewModelInstance>
+            </NestedArtboard>
+            <Shape x="100" y="300" name="Tab Rule" id="0:519">
+                <Rectangle width="800" height="1" originX="0" originY="0.5" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="0" endX="800" endY="0" name="Fade">
+                        <GradientStop colorValue="40EDE6D6" position="0" name="A"/>
+                        <GradientStop colorValue="10EDE6D6" position="1" name="B"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+            <Shape x="90" y="322" name="Hit Row 0" id="0:540">
+                <Rectangle width="830" height="56" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="90" y="382" name="Hit Row 1" id="0:541">
+                <Rectangle width="830" height="56" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="90" y="442" name="Hit Row 2" id="0:542">
+                <Rectangle width="830" height="56" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="90" y="502" name="Hit Row 3" id="0:543">
+                <Rectangle width="830" height="56" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="90" y="562" name="Hit Row 4" id="0:544">
+                <Rectangle width="830" height="56" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="90" y="622" name="Hit Row 5" id="0:545">
+                <Rectangle width="830" height="56" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Node name="Rows" id="0:520">
+                <DataBindContext sourcePathIds="4:1-4:103" propertyKey="18"/>
+                <DataBindContext sourcePathIds="4:1-4:103" propertyKey="13" converterId="5:70"/>
+                <NestedArtboard artboardId="7:1" isStateful="true" x="90" y="322" name="Row 0" id="0:530">
+                    <ViewModelInstance viewModelId="4:60" exports="true" name="Row 0" id="4:160">
+                        <ViewModelInstanceString propertyValue="Difficulty" viewModelPropertyId="4:61">
+                            <DataBindContext sourcePathIds="4:1-4:110" propertyKey="561"/>
+                        </ViewModelInstanceString>
+                        <ViewModelInstanceString propertyValue="Keeper" viewModelPropertyId="4:62">
+                            <DataBindContext sourcePathIds="4:1-4:120" propertyKey="561"/>
+                        </ViewModelInstanceString>
+                        <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:63">
+                            <DataBindContext sourcePathIds="4:1-4:130" propertyKey="575"/>
+                        </ViewModelInstanceNumber>
+                        <ViewModelInstanceNumber propertyValue="30" viewModelPropertyId="4:64"/>
+                        <ViewModelInstanceNumber propertyValue="30" viewModelPropertyId="4:65">
+                            <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                        </ViewModelInstanceNumber>
+                    </ViewModelInstance>
+                </NestedArtboard>
+                <NestedArtboard artboardId="7:1" isStateful="true" x="90" y="382" name="Row 1" id="0:531">
+                    <ViewModelInstance viewModelId="4:60" exports="true" name="Row 1" id="4:161">
+                        <ViewModelInstanceString propertyValue="Subtitles" viewModelPropertyId="4:61">
+                            <DataBindContext sourcePathIds="4:1-4:111" propertyKey="561"/>
+                        </ViewModelInstanceString>
+                        <ViewModelInstanceString propertyValue="On" viewModelPropertyId="4:62">
+                            <DataBindContext sourcePathIds="4:1-4:121" propertyKey="561"/>
+                        </ViewModelInstanceString>
+                        <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:63">
+                            <DataBindContext sourcePathIds="4:1-4:131" propertyKey="575"/>
+                        </ViewModelInstanceNumber>
+                        <ViewModelInstanceNumber propertyValue="31" viewModelPropertyId="4:64"/>
+                        <ViewModelInstanceNumber propertyValue="30" viewModelPropertyId="4:65">
+                            <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                        </ViewModelInstanceNumber>
+                    </ViewModelInstance>
+                </NestedArtboard>
+                <NestedArtboard artboardId="7:1" isStateful="true" x="90" y="442" name="Row 2" id="0:532">
+                    <ViewModelInstance viewModelId="4:60" exports="true" name="Row 2" id="4:162">
+                        <ViewModelInstanceString propertyValue="Subtitle Size" viewModelPropertyId="4:61">
+                            <DataBindContext sourcePathIds="4:1-4:112" propertyKey="561"/>
+                        </ViewModelInstanceString>
+                        <ViewModelInstanceString propertyValue="Medium" viewModelPropertyId="4:62">
+                            <DataBindContext sourcePathIds="4:1-4:122" propertyKey="561"/>
+                        </ViewModelInstanceString>
+                        <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:63">
+                            <DataBindContext sourcePathIds="4:1-4:132" propertyKey="575"/>
+                        </ViewModelInstanceNumber>
+                        <ViewModelInstanceNumber propertyValue="32" viewModelPropertyId="4:64"/>
+                        <ViewModelInstanceNumber propertyValue="30" viewModelPropertyId="4:65">
+                            <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                        </ViewModelInstanceNumber>
+                    </ViewModelInstance>
+                </NestedArtboard>
+                <NestedArtboard artboardId="7:1" isStateful="true" x="90" y="502" name="Row 3" id="0:533">
+                    <ViewModelInstance viewModelId="4:60" exports="true" name="Row 3" id="4:163">
+                        <ViewModelInstanceString propertyValue="Camera Shake" viewModelPropertyId="4:61">
+                            <DataBindContext sourcePathIds="4:1-4:113" propertyKey="561"/>
+                        </ViewModelInstanceString>
+                        <ViewModelInstanceString propertyValue="70" viewModelPropertyId="4:62">
+                            <DataBindContext sourcePathIds="4:1-4:123" propertyKey="561"/>
+                        </ViewModelInstanceString>
+                        <ViewModelInstanceNumber propertyValue="0.7" viewModelPropertyId="4:63">
+                            <DataBindContext sourcePathIds="4:1-4:133" propertyKey="575"/>
+                        </ViewModelInstanceNumber>
+                        <ViewModelInstanceNumber propertyValue="33" viewModelPropertyId="4:64"/>
+                        <ViewModelInstanceNumber propertyValue="30" viewModelPropertyId="4:65">
+                            <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                        </ViewModelInstanceNumber>
+                    </ViewModelInstance>
+                </NestedArtboard>
+                <NestedArtboard artboardId="7:1" isStateful="true" x="90" y="562" name="Row 4" id="0:534">
+                    <ViewModelInstance viewModelId="4:60" exports="true" name="Row 4" id="4:164">
+                        <ViewModelInstanceString propertyValue="Exploration Hints" viewModelPropertyId="4:61">
+                            <DataBindContext sourcePathIds="4:1-4:114" propertyKey="561"/>
+                        </ViewModelInstanceString>
+                        <ViewModelInstanceString propertyValue="Subtle" viewModelPropertyId="4:62">
+                            <DataBindContext sourcePathIds="4:1-4:124" propertyKey="561"/>
+                        </ViewModelInstanceString>
+                        <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:63">
+                            <DataBindContext sourcePathIds="4:1-4:134" propertyKey="575"/>
+                        </ViewModelInstanceNumber>
+                        <ViewModelInstanceNumber propertyValue="34" viewModelPropertyId="4:64"/>
+                        <ViewModelInstanceNumber propertyValue="30" viewModelPropertyId="4:65">
+                            <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                        </ViewModelInstanceNumber>
+                    </ViewModelInstance>
+                </NestedArtboard>
+                <NestedArtboard artboardId="7:1" isStateful="true" x="90" y="622" name="Row 5" id="0:535">
+                    <ViewModelInstance viewModelId="4:60" exports="true" name="Row 5" id="4:165">
+                        <ViewModelInstanceString propertyValue="Language" viewModelPropertyId="4:61">
+                            <DataBindContext sourcePathIds="4:1-4:115" propertyKey="561"/>
+                        </ViewModelInstanceString>
+                        <ViewModelInstanceString propertyValue="English" viewModelPropertyId="4:62">
+                            <DataBindContext sourcePathIds="4:1-4:125" propertyKey="561"/>
+                        </ViewModelInstanceString>
+                        <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:63">
+                            <DataBindContext sourcePathIds="4:1-4:135" propertyKey="575"/>
+                        </ViewModelInstanceNumber>
+                        <ViewModelInstanceNumber propertyValue="35" viewModelPropertyId="4:64"/>
+                        <ViewModelInstanceNumber propertyValue="30" viewModelPropertyId="4:65">
+                            <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                        </ViewModelInstanceNumber>
+                    </ViewModelInstance>
+                </NestedArtboard>
+                </Node>
+            <Node x="990" y="322" name="Help Panel" id="0:560">
+                <Text x="34" y="54" originY="0.5" sizingValue="autoWidth" name="Help Title" id="0:561">
+                    <TextStylePaint fontSize="26" fontAssetId="0:82" letterSpacing="1.5" name="Help Title Style" id="0:562">
+                        <Fill name="Fill"><SolidColor colorValue="FFF4E7CC" name="C"/></Fill>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:562" text="Difficulty" name="Run">
+                        <DataBindContext sourcePathIds="4:1-4:104" propertyKey="268"/>
+                    </TextValueRun>
+                </Text>
+                <Shape x="34" y="88" name="Help Rule" id="0:563">
+                    <Rectangle width="120" height="1.5" originX="0" originY="0.5" name="Path"/>
+                    <Fill name="Fill">
+                        <LinearGradient startX="0" startY="0" endX="120" endY="0" name="Fade">
+                            <GradientStop colorValue="FFE9A54A" position="0" name="A"/>
+                            <GradientStop colorValue="00E9A54A" position="1" name="B"/>
+                        </LinearGradient>
+                    </Fill>
+                </Shape>
+                <Text x="34" y="112" width="452" sizingValue="autoHeight" wrapValue="wrap" name="Help Body" id="0:564">
+                    <TextStylePaint fontSize="16" fontAssetId="0:83" lineHeight="27" name="Help Body Style" id="0:565">
+                        <Fill name="Fill"><SolidColor colorValue="CCEDE6D6" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="400" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:565" text="help" name="Run">
+                        <DataBindContext sourcePathIds="4:1-4:105" propertyKey="268"/>
+                    </TextValueRun>
+                </Text>
+                <Text x="34" y="322" originY="0.5" sizingValue="autoWidth" name="Help Note" id="0:566">
+                    <TextStylePaint fontSize="12" fontAssetId="0:83" letterSpacing="2.5" name="Note Style" id="0:567">
+                        <Fill name="Fill"><SolidColor colorValue="80EDE6D6" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="500" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:567" text="CHANGES APPLY AT ONCE" name="Run"/>
+                </Text>
+                <Shape name="Help Bg" id="0:568">
+                    <Rectangle width="520" height="354" originX="0" originY="0" cornerRadiusTL="10" name="Path"/>
+                    <Fill name="Fill">
+                        <LinearGradient startX="0" startY="0" endX="0" endY="354" name="G">
+                            <GradientStop colorValue="F0111A1E" position="0" name="A"/>
+                            <GradientStop colorValue="F7070A0C" position="1" name="B"/>
+                        </LinearGradient>
+                    </Fill>
+                    <Stroke thickness="1" name="Edge"><SolidColor colorValue="26EDE6D6" name="C"/></Stroke>
+                </Shape>
+            </Node>
+            <Text x="104" y="840" originY="0.5" sizingValue="autoWidth" name="Hints" id="0:570">
+                <TextStylePaint fontSize="13" fontAssetId="0:83" letterSpacing="1.5" name="Cap" id="0:571">
+                    <Fill name="Fill"><SolidColor colorValue="FF0B0E10" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="700" name="Weight"/>
+                    <TextStyleBackground cornerRadius="4" name="Key">
+                        <Fill name="Fill"><SolidColor colorValue="E6E9DFC9" name="C"/></Fill>
+                    </TextStyleBackground>
+                </TextStylePaint>
+                <TextStylePaint fontSize="13" fontAssetId="0:83" letterSpacing="2.5" name="Hint" id="0:572">
+                    <Fill name="Fill"><SolidColor colorValue="B3EDE6D6" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="500" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="0:571" text=" ↑ ↓ " name="K0"/>
+                <TextValueRun styleId="0:572" text="  SELECT        " name="L0"/>
+                <TextValueRun styleId="0:571" text=" ← → " name="K1"/>
+                <TextValueRun styleId="0:572" text="  ADJUST        " name="L1"/>
+                <TextValueRun styleId="0:571" text=" Q  E " name="K2"/>
+                <TextValueRun styleId="0:572" text="  TAB        " name="L2"/>
+                <TextValueRun styleId="0:571" text=" ESC " name="K3"/>
+                <TextValueRun styleId="0:572" text="  BACK" name="L3"/>
+            </Text>
+            <Shape x="562" y="822" name="Hit Back" id="0:575">
+                <Rectangle width="110" height="36" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- ======================= TITLE SCREEN ======================= -->
+        <Node name="Title Screen" id="0:100">
+            <DataBindContext sourcePathIds="4:1-4:8" propertyKey="18"/>
+            <DataBindContext sourcePathIds="4:1-4:8" propertyKey="13" converterId="5:10"/>
+
+            <!-- Logo: crisp ivory over an amber glow copy -->
+            <Text x="100" y="196" originY="0.5" sizingValue="autoWidth" name="Logo" id="0:110">
+                <TextStylePaint fontSize="88" fontAssetId="0:80" letterSpacing="3" name="Logo Style" id="0:112">
+                    <Fill name="Fill">
+                        <LinearGradient startX="0" startY="-40" endX="0" endY="40" name="Ink">
+                            <GradientStop colorValue="FFFBF3E2" position="0" name="Top"/>
+                            <GradientStop colorValue="FFD9CDB4" position="1" name="Bottom"/>
+                        </LinearGradient>
+                    </Fill>
+                </TextStylePaint>
+                <TextValueRun styleId="0:112" text="LANTERNFALL" name="Run"/>
+                <TextModifierGroup modifyOpacity="true" modifyTranslation="true" modifyScale="true" invertOpacity="true"
+                                   opacity="0" y="22" scaleX="1.25" scaleY="1.25" originX="0.5" originY="0.5"
+                                   name="Ink In" id="0:115">
+                    <TextModifierRange modifyFrom="-0.3" modifyTo="1.2" falloffFrom="0" falloffTo="1.2" name="Sweep" id="0:116">
+                        <CubicInterpolatorComponent x1="0.42" y1="0" x2="0.58" y2="1" name="Ease"/>
+                    </TextModifierRange>
+                </TextModifierGroup>
+            </Text>
+            <Text x="100" y="196" originY="0.5" sizingValue="autoWidth" opacity="0" name="Logo Glow" id="0:111">
+                <TextStylePaint fontSize="88" fontAssetId="0:80" letterSpacing="3" name="Glow Style" id="0:113">
+                    <Fill fillRule="clockwise" name="Fill">
+                        <SolidColor colorValue="B3E9A54A" name="C"/>
+                        <Feather strength="22" name="Feather"/>
+                    </Fill>
+                </TextStylePaint>
+                <TextValueRun styleId="0:113" text="LANTERNFALL" name="Run"/>
+            </Text>
+
+            <!-- Subtitle -->
+            <Text x="106" y="282" originY="0.5" sizingValue="autoWidth" opacity="0" name="Subtitle" id="0:120">
+                <TextStylePaint fontSize="15" fontAssetId="0:83" letterSpacing="7" name="Sub Style" id="0:121">
+                    <Fill name="Fill"><SolidColor colorValue="FFE3B06A" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="500" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="0:121" text="THE KEEPER'S LAST WATCH" name="Run"/>
+            </Text>
+
+            <!-- Divider: two fading rules and a lit diamond -->
+            <Node x="106" y="320" scaleX="0" name="Divider" id="0:125">
+                <Shape x="0" y="0" name="Rule" id="0:126">
+                    <Rectangle width="420" height="1.5" originX="0" originY="0.5" name="Path"/>
+                    <Fill name="Fill">
+                        <LinearGradient startX="0" startY="0" endX="420" endY="0" name="Fade">
+                            <GradientStop colorValue="CCE9A54A" position="0" name="A"/>
+                            <GradientStop colorValue="66E9A54A" position="0.45" name="B"/>
+                            <GradientStop colorValue="00E9A54A" position="1" name="C"/>
+                        </LinearGradient>
+                    </Fill>
+                </Shape>
+                <Shape x="0" y="0" rotation="0.785398" name="Diamond" id="0:127">
+                    <Rectangle width="8" height="8" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFF4C67A" name="C"/></Fill>
+                </Shape>
+                <Shape x="0" y="0" name="Diamond Glow" id="0:128">
+                    <Ellipse width="22" height="22" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill fillRule="clockwise" name="Fill">
+                        <SolidColor colorValue="99E9A54A" name="C"/>
+                        <Feather strength="8" name="Feather"/>
+                    </Fill>
+                </Shape>
+            </Node>
+
+            <!-- Hit areas for the items (listeners cannot target a nested artboard) -->
+            <Shape x="78" y="372" name="Hit 0" id="0:150">
+                <Rectangle width="420" height="58" originX="0" originY="0" y="1" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="78" y="434" name="Hit 1" id="0:151">
+                <Rectangle width="420" height="58" originX="0" originY="0" y="1" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="78" y="496" name="Hit 2" id="0:152">
+                <Rectangle width="420" height="58" originX="0" originY="0" y="1" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="78" y="558" name="Hit 3" id="0:153">
+                <Rectangle width="420" height="58" originX="0" originY="0" y="1" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <Shape x="78" y="620" name="Hit 4" id="0:154">
+                <Rectangle width="420" height="58" originX="0" originY="0" y="1" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="00000000" name="C"/></Fill>
+            </Shape>
+            <!-- Menu: five MenuItem components fed from the host's focus -->
+            <NestedArtboard artboardId="1:1" isStateful="true" x="78" y="372" name="Item Continue" id="0:140">
+                <ViewModelInstance viewModelId="4:20" exports="true" name="Continue" id="4:30">
+                    <ViewModelInstanceString propertyValue="Continue" viewModelPropertyId="4:21"/>
+                    <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:22"/>
+                    <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:23">
+                        <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                    </ViewModelInstanceNumber>
+                </ViewModelInstance>
+            </NestedArtboard>
+            <NestedArtboard artboardId="1:1" isStateful="true" x="78" y="434" name="Item New Game" id="0:141">
+                <ViewModelInstance viewModelId="4:20" exports="true" name="New Game" id="4:31">
+                    <ViewModelInstanceString propertyValue="New Game" viewModelPropertyId="4:21"/>
+                    <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:22"/>
+                    <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:23">
+                        <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                    </ViewModelInstanceNumber>
+                </ViewModelInstance>
+            </NestedArtboard>
+            <NestedArtboard artboardId="1:1" isStateful="true" x="78" y="496" name="Item Settings" id="0:142">
+                <ViewModelInstance viewModelId="4:20" exports="true" name="Settings" id="4:32">
+                    <ViewModelInstanceString propertyValue="Settings" viewModelPropertyId="4:21"/>
+                    <ViewModelInstanceNumber propertyValue="2" viewModelPropertyId="4:22"/>
+                    <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:23">
+                        <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                    </ViewModelInstanceNumber>
+                </ViewModelInstance>
+            </NestedArtboard>
+            <NestedArtboard artboardId="1:1" isStateful="true" x="78" y="558" name="Item Credits" id="0:143">
+                <ViewModelInstance viewModelId="4:20" exports="true" name="Credits" id="4:33">
+                    <ViewModelInstanceString propertyValue="Credits" viewModelPropertyId="4:21"/>
+                    <ViewModelInstanceNumber propertyValue="3" viewModelPropertyId="4:22"/>
+                    <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:23">
+                        <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                    </ViewModelInstanceNumber>
+                </ViewModelInstance>
+            </NestedArtboard>
+            <NestedArtboard artboardId="1:1" isStateful="true" x="78" y="620" name="Item Quit" id="0:144">
+                <ViewModelInstance viewModelId="4:20" exports="true" name="Quit" id="4:34">
+                    <ViewModelInstanceString propertyValue="Quit" viewModelPropertyId="4:21"/>
+                    <ViewModelInstanceNumber propertyValue="4" viewModelPropertyId="4:22"/>
+                    <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:23">
+                        <DataBindContext sourcePathIds="4:1-4:3" propertyKey="575"/>
+                    </ViewModelInstanceNumber>
+                </ViewModelInstance>
+            </NestedArtboard>
+
+            <!-- Footer: control hints with key caps, and a build stamp -->
+            <Text x="104" y="840" originY="0.5" sizingValue="autoWidth" opacity="0" name="Hints" id="0:160">
+                <TextStylePaint fontSize="13" fontAssetId="0:83" letterSpacing="1.5" name="Cap" id="0:161">
+                    <Fill name="Fill"><SolidColor colorValue="FF0B0E10" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="700" name="Weight"/>
+                    <TextStyleBackground cornerRadius="4" name="Key">
+                        <Fill name="Fill"><SolidColor colorValue="E6E9DFC9" name="C"/></Fill>
+                    </TextStyleBackground>
+                </TextStylePaint>
+                <TextStylePaint fontSize="13" fontAssetId="0:83" letterSpacing="2.5" name="Hint" id="0:162">
+                    <Fill name="Fill"><SolidColor colorValue="B3EDE6D6" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="500" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="0:161" text=" ↑ ↓ " name="K1"/>
+                <TextValueRun styleId="0:162" text="  SELECT        " name="L1"/>
+                <TextValueRun styleId="0:161" text=" ENTER " name="K2"/>
+                <TextValueRun styleId="0:162" text="  CONFIRM        " name="L2"/>
+                <TextValueRun styleId="0:161" text=" ESC " name="K3"/>
+                <TextValueRun styleId="0:162" text="  BACK" name="L3"/>
+            </Text>
+        </Node>
+
+        <Text x="1556" y="862" originX="1" originY="0.5" sizingValue="autoWidth" name="Build" id="0:165">
+            <TextStylePaint fontSize="12" fontAssetId="0:83" letterSpacing="2" name="Build Style" id="0:166">
+                <Fill name="Fill"><SolidColor colorValue="73EDE6D6" name="C"/></Fill>
+            </TextStylePaint>
+            <TextValueRun styleId="0:166" text="v0.9.3  ·  BUILD 1127" name="Run"/>
+        </Text>
+
+        <!-- Backdrop and the brain, full-bleed behind everything -->
+        <LayoutComponent clip="true" width="1600" height="900" styleId="0:11" name="Root" id="0:10">
+            <LayoutComponentStyle layoutTypeValue="stack" layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                  name="Root Style" id="0:11"/>
+            <ScriptedLayout scriptAssetId="0:92" name="Menu Brain" id="0:30">
+                <FocusData/>
+            </ScriptedLayout>
+            <ScriptedLayout scriptAssetId="0:91" name="Backdrop" id="0:20">
+                <ScriptInputNumber propertyValue="0" name="fog" id="0:21">
+                    <DataBindContext sourcePathIds="4:1-4:6" propertyKey="243"/>
+                </ScriptInputNumber>
+                <ScriptInputNumber propertyValue="0" name="dim" id="0:22">
+                    <DataBindContext sourcePathIds="4:1-4:7" propertyKey="243"/>
+                </ScriptInputNumber>
+                <ScriptInputNumber propertyValue="0" name="intro" id="0:23"/>
+                <ScriptInputNumber propertyValue="0" name="preset" id="0:24"/>
+                <ScriptInputNumber propertyValue="0" name="beam" id="0:25"/>
+            </ScriptedLayout>
+        </LayoutComponent>
+
+        <StateMachine name="Menu" id="0:7">
+            <StateMachineLayer name="Screens" id="0:8">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:200"/></EntryState>
+                <AnyState x="0" y="-160"/>
+                <ExitState x="600" y="-160"/>
+                <AnimationState x="220" y="0" animationId="0:301" id="0:200">
+                    <FocusActionTarget targetId="0:30"/>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <!-- Pointer: each item reports hover, and click; the brain decides -->
+            <StateMachineListenerSingle targetId="0:150" listenerTypeValue="enter" name="Hover Continue">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="0"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:151" listenerTypeValue="enter" name="Hover New Game">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:152" listenerTypeValue="enter" name="Hover Settings">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="2"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:153" listenerTypeValue="enter" name="Hover Credits">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="3"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:154" listenerTypeValue="enter" name="Hover Quit">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="4"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:150" listenerTypeValue="exit" name="Leave Continue">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:151" listenerTypeValue="exit" name="Leave New Game">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:152" listenerTypeValue="exit" name="Leave Settings">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:153" listenerTypeValue="exit" name="Leave Credits">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:154" listenerTypeValue="exit" name="Leave Quit">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:150" listenerTypeValue="click" name="Click Continue">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="0"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:151" listenerTypeValue="click" name="Click New Game">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:152" listenerTypeValue="click" name="Click Settings">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="2"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:153" listenerTypeValue="click" name="Click Credits">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="3"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:154" listenerTypeValue="click" name="Click Quit">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="4"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:435" listenerTypeValue="click" name="Click Back Continue">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:16" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:575" listenerTypeValue="click" name="Click Back Settings">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:16" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:410" listenerTypeValue="enter" name="Hover Slot 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="10"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:410" listenerTypeValue="exit" name="Leave Slot 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:410" listenerTypeValue="click" name="Click Slot 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="10"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:411" listenerTypeValue="enter" name="Hover Slot 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="11"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:411" listenerTypeValue="exit" name="Leave Slot 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:411" listenerTypeValue="click" name="Click Slot 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="11"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:412" listenerTypeValue="enter" name="Hover Slot 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="12"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:412" listenerTypeValue="exit" name="Leave Slot 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:412" listenerTypeValue="click" name="Click Slot 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="12"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:515" listenerTypeValue="enter" name="Hover Tab 0">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="20"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:515" listenerTypeValue="exit" name="Leave Tab 0">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:515" listenerTypeValue="click" name="Click Tab 0">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="20"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:516" listenerTypeValue="enter" name="Hover Tab 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="21"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:516" listenerTypeValue="exit" name="Leave Tab 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:516" listenerTypeValue="click" name="Click Tab 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="21"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:517" listenerTypeValue="enter" name="Hover Tab 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="22"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:517" listenerTypeValue="exit" name="Leave Tab 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:517" listenerTypeValue="click" name="Click Tab 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="22"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:518" listenerTypeValue="enter" name="Hover Tab 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="23"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:518" listenerTypeValue="exit" name="Leave Tab 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:518" listenerTypeValue="click" name="Click Tab 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="23"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:540" listenerTypeValue="enter" name="Hover Row 0">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="30"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:540" listenerTypeValue="exit" name="Leave Row 0">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:540" listenerTypeValue="click" name="Click Row 0">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="30"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:541" listenerTypeValue="enter" name="Hover Row 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="31"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:541" listenerTypeValue="exit" name="Leave Row 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:541" listenerTypeValue="click" name="Click Row 1">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="31"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:542" listenerTypeValue="enter" name="Hover Row 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="32"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:542" listenerTypeValue="exit" name="Leave Row 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:542" listenerTypeValue="click" name="Click Row 2">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="32"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:543" listenerTypeValue="enter" name="Hover Row 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="33"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:543" listenerTypeValue="exit" name="Leave Row 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:543" listenerTypeValue="click" name="Click Row 3">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="33"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:544" listenerTypeValue="enter" name="Hover Row 4">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="34"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:544" listenerTypeValue="exit" name="Leave Row 4">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:544" listenerTypeValue="click" name="Click Row 4">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="34"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:545" listenerTypeValue="enter" name="Hover Row 5">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="35"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:545" listenerTypeValue="exit" name="Leave Row 5">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="-1"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:545" listenerTypeValue="click" name="Click Row 5">
+                <ListenerViewModelChange><BindablePropertyNumber propertyValue="35"><DataBindContext sourcePathIds="4:1-4:4" propertyKey="636" direction="true"/></BindablePropertyNumber></ListenerViewModelChange>
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:5" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+        </StateMachine>
+
+        <!-- Intro: fade the storm in, ink the logo, then deal the menu in -->
+        <LinearAnimation fps="60" duration="160" name="Intro" id="0:301">
+            <KeyedObject objectId="0:23">
+                <KeyedProperty propertyKey="243">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.4" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="80" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:116">
+                <KeyedProperty propertyKey="327">
+                    <KeyFrameDouble value="-0.3" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="-0.3" frame="24" interpolationType="cubic"><CubicEaseInterpolator x1="0.33" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="100" interpolationType="hold"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="317">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="24" interpolationType="cubic"><CubicEaseInterpolator x1="0.33" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.5" frame="100" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:111">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="70" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="96" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.55" frame="130" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:120">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="78" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="108" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:125">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.1" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="124" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:140">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="96" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="118" interpolationType="hold"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="40" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="40" frame="96" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="78" frame="122" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:141">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="124" interpolationType="hold"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="40" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="40" frame="102" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="78" frame="128" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:142">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="108" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="130" interpolationType="hold"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="40" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="40" frame="108" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="78" frame="134" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:143">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="114" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="136" interpolationType="hold"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="40" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="40" frame="114" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="78" frame="140" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:144">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="120" interpolationType="cubic"><CubicEaseInterpolator x1="0.3" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="142" interpolationType="hold"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble value="40" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="40" frame="120" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="78" frame="146" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:160">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="130" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="160" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <!-- ============================================================ -->
+    <!-- Component: MenuItem                                           -->
+    <!--   label  the text                                             -->
+    <!--   idx    this item's focus id                                 -->
+    <!--   focus  the host's focus id; lit = 1 - |focus - idx|, eased  -->
+    <!-- ============================================================ -->
+    <Artboard isComponent="true" defaultStateMachineId="1:90" viewModelId="4:20" viewModelInstanceId="4:29"
+              width="520" height="60" x="0" y="1100" styleId="1:2" name="MenuItem" id="1:1">
+        <LayoutComponentStyle name="MenuItem Style" id="1:2"/>
+        <!-- Lantern marker -->
+        <Node x="26" y="30" name="Lantern" id="1:10">
+            <DataBindContext sourcePathIds="4:20-4:23" propertyKey="18" converterId="5:3"/>
+            <DataBindContext sourcePathIds="4:20-4:23" propertyKey="13" converterId="5:9"/>
+            <Shape name="Ring" id="1:11">
+                <Ellipse width="9" height="9" originX="0.5" originY="0.5" y="-14" name="Path"/>
+                <Stroke thickness="1.6" name="Stroke"><SolidColor colorValue="FFC9934A" name="C"/></Stroke>
+            </Shape>
+            <Shape name="Cap" id="1:12">
+                <Rectangle width="16" height="4" originX="0.5" originY="0.5" y="-8" cornerRadiusTL="1.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFC9934A" name="C"/></Fill>
+            </Shape>
+            <Shape name="Flame" id="1:13">
+                <Rectangle width="10" height="12" originX="0.5" originY="0.5" y="0" cornerRadiusTL="2" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-6" endX="0" endY="6" name="G">
+                        <GradientStop colorValue="FFFFE7B0" position="0" name="A"/>
+                        <GradientStop colorValue="FFF0A845" position="1" name="B"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+            <Shape name="Base" id="1:14">
+                <Rectangle width="16" height="3.5" originX="0.5" originY="0.5" y="7.5" cornerRadiusTL="1.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFC9934A" name="C"/></Fill>
+            </Shape>
+            <Shape name="Halo" id="1:15">
+                <Ellipse width="40" height="40" originX="0.5" originY="0.5" name="Path"/>
+                <Fill fillRule="clockwise" name="Fill">
+                    <SolidColor colorValue="80F0A845" name="C"/>
+                    <Feather strength="12" name="Feather"/>
+                </Fill>
+            </Shape>
+        </Node>
+
+        <!-- Lit label, over the resting label -->
+        <Text x="58" y="30" originY="0.5" sizingValue="autoWidth" opacity="0" name="Lit" id="1:20">
+            <DataBindContext sourcePathIds="4:20-4:23" propertyKey="18" converterId="5:3"/>
+            <DataBindContext sourcePathIds="4:20-4:23" propertyKey="13" converterId="5:5"/>
+            <TextStylePaint fontSize="31" fontAssetId="0:82" letterSpacing="2.5" name="Lit Style" id="1:21">
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="-16" endX="0" endY="16" name="G">
+                        <GradientStop colorValue="FFFFE2A8" position="0" name="A"/>
+                        <GradientStop colorValue="FFF0A845" position="1" name="B"/>
+                    </LinearGradient>
+                </Fill>
+            </TextStylePaint>
+            <TextValueRun styleId="1:21" text="Label" name="Run">
+                <DataBindContext sourcePathIds="4:20-4:21" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+        <Text x="58" y="30" originY="0.5" sizingValue="autoWidth" name="Rest" id="1:30">
+            <DataBindContext sourcePathIds="4:20-4:23" propertyKey="13" converterId="5:5"/>
+            <DataBindContext sourcePathIds="4:20-4:23" propertyKey="18" converterId="5:12"/>
+            <TextStylePaint fontSize="31" fontAssetId="0:81" letterSpacing="2.5" name="Rest Style" id="1:31">
+                <Fill name="Fill"><SolidColor colorValue="A6EDE6D6" name="C"/></Fill>
+            </TextStylePaint>
+            <TextValueRun styleId="1:31" text="Label" name="Run">
+                <DataBindContext sourcePathIds="4:20-4:21" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+
+        <!-- Ember rule under the focused label -->
+        <Shape x="60" y="52" opacity="0" name="Ember" id="1:40">
+            <DataBindContext sourcePathIds="4:20-4:23" propertyKey="18" converterId="5:3"/>
+            <Rectangle width="0" height="1.5" originX="0" originY="0.5" name="Path" id="1:41">
+                <DataBindContext sourcePathIds="4:20-4:23" propertyKey="20" converterId="5:7"/>
+            </Rectangle>
+            <Fill name="Fill">
+                <LinearGradient startX="0" startY="0" endX="240" endY="0" name="G">
+                    <GradientStop colorValue="FFF0A845" position="0" name="A"/>
+                    <GradientStop colorValue="00F0A845" position="1" name="B"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+
+        <!-- Warm wash behind the focused row -->
+        <Shape x="170" y="30" opacity="0" name="Wash" id="1:50">
+            <DataBindContext sourcePathIds="4:20-4:23" propertyKey="18" converterId="5:3"/>
+            <Ellipse width="380" height="38" originX="0.5" originY="0.5" name="Path"/>
+            <Fill fillRule="clockwise" name="Fill">
+                <SolidColor colorValue="33E9A54A" name="C"/>
+                <Feather strength="26" name="Feather"/>
+            </Fill>
+        </Shape>
+
+
+        <StateMachine name="Item" id="1:90">
+            <StateMachineLayer name="Layer" id="1:91">
+                <EntryState x="0" y="0"/>
+                <AnyState x="0" y="-160"/>
+                <ExitState x="400" y="-160"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================================================ -->
+    <!-- Component: SaveSlot - a save card with a live storm thumbnail  -->
+    <!--   idx/focus as MenuItem; title, place, kind, played, date,     -->
+    <!--   chapter text; progress 0-1; preset picks the thumbnail view  -->
+    <!-- ============================================================ -->
+    <Artboard isComponent="true" defaultStateMachineId="2:90" viewModelId="4:40" viewModelInstanceId="4:59"
+              width="420" height="440" x="700" y="1100" styleId="2:2" name="SaveSlot" id="2:1">
+        <LayoutComponentStyle name="SaveSlot Style" id="2:2"/>
+
+        <!-- Focus frame: a feathered amber glow under a crisp amber edge -->
+        <Shape opacity="0" name="Lit Frame" id="2:10">
+            <DataBindContext sourcePathIds="4:40-4:42" propertyKey="18" converterId="5:23"/>
+            <Rectangle width="420" height="440" originX="0" originY="0" cornerRadiusTL="10" name="Path"/>
+            <Stroke thickness="1.5" name="Crisp"><SolidColor colorValue="FFE9A54A" name="C"/></Stroke>
+        </Shape>
+        <Shape opacity="0" name="Lit Glow" id="2:11">
+            <DataBindContext sourcePathIds="4:40-4:42" propertyKey="18" converterId="5:23"/>
+            <Rectangle width="420" height="440" originX="0" originY="0" cornerRadiusTL="10" name="Path"/>
+            <Stroke thickness="6" name="Glow">
+                <SolidColor colorValue="80E9A54A" name="C"/>
+                <Feather strength="16" name="F"/>
+            </Stroke>
+        </Shape>
+
+        <!-- "Resume" prompt on the focused card -->
+        <Text x="392" y="38" originX="1" originY="0.5" sizingValue="autoWidth" opacity="0" name="Prompt" id="2:12">
+            <DataBindContext sourcePathIds="4:40-4:42" propertyKey="18" converterId="5:23"/>
+            <TextStylePaint fontSize="12" fontAssetId="0:83" letterSpacing="2.5" name="Prompt Style" id="2:13">
+                <Fill name="Fill"><SolidColor colorValue="FF140E06" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="700" name="Weight"/>
+                <TextStyleBackground cornerRadius="4" name="Chip">
+                    <Fill name="Fill"><SolidColor colorValue="FFF0B25C" name="C"/></Fill>
+                </TextStyleBackground>
+            </TextStylePaint>
+            <TextValueRun styleId="2:13" text="  ENTER  ·  RESUME  " name="Run"/>
+        </Text>
+
+        <!-- Save kind chip on the thumbnail -->
+        <Text x="28" y="38" originY="0.5" sizingValue="autoWidth" name="Kind" id="2:14">
+            <TextStylePaint fontSize="11" fontAssetId="0:83" letterSpacing="2.5" name="Kind Style" id="2:15">
+                <Fill name="Fill"><SolidColor colorValue="FFEDE6D6" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                <TextStyleBackground cornerRadius="4" name="Chip">
+                    <Fill name="Fill"><SolidColor colorValue="B3070A0C" name="C"/></Fill>
+                    <Stroke thickness="1" name="Edge"><SolidColor colorValue="40EDE6D6" name="C"/></Stroke>
+                </TextStyleBackground>
+            </TextStylePaint>
+            <TextValueRun styleId="2:15" text="  " name="Pad A"/>
+            <TextValueRun styleId="2:15" text="AUTOSAVE" name="Run">
+                <DataBindContext sourcePathIds="4:40-4:45" propertyKey="268"/>
+            </TextValueRun>
+            <TextValueRun styleId="2:15" text="  " name="Pad B"/>
+        </Text>
+
+        <!-- Text block -->
+        <Text x="24" y="262" originY="0.5" sizingValue="autoWidth" name="Chapter" id="2:20">
+            <TextStylePaint fontSize="12" fontAssetId="0:83" letterSpacing="4" name="Chapter Style" id="2:21">
+                <Fill name="Fill"><SolidColor colorValue="FFE3B06A" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+            </TextStylePaint>
+            <TextValueRun styleId="2:21" text="CHAPTER" name="Run">
+                <DataBindContext sourcePathIds="4:40-4:50" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+        <Text x="24" y="296" originY="0.5" sizingValue="autoWidth" name="Title" id="2:22">
+            <TextStylePaint fontSize="25" fontAssetId="0:82" letterSpacing="1" name="Title Style" id="2:23">
+                <Fill name="Fill"><SolidColor colorValue="FFF4E7CC" name="C"/></Fill>
+            </TextStylePaint>
+            <TextValueRun styleId="2:23" text="Title" name="Run">
+                <DataBindContext sourcePathIds="4:40-4:43" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+        <Text x="24" y="330" originY="0.5" sizingValue="autoWidth" name="Place" id="2:24">
+            <TextStylePaint fontSize="15" fontAssetId="0:83" name="Place Style" id="2:25">
+                <Fill name="Fill"><SolidColor colorValue="A6EDE6D6" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="400" name="Weight"/>
+            </TextStylePaint>
+            <TextValueRun styleId="2:25" text="Place" name="Run">
+                <DataBindContext sourcePathIds="4:40-4:44" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+        <Shape x="24" y="358" name="Rule" id="2:26">
+            <Rectangle width="372" height="1" originX="0" originY="0.5" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="1FEDE6D6" name="C"/></Fill>
+        </Shape>
+        <Text x="24" y="384" originY="0.5" sizingValue="autoWidth" name="Played" id="2:27">
+            <TextStylePaint fontSize="12" fontAssetId="0:83" letterSpacing="2" name="Meta Style" id="2:28">
+                <Fill name="Fill"><SolidColor colorValue="99EDE6D6" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="500" name="Weight"/>
+                <TextStyleFeature tag="1953396077" featureValue="1" name="tnum"/>
+            </TextStylePaint>
+            <TextValueRun styleId="2:28" text="0H PLAYED" name="Run">
+                <DataBindContext sourcePathIds="4:40-4:46" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+        <Text x="396" y="384" originX="1" originY="0.5" sizingValue="autoWidth" name="Date" id="2:29">
+            <TextStylePaint fontSize="12" fontAssetId="0:83" letterSpacing="2" name="Meta Style" id="2:30">
+                <Fill name="Fill"><SolidColor colorValue="99EDE6D6" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="500" name="Weight"/>
+                <TextStyleFeature tag="1953396077" featureValue="1" name="tnum"/>
+            </TextStylePaint>
+            <TextValueRun styleId="2:30" text="DATE" name="Run">
+                <DataBindContext sourcePathIds="4:40-4:47" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+
+        <!-- Journey progress -->
+        <Shape x="24" y="414" name="Progress Fill" id="2:31">
+            <Rectangle width="200" height="3" originX="0" originY="0.5" cornerRadiusTL="1.5" name="Path" id="2:32">
+                <DataBindContext sourcePathIds="4:40-4:48" propertyKey="20" converterId="5:26"/>
+            </Rectangle>
+            <Fill name="Fill">
+                <LinearGradient startX="0" startY="0" endX="372" endY="0" name="G">
+                    <GradientStop colorValue="FFB9772E" position="0" name="A"/>
+                    <GradientStop colorValue="FFFFD58E" position="1" name="B"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="24" y="414" name="Progress Track" id="2:33">
+            <Rectangle width="372" height="3" originX="0" originY="0.5" cornerRadiusTL="1.5" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="1FEDE6D6" name="C"/></Fill>
+        </Shape>
+
+        <!-- Thumbnail: shade at the bottom so the chips and frame read -->
+        <Shape x="14" y="14" name="Thumb Shade" id="2:34">
+            <Rectangle width="392" height="220" originX="0" originY="0" cornerRadiusTL="6" name="Path"/>
+            <Fill name="Fill">
+                <LinearGradient startX="0" startY="0" endX="0" endY="220" name="G">
+                    <GradientStop colorValue="59070A0C" position="0" name="A"/>
+                    <GradientStop colorValue="00070A0C" position="0.35" name="B"/>
+                    <GradientStop colorValue="00070A0C" position="0.7" name="C"/>
+                    <GradientStop colorValue="99070A0C" position="1" name="D"/>
+                </LinearGradient>
+            </Fill>
+            <Stroke thickness="1" name="Edge"><SolidColor colorValue="26EDE6D6" name="C"/></Stroke>
+        </Shape>
+        <LayoutComponent clip="true" width="392" height="220" styleId="2:41" name="Thumb" id="2:40">
+            <LayoutComponentStyle positionTypeValue="absolute"
+                                  positionLeft="14" positionLeftUnitsValue="points"
+                                  positionTop="14" positionTopUnitsValue="points"
+                                  layoutTypeValue="stack" linkCornerRadius="true" cornerRadiusTL="6"
+                                  name="Thumb Style" id="2:41"/>
+            <ScriptedLayout scriptAssetId="0:91" name="Thumb View" id="2:42">
+                <ScriptInputNumber propertyValue="0" name="fog" id="2:43"/>
+                <ScriptInputNumber propertyValue="0.3" name="dim" id="2:44">
+                    <DataBindContext sourcePathIds="4:40-4:42" propertyKey="243" converterId="5:25"/>
+                </ScriptInputNumber>
+                <ScriptInputNumber propertyValue="1" name="intro" id="2:45"/>
+                <ScriptInputNumber propertyValue="1" name="preset" id="2:46">
+                    <DataBindContext sourcePathIds="4:40-4:49" propertyKey="243"/>
+                </ScriptInputNumber>
+                <ScriptInputNumber propertyValue="0" name="beam" id="2:47"/>
+            </ScriptedLayout>
+        </LayoutComponent>
+
+        <!-- Card body -->
+        <Shape name="Card" id="2:50">
+            <Rectangle width="420" height="440" originX="0" originY="0" cornerRadiusTL="10" name="Path"/>
+            <Fill name="Fill">
+                <LinearGradient startX="0" startY="0" endX="0" endY="440" name="G">
+                    <GradientStop colorValue="D9121A1F" position="0" name="A"/>
+                    <GradientStop colorValue="EB07090B" position="1" name="B"/>
+                </LinearGradient>
+            </Fill>
+            <Stroke thickness="1" name="Edge"><SolidColor colorValue="26EDE6D6" name="C"/></Stroke>
+        </Shape>
+
+        <StateMachine name="Slot" id="2:90">
+            <StateMachineLayer name="Layer" id="2:91">
+                <EntryState x="0" y="0"/>
+                <AnyState x="0" y="-160"/>
+                <ExitState x="400" y="-160"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================================================ -->
+    <!-- Component: TabButton                                          -->
+    <!--   label, idx; tab = the host's selected tab                    -->
+    <!-- ============================================================ -->
+    <Artboard isComponent="true" defaultStateMachineId="3:90" viewModelId="4:70" viewModelInstanceId="4:79"
+              width="200" height="50" x="1200" y="1100" styleId="3:2" name="TabButton" id="3:1">
+        <LayoutComponentStyle name="TabButton Style" id="3:2"/>
+        <Text x="100" y="24" originX="0.5" originY="0.5" sizingValue="autoWidth" opacity="0" name="Lit" id="3:10">
+            <DataBindContext sourcePathIds="4:70-4:73" propertyKey="18" converterId="5:33"/>
+            <TextStylePaint fontSize="19" fontAssetId="0:82" letterSpacing="3" name="Lit Style" id="3:11">
+                <Fill name="Fill"><SolidColor colorValue="FFF6EBD3" name="C"/></Fill>
+            </TextStylePaint>
+            <TextValueRun styleId="3:11" text="TAB" name="Run">
+                <DataBindContext sourcePathIds="4:70-4:71" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+        <Text x="100" y="24" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Rest" id="3:12">
+            <DataBindContext sourcePathIds="4:70-4:73" propertyKey="18" converterId="5:36"/>
+            <TextStylePaint fontSize="19" fontAssetId="0:81" letterSpacing="3" name="Rest Style" id="3:13">
+                <Fill name="Fill"><SolidColor colorValue="80EDE6D6" name="C"/></Fill>
+            </TextStylePaint>
+            <TextValueRun styleId="3:13" text="TAB" name="Run">
+                <DataBindContext sourcePathIds="4:70-4:71" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+        <Shape x="100" y="51" name="Underline" id="3:14">
+            <Rectangle width="0" height="2" originX="0.5" originY="0.5" name="Path" id="3:15">
+                <DataBindContext sourcePathIds="4:70-4:73" propertyKey="20" converterId="5:35"/>
+            </Rectangle>
+            <Fill name="Fill"><SolidColor colorValue="FFF0B25C" name="C"/></Fill>
+        </Shape>
+        <Shape x="100" y="51" opacity="0" name="Underline Glow" id="3:16">
+            <DataBindContext sourcePathIds="4:70-4:73" propertyKey="18" converterId="5:33"/>
+            <Ellipse width="120" height="14" originX="0.5" originY="0.5" name="Path"/>
+            <Fill fillRule="clockwise" name="Fill">
+                <SolidColor colorValue="66E9A54A" name="C"/>
+                <Feather strength="10" name="F"/>
+            </Fill>
+        </Shape>
+        <StateMachine name="Tab" id="3:90">
+            <StateMachineLayer name="Layer" id="3:91">
+                <EntryState x="0" y="0"/>
+                <AnyState x="0" y="-160"/>
+                <ExitState x="400" y="-160"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================================================ -->
+    <!-- Component: OptionRow - a settings row, choice or slider        -->
+    <!--   label, value (text); slider 0-1, or -1 for a choice row;     -->
+    <!--   idx/focus as MenuItem                                        -->
+    <!-- ============================================================ -->
+    <Artboard isComponent="true" defaultStateMachineId="7:90" viewModelId="4:60" viewModelInstanceId="4:69"
+              width="830" height="56" x="1500" y="1100" styleId="7:2" name="OptionRow" id="7:1">
+        <LayoutComponentStyle name="OptionRow Style" id="7:2"/>
+
+        <!-- Choice: ‹ value › -->
+        <Node name="Choice" id="7:10">
+            <DataBindContext sourcePathIds="4:60-4:63" propertyKey="18" converterId="5:47"/>
+            <Text x="560" y="28" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Prev" id="7:11">
+                <DataBindContext sourcePathIds="4:60-4:65" propertyKey="18" converterId="5:52"/>
+                <TextStylePaint fontSize="24" fontAssetId="0:83" name="Arrow Style" id="7:12">
+                    <Fill name="Fill"><SolidColor colorValue="FFF0B25C" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="300" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="7:12" text="‹" name="Run"/>
+            </Text>
+            <Text x="680" y="28" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Value" id="7:13">
+                <TextStylePaint fontSize="17" fontAssetId="0:83" letterSpacing="0.5" name="Value Style" id="7:14">
+                    <Fill name="Fill"><SolidColor colorValue="FFF1E8D6" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="500" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="7:14" text="Value" name="Run">
+                    <DataBindContext sourcePathIds="4:60-4:62" propertyKey="268"/>
+                </TextValueRun>
+            </Text>
+            <Text x="800" y="28" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Next" id="7:15">
+                <DataBindContext sourcePathIds="4:60-4:65" propertyKey="18" converterId="5:52"/>
+                <TextStylePaint fontSize="24" fontAssetId="0:83" name="Arrow Style" id="7:16">
+                    <Fill name="Fill"><SolidColor colorValue="FFF0B25C" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="300" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="7:16" text="›" name="Run"/>
+            </Text>
+        </Node>
+
+        <!-- Slider: track, amber fill, knob, number -->
+        <Node opacity="0" name="Slider" id="7:20">
+            <DataBindContext sourcePathIds="4:60-4:63" propertyKey="18" converterId="5:48"/>
+            <Text x="808" y="28" originX="1" originY="0.5" sizingValue="autoWidth" name="Number" id="7:21">
+                <TextStylePaint fontSize="16" fontAssetId="0:83" name="Number Style" id="7:22">
+                    <Fill name="Fill"><SolidColor colorValue="FFF1E8D6" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="500" name="Weight"/>
+                    <TextStyleFeature tag="1953396077" featureValue="1" name="tnum"/>
+                </TextStylePaint>
+                <TextValueRun styleId="7:22" text="50" name="Run">
+                    <DataBindContext sourcePathIds="4:60-4:62" propertyKey="268"/>
+                </TextValueRun>
+            </Text>
+            <Node x="650" y="28" name="Knob" id="7:23">
+                <DataBindContext sourcePathIds="4:60-4:63" propertyKey="13" converterId="5:50"/>
+                <Shape name="Knob Dot" id="7:24">
+                    <Ellipse width="13" height="13" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFBF1DC" name="C"/></Fill>
+                </Shape>
+                <Shape opacity="0" name="Knob Glow" id="7:25">
+                    <DataBindContext sourcePathIds="4:60-4:65" propertyKey="18" converterId="5:43"/>
+                    <Ellipse width="30" height="30" originX="0.5" originY="0.5" name="Path"/>
+                    <Fill fillRule="clockwise" name="Fill">
+                        <SolidColor colorValue="B3F0B25C" name="C"/>
+                        <Feather strength="9" name="F"/>
+                    </Fill>
+                </Shape>
+            </Node>
+            <Shape x="540" y="28" name="Fill Bar" id="7:26">
+                <Rectangle width="110" height="3" originX="0" originY="0.5" cornerRadiusTL="1.5" name="Path" id="7:27">
+                    <DataBindContext sourcePathIds="4:60-4:63" propertyKey="20" converterId="5:49"/>
+                </Rectangle>
+                <Fill name="Fill">
+                    <LinearGradient startX="0" startY="0" endX="220" endY="0" name="G">
+                        <GradientStop colorValue="FFB9772E" position="0" name="A"/>
+                        <GradientStop colorValue="FFFFD58E" position="1" name="B"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+            <Shape x="540" y="28" name="Track" id="7:28">
+                <Rectangle width="220" height="3" originX="0" originY="0.5" cornerRadiusTL="1.5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="2EEDE6D6" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- Label: lit over rest -->
+        <Text x="26" y="28" originY="0.5" sizingValue="autoWidth" opacity="0" name="Label Lit" id="7:30">
+            <DataBindContext sourcePathIds="4:60-4:65" propertyKey="18" converterId="5:43"/>
+            <DataBindContext sourcePathIds="4:60-4:65" propertyKey="13" converterId="5:46"/>
+            <TextStylePaint fontSize="18" fontAssetId="0:83" letterSpacing="0.5" name="Lit Style" id="7:31">
+                <Fill name="Fill"><SolidColor colorValue="FFFAEBCB" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+            </TextStylePaint>
+            <TextValueRun styleId="7:31" text="Label" name="Run">
+                <DataBindContext sourcePathIds="4:60-4:61" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+        <Text x="26" y="28" originY="0.5" sizingValue="autoWidth" name="Label Rest" id="7:32">
+            <DataBindContext sourcePathIds="4:60-4:65" propertyKey="18" converterId="5:44"/>
+            <DataBindContext sourcePathIds="4:60-4:65" propertyKey="13" converterId="5:46"/>
+            <TextStylePaint fontSize="18" fontAssetId="0:83" letterSpacing="0.5" name="Rest Style" id="7:33">
+                <Fill name="Fill"><SolidColor colorValue="B3EDE6D6" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="430" name="Weight"/>
+            </TextStylePaint>
+            <TextValueRun styleId="7:33" text="Label" name="Run">
+                <DataBindContext sourcePathIds="4:60-4:61" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+
+        <!-- Focus: an amber accent bar and a wash fading to the right -->
+        <Shape x="0" y="28" scaleY="0" name="Accent" id="7:40">
+            <DataBindContext sourcePathIds="4:60-4:65" propertyKey="17" converterId="5:43"/>
+            <Rectangle width="3" height="32" originX="0" originY="0.5" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="FFF0B25C" name="C"/></Fill>
+        </Shape>
+        <Shape opacity="0" name="Wash" id="7:41">
+            <DataBindContext sourcePathIds="4:60-4:65" propertyKey="18" converterId="5:43"/>
+            <Rectangle width="830" height="54" originX="0" originY="0" y="1" name="Path"/>
+            <Fill name="Fill">
+                <LinearGradient startX="0" startY="0" endX="830" endY="0" name="G">
+                    <GradientStop colorValue="38E9A54A" position="0" name="A"/>
+                    <GradientStop colorValue="0FE9A54A" position="0.6" name="B"/>
+                    <GradientStop colorValue="00E9A54A" position="1" name="C"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="0" y="55" name="Divider" id="7:42">
+            <Rectangle width="830" height="1" originX="0" originY="0.5" name="Path"/>
+            <Fill name="Fill">
+                <LinearGradient startX="0" startY="0" endX="830" endY="0" name="G">
+                    <GradientStop colorValue="1AEDE6D6" position="0" name="A"/>
+                    <GradientStop colorValue="05EDE6D6" position="1" name="B"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+
+        <StateMachine name="Row" id="7:90">
+            <StateMachineLayer name="Layer" id="7:91">
+                <EntryState x="0" y="0"/>
+                <AnyState x="0" y="-160"/>
+                <ExitState x="400" y="-160"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+
+    <!-- ============================================================ -->
+    <!-- Converters                                                    -->
+    <!-- ============================================================ -->
+    <!-- lit = 1 - min(1, |focus - idx|); |x| written as sqrt(pow(x, 2)) -->
+    <DataConverterFormula name="Focus Lit" id="5:1">
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenFunction functionType="min"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenFunction functionType="sqrt"/>
+        <FormulaTokenFunction functionType="pow"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue>
+            <DataBindContext sourcePathIds="4:20-4:22" propertyKey="777"/>
+        </FormulaTokenValue>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterInterpolator interpolationType="linear" duration="0.18" name="Ease Focus" id="5:2"/>
+    <DataConverterGroup name="Lit Eased" id="5:3">
+        <DataConverterGroupItem converterId="5:1"/>
+        <DataConverterGroupItem converterId="5:2"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="58" maxOutput="76" name="Label Slide" id="5:4"/>
+    <DataConverterGroup name="Label X" id="5:5">
+        <DataConverterGroupItem converterId="5:1"/>
+        <DataConverterGroupItem converterId="5:2"/>
+        <DataConverterGroupItem converterId="5:4"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0" maxOutput="240" name="Ember Width" id="5:6"/>
+    <DataConverterGroup name="Ember W" id="5:7">
+        <DataConverterGroupItem converterId="5:1"/>
+        <DataConverterGroupItem converterId="5:2"/>
+        <DataConverterGroupItem converterId="5:6"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="12" maxOutput="28" name="Lantern Slide" id="5:8"/>
+    <DataConverterGroup name="Lantern X" id="5:9">
+        <DataConverterGroupItem converterId="5:1"/>
+        <DataConverterGroupItem converterId="5:2"/>
+        <DataConverterGroupItem converterId="5:8"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="0" name="Invert" id="5:11"/>
+    <DataConverterGroup name="Unlit Eased" id="5:12">
+        <DataConverterGroupItem converterId="5:1"/>
+        <DataConverterGroupItem converterId="5:2"/>
+        <DataConverterGroupItem converterId="5:11"/>
+    </DataConverterGroup>
+    <!-- Screen alpha to x: parked off-artboard while hidden (so it cannot be
+         hovered), drifting in from 40 px left as it appears. -->
+    <DataConverterFormula name="Screen X" id="5:10">
+        <FormulaTokenParenthesisOpen/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenFunction functionType="ceil"/>
+        <FormulaTokenInput/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenOperation operationType="multiply"/>
+        <FormulaTokenValue operationValue="5000"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenParenthesisOpen/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenInput/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenOperation operationType="multiply"/>
+        <FormulaTokenValue operationValue="40"/>
+    </DataConverterFormula>
+
+    <!-- SaveSlot -->
+    <DataConverterFormula name="Slot Lit" id="5:21">
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenFunction functionType="min"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenFunction functionType="sqrt"/>
+        <FormulaTokenFunction functionType="pow"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue>
+            <DataBindContext sourcePathIds="4:40-4:41" propertyKey="777"/>
+        </FormulaTokenValue>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterGroup name="Slot Lit Eased" id="5:23">
+        <DataConverterGroupItem converterId="5:21"/>
+        <DataConverterGroupItem converterId="5:2"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0.6" maxOutput="0" name="Slot Dim" id="5:24"/>
+    <DataConverterGroup name="Slot Thumb Dim" id="5:25">
+        <DataConverterGroupItem converterId="5:21"/>
+        <DataConverterGroupItem converterId="5:2"/>
+        <DataConverterGroupItem converterId="5:24"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0" maxOutput="372" clampLower="true" clampUpper="true" name="Progress Width" id="5:26"/>
+    <DataConverterGroup name="Slot Unlit" id="5:27">
+        <DataConverterGroupItem converterId="5:21"/>
+        <DataConverterGroupItem converterId="5:2"/>
+        <DataConverterGroupItem converterId="5:11"/>
+    </DataConverterGroup>
+    <!-- TabButton -->
+    <DataConverterFormula name="Tab Lit" id="5:31">
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenFunction functionType="min"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenFunction functionType="sqrt"/>
+        <FormulaTokenFunction functionType="pow"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue>
+            <DataBindContext sourcePathIds="4:70-4:72" propertyKey="777"/>
+        </FormulaTokenValue>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterGroup name="Tab Lit Eased" id="5:33">
+        <DataConverterGroupItem converterId="5:31"/>
+        <DataConverterGroupItem converterId="5:2"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0" maxOutput="84" name="Underline Width" id="5:34"/>
+    <DataConverterGroup name="Tab Underline" id="5:35">
+        <DataConverterGroupItem converterId="5:31"/>
+        <DataConverterGroupItem converterId="5:2"/>
+        <DataConverterGroupItem converterId="5:34"/>
+    </DataConverterGroup>
+    <DataConverterGroup name="Tab Unlit" id="5:36">
+        <DataConverterGroupItem converterId="5:31"/>
+        <DataConverterGroupItem converterId="5:2"/>
+        <DataConverterGroupItem converterId="5:11"/>
+    </DataConverterGroup>
+    <!-- OptionRow -->
+    <DataConverterFormula name="Row Lit" id="5:41">
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenFunction functionType="min"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenFunction functionType="sqrt"/>
+        <FormulaTokenFunction functionType="pow"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue>
+            <DataBindContext sourcePathIds="4:60-4:64" propertyKey="777"/>
+        </FormulaTokenValue>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterGroup name="Row Lit Eased" id="5:43">
+        <DataConverterGroupItem converterId="5:41"/>
+        <DataConverterGroupItem converterId="5:2"/>
+    </DataConverterGroup>
+    <DataConverterGroup name="Row Unlit" id="5:44">
+        <DataConverterGroupItem converterId="5:41"/>
+        <DataConverterGroupItem converterId="5:2"/>
+        <DataConverterGroupItem converterId="5:11"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="26" maxOutput="36" name="Row Label Slide" id="5:45"/>
+    <DataConverterGroup name="Row Label X" id="5:46">
+        <DataConverterGroupItem converterId="5:41"/>
+        <DataConverterGroupItem converterId="5:2"/>
+        <DataConverterGroupItem converterId="5:45"/>
+    </DataConverterGroup>
+    <!-- slider < 0 means a choice row: choice = clamp(-1000 * slider, 0, 1) -->
+    <DataConverterFormula name="Is Choice" id="5:47">
+        <FormulaTokenFunction functionType="max"/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenFunction functionType="min"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="multiply"/>
+        <FormulaTokenValue operationValue="-1000"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterGroup name="Is Slider" id="5:48">
+        <DataConverterGroupItem converterId="5:47"/>
+        <DataConverterGroupItem converterId="5:11"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0" maxOutput="220" clampLower="true" clampUpper="true" name="Slider Fill" id="5:49"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="540" maxOutput="760" clampLower="true" clampUpper="true" name="Knob X" id="5:50"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0.3" maxOutput="1" name="Arrow Alpha" id="5:51"/>
+    <DataConverterGroup name="Row Arrows" id="5:52">
+        <DataConverterGroupItem converterId="5:41"/>
+        <DataConverterGroupItem converterId="5:2"/>
+        <DataConverterGroupItem converterId="5:51"/>
+    </DataConverterGroup>
+    <!-- Card lift on the host: y = 290 - 14 * lit(focus, 10 + k), eased -->
+    <DataConverterFormula name="Lift 0" id="5:61">
+        <FormulaTokenValue operationValue="290"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue operationValue="14"/>
+        <FormulaTokenOperation operationType="multiply"/>
+        <FormulaTokenParenthesisOpen/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenFunction functionType="min"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenFunction functionType="sqrt"/>
+        <FormulaTokenFunction functionType="pow"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue operationValue="10"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterGroup name="Lift 0 Eased" id="5:64">
+        <DataConverterGroupItem converterId="5:61"/>
+        <DataConverterGroupItem converterId="5:2"/>
+    </DataConverterGroup>
+    <DataConverterFormula name="Lift 1" id="5:62">
+        <FormulaTokenValue operationValue="290"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue operationValue="14"/>
+        <FormulaTokenOperation operationType="multiply"/>
+        <FormulaTokenParenthesisOpen/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenFunction functionType="min"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenFunction functionType="sqrt"/>
+        <FormulaTokenFunction functionType="pow"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue operationValue="11"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterGroup name="Lift 1 Eased" id="5:65">
+        <DataConverterGroupItem converterId="5:62"/>
+        <DataConverterGroupItem converterId="5:2"/>
+    </DataConverterGroup>
+    <DataConverterFormula name="Lift 2" id="5:63">
+        <FormulaTokenValue operationValue="290"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue operationValue="14"/>
+        <FormulaTokenOperation operationType="multiply"/>
+        <FormulaTokenParenthesisOpen/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenFunction functionType="min"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenFunction functionType="sqrt"/>
+        <FormulaTokenFunction functionType="pow"/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue operationValue="12"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterGroup name="Lift 2 Eased" id="5:66">
+        <DataConverterGroupItem converterId="5:63"/>
+        <DataConverterGroupItem converterId="5:2"/>
+    </DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="18" maxOutput="0" name="Rows Slide" id="5:70"/>
+
+    <!-- ============================================================ -->
+    <!-- View models                                                   -->
+    <!-- ============================================================ -->
+    <ViewModel defaultInstanceId="4:19" name="Menu" id="4:1">
+        <ViewModelPropertyNumber name="screen" id="4:2"/>
+        <ViewModelPropertyNumber name="focus" id="4:3"/>
+        <ViewModelPropertyNumber name="hover" id="4:4"/>
+        <ViewModelPropertyTrigger name="click" id="4:5"/>
+        <ViewModelPropertyNumber name="fog" id="4:6"/>
+        <ViewModelPropertyNumber name="dim" id="4:7"/>
+        <ViewModelPropertyNumber name="aTitle" id="4:8"/>
+        <ViewModelPropertyNumber name="aCont" id="4:9"/>
+        <ViewModelPropertyNumber name="aSet" id="4:10"/>
+        <ViewModelPropertyTrigger name="newGame" id="4:11"/>
+        <ViewModelPropertyTrigger name="credits" id="4:12"/>
+        <ViewModelPropertyTrigger name="quit" id="4:13"/>
+        <ViewModelPropertyString name="toast" id="4:14"/>
+        <ViewModelPropertyNumber name="aToast" id="4:15"/>
+        <ViewModelPropertyTrigger name="back" id="4:16"/>
+        <ViewModelPropertyNumber name="tab" id="4:100"/>
+        <ViewModelPropertyTrigger name="loadSlot" id="4:101"/>
+        <ViewModelPropertyNumber name="slotChosen" id="4:102"/>
+        <ViewModelPropertyNumber name="aRows" id="4:103"/>
+        <ViewModelPropertyString name="helpTitle" id="4:104"/>
+        <ViewModelPropertyString name="helpText" id="4:105"/>
+        <ViewModelPropertyTrigger name="settingChanged" id="4:106"/>
+        <ViewModelPropertyString name="settingKey" id="4:107"/>
+        <ViewModelPropertyString name="settingValue" id="4:108"/>
+        <ViewModelPropertyString name="rowLabel0" id="4:110"/>
+        <ViewModelPropertyString name="rowLabel1" id="4:111"/>
+        <ViewModelPropertyString name="rowLabel2" id="4:112"/>
+        <ViewModelPropertyString name="rowLabel3" id="4:113"/>
+        <ViewModelPropertyString name="rowLabel4" id="4:114"/>
+        <ViewModelPropertyString name="rowLabel5" id="4:115"/>
+        <ViewModelPropertyString name="rowValue0" id="4:120"/>
+        <ViewModelPropertyString name="rowValue1" id="4:121"/>
+        <ViewModelPropertyString name="rowValue2" id="4:122"/>
+        <ViewModelPropertyString name="rowValue3" id="4:123"/>
+        <ViewModelPropertyString name="rowValue4" id="4:124"/>
+        <ViewModelPropertyString name="rowValue5" id="4:125"/>
+        <ViewModelPropertyNumber name="rowSlider0" id="4:130"/>
+        <ViewModelPropertyNumber name="rowSlider1" id="4:131"/>
+        <ViewModelPropertyNumber name="rowSlider2" id="4:132"/>
+        <ViewModelPropertyNumber name="rowSlider3" id="4:133"/>
+        <ViewModelPropertyNumber name="rowSlider4" id="4:134"/>
+        <ViewModelPropertyNumber name="rowSlider5" id="4:135"/>
+        <ViewModelInstance exports="true" name="Default" id="4:19">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:2"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:3"/>
+            <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:4"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:5"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:6"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:7"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:8"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:9"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:10"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:11"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:12"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:13"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="4:14"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:15"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:16"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:100"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:101"/>
+            <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:102"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:103"/>
+            <ViewModelInstanceString propertyValue="Difficulty" viewModelPropertyId="4:104"/>
+            <ViewModelInstanceString propertyValue="How hard the storm pushes back." viewModelPropertyId="4:105"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:106"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="4:107"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="4:108"/>
+            <ViewModelInstanceString propertyValue="Difficulty" viewModelPropertyId="4:110"/>
+            <ViewModelInstanceString propertyValue="Subtitles" viewModelPropertyId="4:111"/>
+            <ViewModelInstanceString propertyValue="Subtitle Size" viewModelPropertyId="4:112"/>
+            <ViewModelInstanceString propertyValue="Camera Shake" viewModelPropertyId="4:113"/>
+            <ViewModelInstanceString propertyValue="Exploration Hints" viewModelPropertyId="4:114"/>
+            <ViewModelInstanceString propertyValue="Language" viewModelPropertyId="4:115"/>
+            <ViewModelInstanceString propertyValue="Keeper" viewModelPropertyId="4:120"/>
+            <ViewModelInstanceString propertyValue="On" viewModelPropertyId="4:121"/>
+            <ViewModelInstanceString propertyValue="Medium" viewModelPropertyId="4:122"/>
+            <ViewModelInstanceString propertyValue="70" viewModelPropertyId="4:123"/>
+            <ViewModelInstanceString propertyValue="Subtle" viewModelPropertyId="4:124"/>
+            <ViewModelInstanceString propertyValue="English" viewModelPropertyId="4:125"/>
+            <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:130"/>
+            <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:131"/>
+            <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:132"/>
+            <ViewModelInstanceNumber propertyValue="0.7" viewModelPropertyId="4:133"/>
+            <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:134"/>
+            <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:135"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <ViewModel defaultInstanceId="4:29" name="MenuItem" id="4:20">
+        <ViewModelPropertyString componentProps="1" name="label" id="4:21"/>
+        <ViewModelPropertyNumber componentProps="1" name="idx" id="4:22"/>
+        <ViewModelPropertyNumber componentProps="1" name="focus" id="4:23"/>
+        <ViewModelInstance exports="true" name="Instance" id="4:29">
+            <ViewModelInstanceString propertyValue="Menu Item" viewModelPropertyId="4:21"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:22"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:23"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <ViewModel defaultInstanceId="4:59" name="SaveSlot" id="4:40">
+        <ViewModelPropertyNumber componentProps="1" name="idx" id="4:41"/>
+        <ViewModelPropertyNumber componentProps="1" name="focus" id="4:42"/>
+        <ViewModelPropertyString componentProps="1" name="title" id="4:43"/>
+        <ViewModelPropertyString componentProps="1" name="place" id="4:44"/>
+        <ViewModelPropertyString componentProps="1" name="kind" id="4:45"/>
+        <ViewModelPropertyString componentProps="1" name="played" id="4:46"/>
+        <ViewModelPropertyString componentProps="1" name="date" id="4:47"/>
+        <ViewModelPropertyNumber componentProps="1" name="progress" id="4:48"/>
+        <ViewModelPropertyNumber componentProps="1" name="preset" id="4:49"/>
+        <ViewModelPropertyString componentProps="1" name="chapter" id="4:50"/>
+        <ViewModelInstance exports="true" name="Instance" id="4:59">
+            <ViewModelInstanceNumber propertyValue="10" viewModelPropertyId="4:41"/>
+            <ViewModelInstanceNumber propertyValue="10" viewModelPropertyId="4:42"/>
+            <ViewModelInstanceString propertyValue="The Drowned Stair" viewModelPropertyId="4:43"/>
+            <ViewModelInstanceString propertyValue="Gull Rock Lighthouse" viewModelPropertyId="4:44"/>
+            <ViewModelInstanceString propertyValue="AUTOSAVE" viewModelPropertyId="4:45"/>
+            <ViewModelInstanceString propertyValue="12H 41M PLAYED" viewModelPropertyId="4:46"/>
+            <ViewModelInstanceString propertyValue="14 NOV  ·  23:12" viewModelPropertyId="4:47"/>
+            <ViewModelInstanceNumber propertyValue="0.64" viewModelPropertyId="4:48"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:49"/>
+            <ViewModelInstanceString propertyValue="CHAPTER III" viewModelPropertyId="4:50"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <ViewModel defaultInstanceId="4:69" name="OptionRow" id="4:60">
+        <ViewModelPropertyString componentProps="1" name="label" id="4:61"/>
+        <ViewModelPropertyString componentProps="1" name="value" id="4:62"/>
+        <ViewModelPropertyNumber componentProps="1" name="slider" id="4:63"/>
+        <ViewModelPropertyNumber componentProps="1" name="idx" id="4:64"/>
+        <ViewModelPropertyNumber componentProps="1" name="focus" id="4:65"/>
+        <ViewModelInstance exports="true" name="Instance" id="4:69">
+            <ViewModelInstanceString propertyValue="Difficulty" viewModelPropertyId="4:61"/>
+            <ViewModelInstanceString propertyValue="Keeper" viewModelPropertyId="4:62"/>
+            <ViewModelInstanceNumber propertyValue="-1" viewModelPropertyId="4:63"/>
+            <ViewModelInstanceNumber propertyValue="30" viewModelPropertyId="4:64"/>
+            <ViewModelInstanceNumber propertyValue="30" viewModelPropertyId="4:65"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <ViewModel defaultInstanceId="4:79" name="TabButton" id="4:70">
+        <ViewModelPropertyString componentProps="1" name="label" id="4:71"/>
+        <ViewModelPropertyNumber componentProps="1" name="idx" id="4:72"/>
+        <ViewModelPropertyNumber componentProps="1" name="tab" id="4:73"/>
+        <ViewModelInstance exports="true" name="Instance" id="4:79">
+            <ViewModelInstanceString propertyValue="GAME" viewModelPropertyId="4:71"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:72"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:73"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>
