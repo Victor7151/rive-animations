@@ -107,6 +107,22 @@ export default function ShowcaseNav({ currentPage, onNavigate }) {
         </svg>
       ),
     },
+    {
+      id: 'lanternfall',
+      path: '/lanternfall',
+      title: 'Lanternfall',
+      badge: 'Game Menu',
+      icon: (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M10 21l1-12h2l1 12" />
+          <path d="M8 21h8" />
+          <path d="M10 5h4v4h-4z" />
+          <path d="M12 3v2" />
+          <path d="M16 7h5" />
+          <path d="M3 7h5" />
+        </svg>
+      ),
+    },
   ];
 
   return (

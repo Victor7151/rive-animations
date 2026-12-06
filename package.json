@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "desert:publish": "rive desert-ranger --publish && node -e \"require('fs').copyFileSync('desert-ranger/build/desert-ranger.riv','public/desert-ranger.riv')\"",
     "shield:publish": "rive energy-shield --publish && node -e \"require('fs').copyFileSync('energy-shield/build/energy-shield.riv','public/energy-shield.riv')\"",
-    "hero:publish": "rive hero-select --publish && node -e \"require('fs').copyFileSync('hero-select/build/hero-select.riv','public/hero-select.riv')\""
+    "hero:publish": "rive hero-select --publish && node -e \"require('fs').copyFileSync('hero-select/build/hero-select.riv','public/hero-select.riv')\"",
+    "lanternfall:publish": "rive lanternfall --publish && node -e \"require('fs').copyFileSync('lanternfall/build/lanternfall.riv','public/lanternfall.riv')\""
   },
   "dependencies": {
     "@rive-app/canvas": "^2.48.0",

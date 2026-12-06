@@ -1,0 +1,3 @@
+build/
+# Blender autosave backup
+*.blend1
