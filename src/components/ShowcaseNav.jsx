@@ -123,6 +123,20 @@ export default function ShowcaseNav({ currentPage, onNavigate }) {
         </svg>
       ),
     },
+    {
+      id: 'cove-pieces',
+      path: '/cove-pieces',
+      title: 'Cove Pieces',
+      badge: 'Puzzle Game',
+      icon: (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 4h7v7H4z" />
+          <path d="M13 4h7v4h-3v3h-4z" />
+          <path d="M4 13h4v3h3v4H4z" />
+          <path d="M13 13h7v7h-7z" />
+        </svg>
+      ),
+    },
   ];
 
   return (

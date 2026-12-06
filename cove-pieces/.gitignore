@@ -1,0 +1,3 @@
+build/
+# Full-size Blender renders; tools/render_scenes.py rebuilds them. The game uses the JPGs.
+art/*.png

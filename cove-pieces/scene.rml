@@ -1,0 +1,1572 @@
+<Rive version="1" kind="fragment">
+    <ImageAsset file="art/level1.jpg" name="level1" id="0:90"/>
+    <ImageAsset file="art/level2.jpg" name="level2" id="0:91"/>
+    <ImageAsset file="art/level3.jpg" name="level3" id="0:92"/>
+    <ImageAsset file="art/level4.jpg" name="level4" id="0:94"/>
+    <ImageAsset file="art/level5.jpg" name="level5" id="0:95"/>
+    <ImageAsset file="art/level6.jpg" name="level6" id="0:96"/>
+    <ImageAsset file="art/home.jpg" name="home" id="0:97"/>
+    <ImageAsset file="art/level7.jpg" name="level7" id="0:70"/>
+    <ImageAsset file="art/level8.jpg" name="level8" id="0:71"/>
+    <ImageAsset file="art/level9.jpg" name="level9" id="0:72"/>
+    <ImageAsset file="art/level10.jpg" name="level10" id="0:73"/>
+    <ImageAsset file="art/level11.jpg" name="level11" id="0:74"/>
+    <ImageAsset file="art/level12.jpg" name="level12" id="0:75"/>
+    <ScriptAsset file="board.luau" name="board" id="0:93"/>
+    <AudioAsset file="sfx/tap.wav" name="tap" id="0:81"/>
+    <AudioAsset file="sfx/pick.wav" name="pick" id="0:82"/>
+    <AudioAsset file="sfx/drop.wav" name="drop" id="0:83"/>
+    <AudioAsset file="sfx/wrong.wav" name="wrong" id="0:84"/>
+    <AudioAsset file="sfx/snap.wav" name="snap" id="0:85"/>
+    <AudioAsset file="sfx/peek.wav" name="peek" id="0:86"/>
+    <AudioAsset file="sfx/win.wav" name="win" id="0:87"/>
+    <AudioAsset file="sfx/lose.wav" name="lose" id="0:88"/>
+    <AudioAsset file="sfx/tick.wav" name="tick" id="0:89"/>
+    <AudioAsset file="sfx/ocean.mp3" name="ocean" id="0:79"/>
+    <FontAsset file="Fredoka.ttf" name="Fredoka" id="0:80"/>
+
+    <Artboard defaultStateMachineId="0:7" viewModelId="4:1" viewModelInstanceId="4:99" styleId="0:5"
+              width="900" height="1600" name="Cove Pieces" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+        <Fill name="Background">
+            <LinearGradient startX="450" startY="0" endX="450" endY="1600" name="Sky Wash">
+                <GradientStop colorValue="FFDCEFEC" position="0" name="Top"/>
+                <GradientStop colorValue="FFCBE4E1" position="1" name="Bottom"/>
+            </LinearGradient>
+        </Fill>
+
+        <!-- Screens sit above the game. Each fades with its alpha and parks
+             off-screen when hidden so it never takes clicks. -->
+
+        <!-- ========================= SETTINGS ========================= -->
+        <Node name="Settings Screen" id="0:1000">
+            <DataBindContext sourcePathIds="4:1-4:24" propertyKey="18"/>
+            <DataBindContext sourcePathIds="4:1-4:24" propertyKey="13" converterId="5:1"/>
+            <Node name="Settings Content" id="0:1001">
+                <DataBindContext sourcePathIds="4:1-4:24" propertyKey="14" converterId="5:10"/>
+
+                <Text x="450" y="1500" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Credit 2">
+                    <TextStylePaint fontSize="21" fontAssetId="0:80" name="Credit 2 Style" id="0:1091">
+                        <Fill name="Fill"><SolidColor colorValue="992E4A6B" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:1091" text="Font: Fredoka (SIL Open Font License)  ·  sounds made for this game" name="Run"/>
+                </Text>
+                <Text x="450" y="1462" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Credit 1">
+                    <TextStylePaint fontSize="21" fontAssetId="0:80" name="Credit 1 Style" id="0:1090">
+                        <Fill name="Fill"><SolidColor colorValue="992E4A6B" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:1090" text="Cove Pieces  ·  pictures rendered in Blender" name="Run"/>
+                </Text>
+
+                <!-- How to play -->
+                <Node x="450" y="1140" name="How To Play">
+                    <Text x="-340" y="80" originY="0.5" sizingValue="autoWidth" name="Line 3">
+                        <TextStylePaint fontSize="25" fontAssetId="0:80" name="Line 3 Style" id="0:1083">
+                            <Fill name="Fill"><SolidColor colorValue="D92E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:1083" text="Solve it without peeking to earn all 3 stars." name="Run"/>
+                    </Text>
+                    <Text x="-340" y="30" originY="0.5" sizingValue="autoWidth" name="Line 2">
+                        <TextStylePaint fontSize="25" fontAssetId="0:80" name="Line 2 Style" id="0:1082">
+                            <Fill name="Fill"><SolidColor colorValue="D92E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:1082" text="Peek shows the whole picture for a moment, a few times." name="Run"/>
+                    </Text>
+                    <Text x="-340" y="-20" originY="0.5" sizingValue="autoWidth" name="Line 1">
+                        <TextStylePaint fontSize="25" fontAssetId="0:80" name="Line 1 Style" id="0:1081">
+                            <Fill name="Fill"><SolidColor colorValue="D92E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:1081" text="Drag the pieces into the frame to rebuild the picture." name="Run"/>
+                    </Text>
+                    <Text x="-340" y="-84" originY="0.5" sizingValue="autoWidth" name="Heading">
+                        <TextStylePaint fontSize="32" fontAssetId="0:80" name="Heading Style" id="0:1080">
+                            <Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:1080" text="How to play" name="Run"/>
+                    </Text>
+                    <Shape name="Card">
+                        <Rectangle width="780" height="270" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                    </Shape>
+                    <Shape y="7" name="Card Base">
+                        <Rectangle width="780" height="270" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill>
+                    </Shape>
+                </Node>
+
+                <!-- Reset progress: asks for a second tap -->
+                <Node x="450" y="830" name="Reset Progress">
+                    <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Label">
+                        <TextStylePaint fontSize="30" fontAssetId="0:80" letterSpacing="2" name="Reset Style" id="0:1071">
+                            <Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:1071" text="RESET PROGRESS" name="Run">
+                            <DataBindContext sourcePathIds="4:1-4:60" propertyKey="268"/>
+                        </TextValueRun>
+                    </Text>
+                    <Shape name="Reset Face" id="0:1070">
+                        <Rectangle width="560" height="96" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                        <Stroke thickness="4" name="Edge"><SolidColor colorValue="FFE8603C" name="C"/></Stroke>
+                    </Shape>
+                    <Shape y="7" name="Reset Base">
+                        <Rectangle width="560" height="96" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFB8452A" name="C"/></Fill>
+                    </Shape>
+                </Node>
+
+                <!-- Toggle rows -->
+                <Node x="450" y="620" name="Row Timer">
+                    <Node x="290" name="Toggle">
+                        <Shape name="Knob">
+                            <DataBindContext sourcePathIds="4:1-4:54" propertyKey="13" converterId="5:9"/>
+                            <Ellipse width="48" height="48" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                        </Shape>
+                        <Shape name="On">
+                            <DataBindContext sourcePathIds="4:1-4:54" propertyKey="18"/>
+                            <Rectangle width="112" height="60" cornerRadiusTL="30" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF4FA37A" name="C"/></Fill>
+                        </Shape>
+                        <Shape name="Off">
+                            <Rectangle width="112" height="60" cornerRadiusTL="30" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FFB4C6C4" name="C"/></Fill>
+                        </Shape>
+                    </Node>
+                    <Text x="-340" y="20" originY="0.5" sizingValue="autoWidth" name="Hint">
+                        <TextStylePaint fontSize="22" fontAssetId="0:80" name="Hint Style" id="0:1053">
+                            <Fill name="Fill"><SolidColor colorValue="B32E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:1053" text="Off: relaxed play, no clock" name="Run"/>
+                    </Text>
+                    <Text x="-340" y="-18" originY="0.5" sizingValue="autoWidth" name="Label">
+                        <TextStylePaint fontSize="32" fontAssetId="0:80" name="Label Style" id="0:1052">
+                            <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:1052" text="Timer" name="Run"/>
+                    </Text>
+                    <Shape name="Row Face" id="0:1050">
+                        <Rectangle width="780" height="120" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                    </Shape>
+                    <Shape y="7" name="Row Base">
+                        <Rectangle width="780" height="120" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill>
+                    </Shape>
+                </Node>
+                <Node x="450" y="470" name="Row Ocean">
+                    <Node x="290" name="Toggle">
+                        <Shape name="Knob">
+                            <DataBindContext sourcePathIds="4:1-4:53" propertyKey="13" converterId="5:9"/>
+                            <Ellipse width="48" height="48" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                        </Shape>
+                        <Shape name="On">
+                            <DataBindContext sourcePathIds="4:1-4:53" propertyKey="18"/>
+                            <Rectangle width="112" height="60" cornerRadiusTL="30" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF4FA37A" name="C"/></Fill>
+                        </Shape>
+                        <Shape name="Off">
+                            <Rectangle width="112" height="60" cornerRadiusTL="30" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FFB4C6C4" name="C"/></Fill>
+                        </Shape>
+                    </Node>
+                    <Text x="-340" y="20" originY="0.5" sizingValue="autoWidth" name="Hint">
+                        <TextStylePaint fontSize="22" fontAssetId="0:80" name="Hint Style" id="0:1043">
+                            <Fill name="Fill"><SolidColor colorValue="B32E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:1043" text="Waves rolling in while you play" name="Run"/>
+                    </Text>
+                    <Text x="-340" y="-18" originY="0.5" sizingValue="autoWidth" name="Label">
+                        <TextStylePaint fontSize="32" fontAssetId="0:80" name="Label Style" id="0:1042">
+                            <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:1042" text="Ocean sounds" name="Run"/>
+                    </Text>
+                    <Shape name="Row Face" id="0:1040">
+                        <Rectangle width="780" height="120" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                    </Shape>
+                    <Shape y="7" name="Row Base">
+                        <Rectangle width="780" height="120" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill>
+                    </Shape>
+                </Node>
+                <Node x="450" y="320" name="Row Sound">
+                    <Node x="290" name="Toggle">
+                        <Shape name="Knob">
+                            <DataBindContext sourcePathIds="4:1-4:52" propertyKey="13" converterId="5:9"/>
+                            <Ellipse width="48" height="48" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                        </Shape>
+                        <Shape name="On">
+                            <DataBindContext sourcePathIds="4:1-4:52" propertyKey="18"/>
+                            <Rectangle width="112" height="60" cornerRadiusTL="30" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF4FA37A" name="C"/></Fill>
+                        </Shape>
+                        <Shape name="Off">
+                            <Rectangle width="112" height="60" cornerRadiusTL="30" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FFB4C6C4" name="C"/></Fill>
+                        </Shape>
+                    </Node>
+                    <Text x="-340" y="20" originY="0.5" sizingValue="autoWidth" name="Hint">
+                        <TextStylePaint fontSize="22" fontAssetId="0:80" name="Hint Style" id="0:1033">
+                            <Fill name="Fill"><SolidColor colorValue="B32E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:1033" text="Taps, snaps and chimes" name="Run"/>
+                    </Text>
+                    <Text x="-340" y="-18" originY="0.5" sizingValue="autoWidth" name="Label">
+                        <TextStylePaint fontSize="32" fontAssetId="0:80" name="Label Style" id="0:1032">
+                            <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:1032" text="Sound effects" name="Run"/>
+                    </Text>
+                    <Shape name="Row Face" id="0:1030">
+                        <Rectangle width="780" height="120" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                    </Shape>
+                    <Shape y="7" name="Row Base">
+                        <Rectangle width="780" height="120" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill>
+                    </Shape>
+                </Node>
+
+                <Text x="450" y="132" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Title">
+                    <TextStylePaint fontSize="50" fontAssetId="0:80" name="Title Style" id="0:1011">
+                        <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:1011" text="Settings" name="Run"/>
+                </Text>
+                <!-- Back chevron (drawn by hand) -->
+                <Node x="76" y="132" name="Back">
+                    <Shape name="Chevron">
+                        <PointsPath isClosed="false" name="Path">
+                            <StraightVertex x="7" y="-15"/>
+                            <StraightVertex x="-8" y="0"/>
+                            <StraightVertex x="7" y="15"/>
+                        </PointsPath>
+                        <Stroke thickness="7" cap="1" join="1" name="Line"><SolidColor colorValue="FF2E4A6B" name="C"/></Stroke>
+                    </Shape>
+                    <Shape name="Back Tile" id="0:1012">
+                        <Rectangle width="76" height="76" cornerRadiusTL="22" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                    </Shape>
+                    <Shape y="6" name="Back Base">
+                        <Rectangle width="76" height="76" cornerRadiusTL="22" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill>
+                    </Shape>
+                </Node>
+            </Node>
+            <Shape name="Settings Backdrop">
+                <Rectangle width="900" height="1600" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="450" startY="0" endX="450" endY="1600" name="Wash">
+                        <GradientStop colorValue="FFDCEFEC" position="0" name="Top"/>
+                        <GradientStop colorValue="FFCBE4E1" position="1" name="Bottom"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+        </Node>
+
+        <!-- ======================= LEVEL SELECT ======================= -->
+        <Node name="Levels Screen" id="0:900">
+            <DataBindContext sourcePathIds="4:1-4:23" propertyKey="18"/>
+            <DataBindContext sourcePathIds="4:1-4:23" propertyKey="13" converterId="5:1"/>
+            <Node name="Levels Content" id="0:901">
+                <DataBindContext sourcePathIds="4:1-4:23" propertyKey="14" converterId="5:10"/>
+                <Text x="450" y="1566" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Hint">
+                    <TextStylePaint fontSize="22" fontAssetId="0:80" name="Hint Style" id="0:905">
+                        <Fill name="Fill"><SolidColor colorValue="B32E4A6B" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:905" text="Solve a picture to unlock the next one" name="Run"/>
+                </Text>
+                <!-- Picture cards, three per row. A locked card wears a veil and a padlock (drawn by hand). -->
+                <Node x="160" y="430" name="Card 1">
+                    <Node y="96" name="Stars">
+                        <Shape x="42" name="Star 3"><DataBindContext sourcePathIds="4:1-4:40" propertyKey="18" converterId="5:4"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape name="Star 2"><DataBindContext sourcePathIds="4:1-4:40" propertyKey="18" converterId="5:3"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="-42" name="Star 1"><DataBindContext sourcePathIds="4:1-4:40" propertyKey="18" converterId="5:2"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="42" name="Slot 3"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape name="Slot 2"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape x="-42" name="Slot 1"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                    </Node>
+                    <Text y="40" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name">
+                        <TextStylePaint fontSize="23" fontAssetId="0:80" name="Name Style" id="0:912"><Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                        <TextValueRun styleId="0:912" text="Morning Light" name="Run"/>
+                    </Text>
+                    <Node x="-104" y="-118" name="Badge">
+                        <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Number">
+                            <TextStylePaint fontSize="21" fontAssetId="0:80" name="Number Style" id="0:913"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/></TextStylePaint>
+                            <TextValueRun styleId="0:913" text="1" name="Run"/>
+                        </Text>
+                        <Shape name="Disc"><Ellipse width="40" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill><Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node y="-62" name="Thumb">
+                        <ClippingShape sourceId="0:911" name="Clip"/>
+                        <Image scaleX="0.3" scaleY="0.3" assetId="0:90" name="Picture"/>
+                    </Node>
+                    <Shape y="-62" name="Thumb Clip" id="0:911"><Rectangle width="240" height="150" cornerRadiusTL="18" name="Path"/></Shape>
+                    <Shape name="Card Face" id="0:910"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                    <Shape y="7" name="Card Base"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill></Shape>
+                </Node>
+                <Node x="450" y="430" name="Card 2">
+                    <Node y="96" name="Stars">
+                        <Shape x="42" name="Star 3"><DataBindContext sourcePathIds="4:1-4:41" propertyKey="18" converterId="5:4"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape name="Star 2"><DataBindContext sourcePathIds="4:1-4:41" propertyKey="18" converterId="5:3"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="-42" name="Star 1"><DataBindContext sourcePathIds="4:1-4:41" propertyKey="18" converterId="5:2"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="42" name="Slot 3"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape name="Slot 2"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape x="-42" name="Slot 1"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                    </Node>
+                    <Text y="40" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name">
+                        <TextStylePaint fontSize="23" fontAssetId="0:80" name="Name Style" id="0:922"><Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                        <TextValueRun styleId="0:922" text="Keeper's Cottage" name="Run"/>
+                    </Text>
+                    <Node x="-104" y="-118" name="Badge">
+                        <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Number">
+                            <TextStylePaint fontSize="21" fontAssetId="0:80" name="Number Style" id="0:923"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/></TextStylePaint>
+                            <TextValueRun styleId="0:923" text="2" name="Run"/>
+                        </Text>
+                        <Shape name="Disc"><Ellipse width="40" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill><Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node y="-62" name="Thumb">
+                        <ClippingShape sourceId="0:921" name="Clip"/>
+                        <Node name="Lock">
+                            <DataBindContext sourcePathIds="4:1-4:47" propertyKey="18"/>
+                            <Text y="50" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Locked">
+                                <TextStylePaint fontSize="17" fontAssetId="0:80" letterSpacing="3" name="Locked Style" id="0:924"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                                <TextValueRun styleId="0:924" text="LOCKED" name="Run"/>
+                            </Text>
+                            <Shape y="2" name="Lock Body"><Rectangle width="46" height="36" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                            <Shape y="-16" name="Shackle"><Rectangle width="28" height="40" cornerRadiusTL="14" name="Path"/><Stroke thickness="7" name="Line"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                            <Shape name="Veil"><Rectangle width="240" height="150" name="Path"/><Fill name="Fill"><SolidColor colorValue="D91E3550" name="C"/></Fill></Shape>
+                        </Node>
+                        <Image scaleX="0.24" scaleY="0.24" assetId="0:91" name="Picture"/>
+                    </Node>
+                    <Shape y="-62" name="Thumb Clip" id="0:921"><Rectangle width="240" height="150" cornerRadiusTL="18" name="Path"/></Shape>
+                    <Shape name="Card Face" id="0:920"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                    <Shape y="7" name="Card Base"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill></Shape>
+                </Node>
+                <Node x="740" y="430" name="Card 3">
+                    <Node y="96" name="Stars">
+                        <Shape x="42" name="Star 3"><DataBindContext sourcePathIds="4:1-4:42" propertyKey="18" converterId="5:4"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape name="Star 2"><DataBindContext sourcePathIds="4:1-4:42" propertyKey="18" converterId="5:3"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="-42" name="Star 1"><DataBindContext sourcePathIds="4:1-4:42" propertyKey="18" converterId="5:2"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="42" name="Slot 3"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape name="Slot 2"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape x="-42" name="Slot 1"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                    </Node>
+                    <Text y="40" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name">
+                        <TextStylePaint fontSize="23" fontAssetId="0:80" name="Name Style" id="0:932"><Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                        <TextValueRun styleId="0:932" text="Whale Cove" name="Run"/>
+                    </Text>
+                    <Node x="-104" y="-118" name="Badge">
+                        <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Number">
+                            <TextStylePaint fontSize="21" fontAssetId="0:80" name="Number Style" id="0:933"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/></TextStylePaint>
+                            <TextValueRun styleId="0:933" text="3" name="Run"/>
+                        </Text>
+                        <Shape name="Disc"><Ellipse width="40" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill><Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node y="-62" name="Thumb">
+                        <ClippingShape sourceId="0:931" name="Clip"/>
+                        <Node name="Lock">
+                            <DataBindContext sourcePathIds="4:1-4:48" propertyKey="18"/>
+                            <Text y="50" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Locked">
+                                <TextStylePaint fontSize="17" fontAssetId="0:80" letterSpacing="3" name="Locked Style" id="0:934"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                                <TextValueRun styleId="0:934" text="LOCKED" name="Run"/>
+                            </Text>
+                            <Shape y="2" name="Lock Body"><Rectangle width="46" height="36" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                            <Shape y="-16" name="Shackle"><Rectangle width="28" height="40" cornerRadiusTL="14" name="Path"/><Stroke thickness="7" name="Line"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                            <Shape name="Veil"><Rectangle width="240" height="150" name="Path"/><Fill name="Fill"><SolidColor colorValue="D91E3550" name="C"/></Fill></Shape>
+                        </Node>
+                        <Image scaleX="0.2" scaleY="0.2" assetId="0:92" name="Picture"/>
+                    </Node>
+                    <Shape y="-62" name="Thumb Clip" id="0:931"><Rectangle width="240" height="150" cornerRadiusTL="18" name="Path"/></Shape>
+                    <Shape name="Card Face" id="0:930"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                    <Shape y="7" name="Card Base"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill></Shape>
+                </Node>
+                <Node x="160" y="745" name="Card 4">
+                    <Node y="96" name="Stars">
+                        <Shape x="42" name="Star 3"><DataBindContext sourcePathIds="4:1-4:43" propertyKey="18" converterId="5:4"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape name="Star 2"><DataBindContext sourcePathIds="4:1-4:43" propertyKey="18" converterId="5:3"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="-42" name="Star 1"><DataBindContext sourcePathIds="4:1-4:43" propertyKey="18" converterId="5:2"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="42" name="Slot 3"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape name="Slot 2"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape x="-42" name="Slot 1"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                    </Node>
+                    <Text y="40" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name">
+                        <TextStylePaint fontSize="23" fontAssetId="0:80" name="Name Style" id="0:942"><Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                        <TextValueRun styleId="0:942" text="Storm Rising" name="Run"/>
+                    </Text>
+                    <Node x="-104" y="-118" name="Badge">
+                        <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Number">
+                            <TextStylePaint fontSize="21" fontAssetId="0:80" name="Number Style" id="0:943"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/></TextStylePaint>
+                            <TextValueRun styleId="0:943" text="4" name="Run"/>
+                        </Text>
+                        <Shape name="Disc"><Ellipse width="40" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill><Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node y="-62" name="Thumb">
+                        <ClippingShape sourceId="0:941" name="Clip"/>
+                        <Node name="Lock">
+                            <DataBindContext sourcePathIds="4:1-4:49" propertyKey="18"/>
+                            <Text y="50" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Locked">
+                                <TextStylePaint fontSize="17" fontAssetId="0:80" letterSpacing="3" name="Locked Style" id="0:944"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                                <TextValueRun styleId="0:944" text="LOCKED" name="Run"/>
+                            </Text>
+                            <Shape y="2" name="Lock Body"><Rectangle width="46" height="36" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                            <Shape y="-16" name="Shackle"><Rectangle width="28" height="40" cornerRadiusTL="14" name="Path"/><Stroke thickness="7" name="Line"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                            <Shape name="Veil"><Rectangle width="240" height="150" name="Path"/><Fill name="Fill"><SolidColor colorValue="D91E3550" name="C"/></Fill></Shape>
+                        </Node>
+                        <Image scaleX="0.24" scaleY="0.24" assetId="0:94" name="Picture"/>
+                    </Node>
+                    <Shape y="-62" name="Thumb Clip" id="0:941"><Rectangle width="240" height="150" cornerRadiusTL="18" name="Path"/></Shape>
+                    <Shape name="Card Face" id="0:940"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                    <Shape y="7" name="Card Base"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill></Shape>
+                </Node>
+                <Node x="450" y="745" name="Card 5">
+                    <Node y="96" name="Stars">
+                        <Shape x="42" name="Star 3"><DataBindContext sourcePathIds="4:1-4:44" propertyKey="18" converterId="5:4"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape name="Star 2"><DataBindContext sourcePathIds="4:1-4:44" propertyKey="18" converterId="5:3"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="-42" name="Star 1"><DataBindContext sourcePathIds="4:1-4:44" propertyKey="18" converterId="5:2"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="42" name="Slot 3"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape name="Slot 2"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape x="-42" name="Slot 1"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                    </Node>
+                    <Text y="40" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name">
+                        <TextStylePaint fontSize="23" fontAssetId="0:80" name="Name Style" id="0:952"><Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                        <TextValueRun styleId="0:952" text="Night Watch" name="Run"/>
+                    </Text>
+                    <Node x="-104" y="-118" name="Badge">
+                        <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Number">
+                            <TextStylePaint fontSize="21" fontAssetId="0:80" name="Number Style" id="0:953"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/></TextStylePaint>
+                            <TextValueRun styleId="0:953" text="5" name="Run"/>
+                        </Text>
+                        <Shape name="Disc"><Ellipse width="40" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill><Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node y="-62" name="Thumb">
+                        <ClippingShape sourceId="0:951" name="Clip"/>
+                        <Node name="Lock">
+                            <DataBindContext sourcePathIds="4:1-4:50" propertyKey="18"/>
+                            <Text y="50" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Locked">
+                                <TextStylePaint fontSize="17" fontAssetId="0:80" letterSpacing="3" name="Locked Style" id="0:954"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                                <TextValueRun styleId="0:954" text="LOCKED" name="Run"/>
+                            </Text>
+                            <Shape y="2" name="Lock Body"><Rectangle width="46" height="36" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                            <Shape y="-16" name="Shackle"><Rectangle width="28" height="40" cornerRadiusTL="14" name="Path"/><Stroke thickness="7" name="Line"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                            <Shape name="Veil"><Rectangle width="240" height="150" name="Path"/><Fill name="Fill"><SolidColor colorValue="D91E3550" name="C"/></Fill></Shape>
+                        </Node>
+                        <Image scaleX="0.2" scaleY="0.2" assetId="0:95" name="Picture"/>
+                    </Node>
+                    <Shape y="-62" name="Thumb Clip" id="0:951"><Rectangle width="240" height="150" cornerRadiusTL="18" name="Path"/></Shape>
+                    <Shape name="Card Face" id="0:950"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                    <Shape y="7" name="Card Base"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill></Shape>
+                </Node>
+                <Node x="740" y="745" name="Card 6">
+                    <Node y="96" name="Stars">
+                        <Shape x="42" name="Star 3"><DataBindContext sourcePathIds="4:1-4:45" propertyKey="18" converterId="5:4"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape name="Star 2"><DataBindContext sourcePathIds="4:1-4:45" propertyKey="18" converterId="5:3"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="-42" name="Star 1"><DataBindContext sourcePathIds="4:1-4:45" propertyKey="18" converterId="5:2"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="42" name="Slot 3"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape name="Slot 2"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape x="-42" name="Slot 1"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                    </Node>
+                    <Text y="40" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name">
+                        <TextStylePaint fontSize="23" fontAssetId="0:80" name="Name Style" id="0:962"><Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                        <TextValueRun styleId="0:962" text="Harbour Sunset" name="Run"/>
+                    </Text>
+                    <Node x="-104" y="-118" name="Badge">
+                        <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Number">
+                            <TextStylePaint fontSize="21" fontAssetId="0:80" name="Number Style" id="0:963"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/></TextStylePaint>
+                            <TextValueRun styleId="0:963" text="6" name="Run"/>
+                        </Text>
+                        <Shape name="Disc"><Ellipse width="40" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill><Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node y="-62" name="Thumb">
+                        <ClippingShape sourceId="0:961" name="Clip"/>
+                        <Node name="Lock">
+                            <DataBindContext sourcePathIds="4:1-4:51" propertyKey="18"/>
+                            <Text y="50" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Locked">
+                                <TextStylePaint fontSize="17" fontAssetId="0:80" letterSpacing="3" name="Locked Style" id="0:964"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                                <TextValueRun styleId="0:964" text="LOCKED" name="Run"/>
+                            </Text>
+                            <Shape y="2" name="Lock Body"><Rectangle width="46" height="36" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                            <Shape y="-16" name="Shackle"><Rectangle width="28" height="40" cornerRadiusTL="14" name="Path"/><Stroke thickness="7" name="Line"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                            <Shape name="Veil"><Rectangle width="240" height="150" name="Path"/><Fill name="Fill"><SolidColor colorValue="D91E3550" name="C"/></Fill></Shape>
+                        </Node>
+                        <Image scaleX="0.1714" scaleY="0.1714" assetId="0:96" name="Picture"/>
+                    </Node>
+                    <Shape y="-62" name="Thumb Clip" id="0:961"><Rectangle width="240" height="150" cornerRadiusTL="18" name="Path"/></Shape>
+                    <Shape name="Card Face" id="0:960"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                    <Shape y="7" name="Card Base"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill></Shape>
+                </Node>
+                <Node x="160" y="1060" name="Card 7">
+                    <Node y="96" name="Stars">
+                        <Shape x="42" name="Star 3"><DataBindContext sourcePathIds="4:1-4:61" propertyKey="18" converterId="5:4"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape name="Star 2"><DataBindContext sourcePathIds="4:1-4:61" propertyKey="18" converterId="5:3"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="-42" name="Star 1"><DataBindContext sourcePathIds="4:1-4:61" propertyKey="18" converterId="5:2"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="42" name="Slot 3"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape name="Slot 2"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape x="-42" name="Slot 1"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                    </Node>
+                    <Text y="40" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name">
+                        <TextStylePaint fontSize="23" fontAssetId="0:80" name="Name Style" id="0:972"><Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                        <TextValueRun styleId="0:972" text="Foggy Dawn" name="Run"/>
+                    </Text>
+                    <Node x="-104" y="-118" name="Badge">
+                        <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Number">
+                            <TextStylePaint fontSize="21" fontAssetId="0:80" name="Number Style" id="0:973"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/></TextStylePaint>
+                            <TextValueRun styleId="0:973" text="7" name="Run"/>
+                        </Text>
+                        <Shape name="Disc"><Ellipse width="40" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill><Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node y="-62" name="Thumb">
+                        <ClippingShape sourceId="0:971" name="Clip"/>
+                        <Node name="Lock">
+                            <DataBindContext sourcePathIds="4:1-4:67" propertyKey="18"/>
+                            <Text y="50" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Locked">
+                                <TextStylePaint fontSize="17" fontAssetId="0:80" letterSpacing="3" name="Locked Style" id="0:974"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                                <TextValueRun styleId="0:974" text="LOCKED" name="Run"/>
+                            </Text>
+                            <Shape y="2" name="Lock Body"><Rectangle width="46" height="36" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                            <Shape y="-16" name="Shackle"><Rectangle width="28" height="40" cornerRadiusTL="14" name="Path"/><Stroke thickness="7" name="Line"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                            <Shape name="Veil"><Rectangle width="240" height="150" name="Path"/><Fill name="Fill"><SolidColor colorValue="D91E3550" name="C"/></Fill></Shape>
+                        </Node>
+                        <Image scaleX="0.2" scaleY="0.2" assetId="0:70" name="Picture"/>
+                    </Node>
+                    <Shape y="-62" name="Thumb Clip" id="0:971"><Rectangle width="240" height="150" cornerRadiusTL="18" name="Path"/></Shape>
+                    <Shape name="Card Face" id="0:970"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                    <Shape y="7" name="Card Base"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill></Shape>
+                </Node>
+                <Node x="450" y="1060" name="Card 8">
+                    <Node y="96" name="Stars">
+                        <Shape x="42" name="Star 3"><DataBindContext sourcePathIds="4:1-4:62" propertyKey="18" converterId="5:4"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape name="Star 2"><DataBindContext sourcePathIds="4:1-4:62" propertyKey="18" converterId="5:3"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="-42" name="Star 1"><DataBindContext sourcePathIds="4:1-4:62" propertyKey="18" converterId="5:2"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="42" name="Slot 3"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape name="Slot 2"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape x="-42" name="Slot 1"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                    </Node>
+                    <Text y="40" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name">
+                        <TextStylePaint fontSize="23" fontAssetId="0:80" name="Name Style" id="0:982"><Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                        <TextValueRun styleId="0:982" text="Gull Rock" name="Run"/>
+                    </Text>
+                    <Node x="-104" y="-118" name="Badge">
+                        <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Number">
+                            <TextStylePaint fontSize="21" fontAssetId="0:80" name="Number Style" id="0:983"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/></TextStylePaint>
+                            <TextValueRun styleId="0:983" text="8" name="Run"/>
+                        </Text>
+                        <Shape name="Disc"><Ellipse width="40" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill><Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node y="-62" name="Thumb">
+                        <ClippingShape sourceId="0:981" name="Clip"/>
+                        <Node name="Lock">
+                            <DataBindContext sourcePathIds="4:1-4:68" propertyKey="18"/>
+                            <Text y="50" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Locked">
+                                <TextStylePaint fontSize="17" fontAssetId="0:80" letterSpacing="3" name="Locked Style" id="0:984"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                                <TextValueRun styleId="0:984" text="LOCKED" name="Run"/>
+                            </Text>
+                            <Shape y="2" name="Lock Body"><Rectangle width="46" height="36" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                            <Shape y="-16" name="Shackle"><Rectangle width="28" height="40" cornerRadiusTL="14" name="Path"/><Stroke thickness="7" name="Line"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                            <Shape name="Veil"><Rectangle width="240" height="150" name="Path"/><Fill name="Fill"><SolidColor colorValue="D91E3550" name="C"/></Fill></Shape>
+                        </Node>
+                        <Image scaleX="0.2" scaleY="0.2" assetId="0:71" name="Picture"/>
+                    </Node>
+                    <Shape y="-62" name="Thumb Clip" id="0:981"><Rectangle width="240" height="150" cornerRadiusTL="18" name="Path"/></Shape>
+                    <Shape name="Card Face" id="0:980"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                    <Shape y="7" name="Card Base"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill></Shape>
+                </Node>
+                <Node x="740" y="1060" name="Card 9">
+                    <Node y="96" name="Stars">
+                        <Shape x="42" name="Star 3"><DataBindContext sourcePathIds="4:1-4:63" propertyKey="18" converterId="5:4"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape name="Star 2"><DataBindContext sourcePathIds="4:1-4:63" propertyKey="18" converterId="5:3"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="-42" name="Star 1"><DataBindContext sourcePathIds="4:1-4:63" propertyKey="18" converterId="5:2"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="42" name="Slot 3"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape name="Slot 2"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape x="-42" name="Slot 1"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                    </Node>
+                    <Text y="40" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name">
+                        <TextStylePaint fontSize="23" fontAssetId="0:80" name="Name Style" id="0:992"><Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                        <TextValueRun styleId="0:992" text="Twilight Sail" name="Run"/>
+                    </Text>
+                    <Node x="-104" y="-118" name="Badge">
+                        <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Number">
+                            <TextStylePaint fontSize="21" fontAssetId="0:80" name="Number Style" id="0:993"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/></TextStylePaint>
+                            <TextValueRun styleId="0:993" text="9" name="Run"/>
+                        </Text>
+                        <Shape name="Disc"><Ellipse width="40" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill><Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node y="-62" name="Thumb">
+                        <ClippingShape sourceId="0:991" name="Clip"/>
+                        <Node name="Lock">
+                            <DataBindContext sourcePathIds="4:1-4:69" propertyKey="18"/>
+                            <Text y="50" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Locked">
+                                <TextStylePaint fontSize="17" fontAssetId="0:80" letterSpacing="3" name="Locked Style" id="0:994"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                                <TextValueRun styleId="0:994" text="LOCKED" name="Run"/>
+                            </Text>
+                            <Shape y="2" name="Lock Body"><Rectangle width="46" height="36" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                            <Shape y="-16" name="Shackle"><Rectangle width="28" height="40" cornerRadiusTL="14" name="Path"/><Stroke thickness="7" name="Line"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                            <Shape name="Veil"><Rectangle width="240" height="150" name="Path"/><Fill name="Fill"><SolidColor colorValue="D91E3550" name="C"/></Fill></Shape>
+                        </Node>
+                        <Image scaleX="0.1714" scaleY="0.1714" assetId="0:72" name="Picture"/>
+                    </Node>
+                    <Shape y="-62" name="Thumb Clip" id="0:991"><Rectangle width="240" height="150" cornerRadiusTL="18" name="Path"/></Shape>
+                    <Shape name="Card Face" id="0:990"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                    <Shape y="7" name="Card Base"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill></Shape>
+                </Node>
+                <Node x="160" y="1375" name="Card 10">
+                    <Node y="96" name="Stars">
+                        <Shape x="42" name="Star 3"><DataBindContext sourcePathIds="4:1-4:64" propertyKey="18" converterId="5:4"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape name="Star 2"><DataBindContext sourcePathIds="4:1-4:64" propertyKey="18" converterId="5:3"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="-42" name="Star 1"><DataBindContext sourcePathIds="4:1-4:64" propertyKey="18" converterId="5:2"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="42" name="Slot 3"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape name="Slot 2"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape x="-42" name="Slot 1"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                    </Node>
+                    <Text y="40" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name">
+                        <TextStylePaint fontSize="23" fontAssetId="0:80" name="Name Style" id="0:1102"><Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                        <TextValueRun styleId="0:1102" text="Squall Line" name="Run"/>
+                    </Text>
+                    <Node x="-104" y="-118" name="Badge">
+                        <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Number">
+                            <TextStylePaint fontSize="21" fontAssetId="0:80" name="Number Style" id="0:1103"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/></TextStylePaint>
+                            <TextValueRun styleId="0:1103" text="10" name="Run"/>
+                        </Text>
+                        <Shape name="Disc"><Ellipse width="40" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill><Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node y="-62" name="Thumb">
+                        <ClippingShape sourceId="0:1101" name="Clip"/>
+                        <Node name="Lock">
+                            <DataBindContext sourcePathIds="4:1-4:70" propertyKey="18"/>
+                            <Text y="50" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Locked">
+                                <TextStylePaint fontSize="17" fontAssetId="0:80" letterSpacing="3" name="Locked Style" id="0:1104"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                                <TextValueRun styleId="0:1104" text="LOCKED" name="Run"/>
+                            </Text>
+                            <Shape y="2" name="Lock Body"><Rectangle width="46" height="36" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                            <Shape y="-16" name="Shackle"><Rectangle width="28" height="40" cornerRadiusTL="14" name="Path"/><Stroke thickness="7" name="Line"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                            <Shape name="Veil"><Rectangle width="240" height="150" name="Path"/><Fill name="Fill"><SolidColor colorValue="D91E3550" name="C"/></Fill></Shape>
+                        </Node>
+                        <Image scaleX="0.1714" scaleY="0.1714" assetId="0:73" name="Picture"/>
+                    </Node>
+                    <Shape y="-62" name="Thumb Clip" id="0:1101"><Rectangle width="240" height="150" cornerRadiusTL="18" name="Path"/></Shape>
+                    <Shape name="Card Face" id="0:1100"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                    <Shape y="7" name="Card Base"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill></Shape>
+                </Node>
+                <Node x="450" y="1375" name="Card 11">
+                    <Node y="96" name="Stars">
+                        <Shape x="42" name="Star 3"><DataBindContext sourcePathIds="4:1-4:65" propertyKey="18" converterId="5:4"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape name="Star 2"><DataBindContext sourcePathIds="4:1-4:65" propertyKey="18" converterId="5:3"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="-42" name="Star 1"><DataBindContext sourcePathIds="4:1-4:65" propertyKey="18" converterId="5:2"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="42" name="Slot 3"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape name="Slot 2"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape x="-42" name="Slot 1"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                    </Node>
+                    <Text y="40" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name">
+                        <TextStylePaint fontSize="23" fontAssetId="0:80" name="Name Style" id="0:1112"><Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                        <TextValueRun styleId="0:1112" text="Moonlit Whale" name="Run"/>
+                    </Text>
+                    <Node x="-104" y="-118" name="Badge">
+                        <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Number">
+                            <TextStylePaint fontSize="21" fontAssetId="0:80" name="Number Style" id="0:1113"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/></TextStylePaint>
+                            <TextValueRun styleId="0:1113" text="11" name="Run"/>
+                        </Text>
+                        <Shape name="Disc"><Ellipse width="40" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill><Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node y="-62" name="Thumb">
+                        <ClippingShape sourceId="0:1111" name="Clip"/>
+                        <Node name="Lock">
+                            <DataBindContext sourcePathIds="4:1-4:71" propertyKey="18"/>
+                            <Text y="50" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Locked">
+                                <TextStylePaint fontSize="17" fontAssetId="0:80" letterSpacing="3" name="Locked Style" id="0:1114"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                                <TextValueRun styleId="0:1114" text="LOCKED" name="Run"/>
+                            </Text>
+                            <Shape y="2" name="Lock Body"><Rectangle width="46" height="36" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                            <Shape y="-16" name="Shackle"><Rectangle width="28" height="40" cornerRadiusTL="14" name="Path"/><Stroke thickness="7" name="Line"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                            <Shape name="Veil"><Rectangle width="240" height="150" name="Path"/><Fill name="Fill"><SolidColor colorValue="D91E3550" name="C"/></Fill></Shape>
+                        </Node>
+                        <Image scaleX="0.2" scaleY="0.2" assetId="0:74" name="Picture"/>
+                    </Node>
+                    <Shape y="-62" name="Thumb Clip" id="0:1111"><Rectangle width="240" height="150" cornerRadiusTL="18" name="Path"/></Shape>
+                    <Shape name="Card Face" id="0:1110"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                    <Shape y="7" name="Card Base"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill></Shape>
+                </Node>
+                <Node x="740" y="1375" name="Card 12">
+                    <Node y="96" name="Stars">
+                        <Shape x="42" name="Star 3"><DataBindContext sourcePathIds="4:1-4:66" propertyKey="18" converterId="5:4"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape name="Star 2"><DataBindContext sourcePathIds="4:1-4:66" propertyKey="18" converterId="5:3"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="-42" name="Star 1"><DataBindContext sourcePathIds="4:1-4:66" propertyKey="18" converterId="5:2"/><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill><Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke></Shape>
+                        <Shape x="42" name="Slot 3"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape name="Slot 2"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                        <Shape x="-42" name="Slot 1"><Star width="34" height="34" points="5" innerRadius="0.5" cornerRadius="3" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill></Shape>
+                    </Node>
+                    <Text y="40" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name">
+                        <TextStylePaint fontSize="23" fontAssetId="0:80" name="Name Style" id="0:1122"><Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                        <TextValueRun styleId="0:1122" text="Last Light" name="Run"/>
+                    </Text>
+                    <Node x="-104" y="-118" name="Badge">
+                        <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Number">
+                            <TextStylePaint fontSize="21" fontAssetId="0:80" name="Number Style" id="0:1123"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/></TextStylePaint>
+                            <TextValueRun styleId="0:1123" text="12" name="Run"/>
+                        </Text>
+                        <Shape name="Disc"><Ellipse width="40" height="40" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill><Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node y="-62" name="Thumb">
+                        <ClippingShape sourceId="0:1121" name="Clip"/>
+                        <Node name="Lock">
+                            <DataBindContext sourcePathIds="4:1-4:72" propertyKey="18"/>
+                            <Text y="50" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Locked">
+                                <TextStylePaint fontSize="17" fontAssetId="0:80" letterSpacing="3" name="Locked Style" id="0:1124"><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill><TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/></TextStylePaint>
+                                <TextValueRun styleId="0:1124" text="LOCKED" name="Run"/>
+                            </Text>
+                            <Shape y="2" name="Lock Body"><Rectangle width="46" height="36" cornerRadiusTL="8" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                            <Shape y="-16" name="Shackle"><Rectangle width="28" height="40" cornerRadiusTL="14" name="Path"/><Stroke thickness="7" name="Line"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke></Shape>
+                            <Shape name="Veil"><Rectangle width="240" height="150" name="Path"/><Fill name="Fill"><SolidColor colorValue="D91E3550" name="C"/></Fill></Shape>
+                        </Node>
+                        <Image scaleX="0.1714" scaleY="0.1714" assetId="0:75" name="Picture"/>
+                    </Node>
+                    <Shape y="-62" name="Thumb Clip" id="0:1121"><Rectangle width="240" height="150" cornerRadiusTL="18" name="Path"/></Shape>
+                    <Shape name="Card Face" id="0:1120"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill></Shape>
+                    <Shape y="7" name="Card Base"><Rectangle width="264" height="300" cornerRadiusTL="28" name="Path"/><Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill></Shape>
+                </Node>
+                <!-- Total stars -->
+                <Node x="450" y="226" name="Stars Pill">
+                    <Text x="-38" originY="0.5" sizingValue="autoWidth" name="Count">
+                        <TextStylePaint fontSize="30" fontAssetId="0:80" name="Count Style" id="0:907">
+                            <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:907" text="0 / 36" name="Run">
+                            <DataBindContext sourcePathIds="4:1-4:57" propertyKey="268"/>
+                        </TextValueRun>
+                    </Text>
+                    <Shape x="-68" y="-2" name="Star">
+                        <Star width="40" height="40" points="5" innerRadius="0.5" cornerRadius="4" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill>
+                        <Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke>
+                    </Shape>
+                    <Shape name="Pill">
+                        <Rectangle width="200" height="60" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                    </Shape>
+                </Node>
+                <Text x="450" y="132" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Title">
+                    <TextStylePaint fontSize="50" fontAssetId="0:80" name="Title Style" id="0:903">
+                        <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:903" text="Choose a picture" name="Run"/>
+                </Text>
+                <Node x="76" y="132" name="Back">
+                    <Shape name="Chevron">
+                        <PointsPath isClosed="false" name="Path">
+                            <StraightVertex x="7" y="-15"/>
+                            <StraightVertex x="-8" y="0"/>
+                            <StraightVertex x="7" y="15"/>
+                        </PointsPath>
+                        <Stroke thickness="7" cap="1" join="1" name="Line"><SolidColor colorValue="FF2E4A6B" name="C"/></Stroke>
+                    </Shape>
+                    <Shape name="Back Tile" id="0:902">
+                        <Rectangle width="76" height="76" cornerRadiusTL="22" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                    </Shape>
+                    <Shape y="6" name="Back Base">
+                        <Rectangle width="76" height="76" cornerRadiusTL="22" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill>
+                    </Shape>
+                </Node>
+            </Node>
+            <Shape name="Levels Backdrop">
+                <Rectangle width="900" height="1600" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="450" startY="0" endX="450" endY="1600" name="Wash">
+                        <GradientStop colorValue="FFDCEFEC" position="0" name="Top"/>
+                        <GradientStop colorValue="FFCBE4E1" position="1" name="Bottom"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+        </Node>
+
+        <!-- =========================== HOME =========================== -->
+        <Node name="Home Screen" id="0:800">
+            <DataBindContext sourcePathIds="4:1-4:22" propertyKey="18"/>
+            <DataBindContext sourcePathIds="4:1-4:22" propertyKey="13" converterId="5:1"/>
+            <Node name="Home Content" id="0:801">
+                <DataBindContext sourcePathIds="4:1-4:22" propertyKey="14" converterId="5:10"/>
+
+                <!-- Secondary buttons -->
+                <Node x="595" y="1410" name="Settings Button">
+                    <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Label">
+                        <TextStylePaint fontSize="32" fontAssetId="0:80" letterSpacing="2" name="Settings Style" id="0:831">
+                            <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:831" text="SETTINGS" name="Run"/>
+                    </Text>
+                    <Shape name="Settings Face" id="0:830">
+                        <Rectangle width="270" height="100" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                    </Shape>
+                    <Shape y="8" name="Settings Base">
+                        <Rectangle width="270" height="100" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF1E3550" name="C"/></Fill>
+                    </Shape>
+                </Node>
+                <Node x="305" y="1410" name="Levels Button">
+                    <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Label">
+                        <TextStylePaint fontSize="32" fontAssetId="0:80" letterSpacing="2" name="Levels Style" id="0:826">
+                            <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:826" text="LEVELS" name="Run"/>
+                    </Text>
+                    <Shape name="Levels Face" id="0:825">
+                        <Rectangle width="270" height="100" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                    </Shape>
+                    <Shape y="8" name="Levels Base">
+                        <Rectangle width="270" height="100" cornerRadiusTL="30" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF1E3550" name="C"/></Fill>
+                    </Shape>
+                </Node>
+
+                <!-- Play / continue -->
+                <Node x="450" y="1215" name="Play Button">
+                    <DataBindContext sourcePathIds="4:1-4:55" propertyKey="16" converterId="5:11"/>
+                    <DataBindContext sourcePathIds="4:1-4:55" propertyKey="17" converterId="5:11"/>
+                    <Text y="38" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Sub Label">
+                        <TextStylePaint fontSize="25" fontAssetId="0:80" name="Sub Style" id="0:822">
+                            <Fill name="Fill"><SolidColor colorValue="E6FFF8EA" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="500" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:822" text="Level 1 · Morning Light" name="Run">
+                            <DataBindContext sourcePathIds="4:1-4:59" propertyKey="268"/>
+                        </TextValueRun>
+                    </Text>
+                    <Text y="-18" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Label">
+                        <TextStylePaint fontSize="54" fontAssetId="0:80" letterSpacing="3" name="Play Style" id="0:821">
+                            <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:821" text="PLAY" name="Run">
+                            <DataBindContext sourcePathIds="4:1-4:58" propertyKey="268"/>
+                        </TextValueRun>
+                    </Text>
+                    <Shape name="Play Face" id="0:820">
+                        <Rectangle width="520" height="150" cornerRadiusTL="44" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill>
+                    </Shape>
+                    <Shape y="10" name="Play Base">
+                        <Rectangle width="520" height="150" cornerRadiusTL="44" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFB8452A" name="C"/></Fill>
+                    </Shape>
+                </Node>
+
+                <!-- Title block bobs gently -->
+                <Node x="450" y="246" name="Title Group" id="0:810">
+                    <DataBindContext sourcePathIds="4:1-4:55" propertyKey="14" converterId="5:8"/>
+                    <Node y="196" name="Stars Pill">
+                        <Text x="-38" originY="0.5" sizingValue="autoWidth" name="Count">
+                            <TextStylePaint fontSize="30" fontAssetId="0:80" name="Count Style" id="0:816">
+                                <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                                <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:816" text="0 / 36" name="Run">
+                                <DataBindContext sourcePathIds="4:1-4:57" propertyKey="268"/>
+                            </TextValueRun>
+                        </Text>
+                        <Shape x="-68" y="-2" name="Star">
+                            <Star width="40" height="40" points="5" innerRadius="0.5" cornerRadius="4" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill>
+                            <Stroke thickness="3" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke>
+                        </Shape>
+                        <Shape name="Pill">
+                            <Rectangle width="200" height="60" cornerRadiusTL="30" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                        </Shape>
+                        <Shape y="5" name="Pill Base">
+                            <Rectangle width="200" height="60" cornerRadiusTL="30" name="Path"/>
+                            <Fill name="Fill"><SolidColor colorValue="FF1E3550" name="C"/></Fill>
+                        </Shape>
+                    </Node>
+                    <Text y="104" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Subtitle">
+                        <TextStylePaint fontSize="34" fontAssetId="0:80" letterSpacing="1" name="Subtitle Style" id="0:813">
+                            <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="550" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:813" text="a seaside picture puzzle" name="Run"/>
+                    </Text>
+                    <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Title">
+                        <TextStylePaint fontSize="128" fontAssetId="0:80" name="Title Style" id="0:812">
+                            <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:812" text="Cove Pieces" name="Run"/>
+                    </Text>
+                    <Text y="8" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Title Shadow">
+                        <TextStylePaint fontSize="128" fontAssetId="0:80" name="Title Shadow Style" id="0:811">
+                            <Stroke thickness="18" join="1" name="Halo"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke>
+                            <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:811" text="Cove Pieces" name="Run"/>
+                    </Text>
+                </Node>
+            </Node>
+            <Image x="450" y="800" assetId="0:97" name="Home Art"/>
+        </Node>
+
+        <!-- ======================= OUT OF TIME ======================= -->
+        <Node name="Lose Overlay" id="0:700">
+            <DataBindContext sourcePathIds="4:1-4:9" propertyKey="18"/>
+            <DataBindContext sourcePathIds="4:1-4:9" propertyKey="13" converterId="5:1"/>
+            <Node x="450" y="1020" name="Lose Levels">
+                <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Label">
+                    <TextStylePaint fontSize="26" fontAssetId="0:80" letterSpacing="2" name="Lose Levels Style" id="0:713">
+                        <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:713" text="LEVELS" name="Run"/>
+                </Text>
+                <Shape name="Lose Levels Face" id="0:712">
+                    <Rectangle width="240" height="68" cornerRadiusTL="24" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFEFE4CC" name="C"/></Fill>
+                    <Stroke thickness="3" name="Edge"><SolidColor colorValue="FF2E4A6B" name="C"/></Stroke>
+                </Shape>
+            </Node>
+            <Text x="450" y="890" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Retry Label" id="0:710">
+                <TextStylePaint fontSize="34" fontAssetId="0:80" letterSpacing="2" name="Button Style" id="0:711">
+                    <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="0:711" text="TRY AGAIN" name="Run"/>
+            </Text>
+            <Shape x="450" y="890" name="Retry Button" id="0:709">
+                <Rectangle width="380" height="100" cornerRadiusTL="30" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+            </Shape>
+            <Shape x="450" y="898" name="Retry Base" id="0:708">
+                <Rectangle width="380" height="100" cornerRadiusTL="30" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF1E3550" name="C"/></Fill>
+            </Shape>
+            <Text x="450" y="740" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Result" id="0:706">
+                <TextStylePaint fontSize="26" fontAssetId="0:80" name="Result Style" id="0:707">
+                    <Fill name="Fill"><SolidColor colorValue="CC1E3550" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="0:707" text="3 of 5 pieces placed" name="Run">
+                    <DataBindContext sourcePathIds="4:1-4:11" propertyKey="268"/>
+                </TextValueRun>
+            </Text>
+            <Text x="450" y="660" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Title" id="0:704">
+                <TextStylePaint fontSize="54" fontAssetId="0:80" name="Title Style" id="0:705">
+                    <Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="0:705" text="Out of time!" name="Run"/>
+            </Text>
+            <Shape x="450" y="840" name="Card" id="0:703">
+                <Rectangle width="640" height="560" cornerRadiusTL="40" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+            </Shape>
+            <Shape x="450" y="848" name="Card Base" id="0:702">
+                <Rectangle width="640" height="560" cornerRadiusTL="40" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF1E3550" name="C"/></Fill>
+            </Shape>
+            <Shape name="Dim" id="0:701">
+                <Rectangle width="900" height="1600" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="A6142336" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- ======================= PICTURE COMPLETE ======================= -->
+        <Node name="Win Overlay" id="0:600">
+            <DataBindContext sourcePathIds="4:1-4:8" propertyKey="18"/>
+            <DataBindContext sourcePathIds="4:1-4:8" propertyKey="13" converterId="5:1"/>
+            <Node x="450" y="1110" name="Card Group" id="0:602">
+                <DataBindContext sourcePathIds="4:1-4:8" propertyKey="16" converterId="5:5"/>
+                <DataBindContext sourcePathIds="4:1-4:8" propertyKey="17" converterId="5:5"/>
+                <Node y="310" name="Win Levels">
+                    <Text originX="0.5" originY="0.5" sizingValue="autoWidth" name="Label">
+                        <TextStylePaint fontSize="26" fontAssetId="0:80" letterSpacing="2" name="Win Levels Style" id="0:631">
+                            <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                            <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:631" text="LEVELS" name="Run"/>
+                    </Text>
+                    <Shape name="Win Levels Face" id="0:630">
+                        <Rectangle width="240" height="68" cornerRadiusTL="24" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFEFE4CC" name="C"/></Fill>
+                        <Stroke thickness="3" name="Edge"><SolidColor colorValue="FF2E4A6B" name="C"/></Stroke>
+                    </Shape>
+                </Node>
+                <Text y="180" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Next Label" id="0:624">
+                    <TextStylePaint fontSize="34" fontAssetId="0:80" letterSpacing="2" name="Button Style" id="0:625">
+                        <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:625" text="NEXT LEVEL" name="Run">
+                        <DataBindContext sourcePathIds="4:1-4:12" propertyKey="268"/>
+                    </TextValueRun>
+                </Text>
+                <Shape y="180" name="Next Button" id="0:623">
+                    <Rectangle width="400" height="104" cornerRadiusTL="32" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill>
+                </Shape>
+                <Shape y="188" name="Next Base" id="0:622">
+                    <Rectangle width="400" height="104" cornerRadiusTL="32" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFB8452A" name="C"/></Fill>
+                </Shape>
+                <Text y="72" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Result" id="0:620">
+                    <TextStylePaint fontSize="26" fontAssetId="0:80" name="Result Style" id="0:621">
+                        <Fill name="Fill"><SolidColor colorValue="CC1E3550" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:621" text="Solved in 0:42  ·  12 moves" name="Run">
+                        <DataBindContext sourcePathIds="4:1-4:11" propertyKey="268"/>
+                    </TextValueRun>
+                </Text>
+                <Node y="-50" name="Stars" id="0:610">
+                    <Shape x="130" y="12" name="Star 3" id="0:616">
+                        <DataBindContext sourcePathIds="4:1-4:10" propertyKey="18" converterId="5:4"/>
+                        <Star width="110" height="110" points="5" innerRadius="0.5" cornerRadius="8" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill>
+                        <Stroke thickness="5" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke>
+                    </Shape>
+                    <Shape y="-6" name="Star 2" id="0:615">
+                        <DataBindContext sourcePathIds="4:1-4:10" propertyKey="18" converterId="5:3"/>
+                        <Star width="128" height="128" points="5" innerRadius="0.5" cornerRadius="9" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill>
+                        <Stroke thickness="5" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="-130" y="12" name="Star 1" id="0:614">
+                        <DataBindContext sourcePathIds="4:1-4:10" propertyKey="18" converterId="5:2"/>
+                        <Star width="110" height="110" points="5" innerRadius="0.5" cornerRadius="8" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFFFC93C" name="C"/></Fill>
+                        <Stroke thickness="5" join="1" name="Edge"><SolidColor colorValue="FFE0A21E" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="130" y="12" name="Slot 3" id="0:613">
+                        <Star width="110" height="110" points="5" innerRadius="0.5" cornerRadius="8" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill>
+                    </Shape>
+                    <Shape y="-6" name="Slot 2" id="0:612">
+                        <Star width="128" height="128" points="5" innerRadius="0.5" cornerRadius="9" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill>
+                    </Shape>
+                    <Shape x="-130" y="12" name="Slot 1" id="0:611">
+                        <Star width="110" height="110" points="5" innerRadius="0.5" cornerRadius="8" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFE9DEC6" name="C"/></Fill>
+                    </Shape>
+                </Node>
+                <Text y="-158" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Name" id="0:607">
+                    <TextStylePaint fontSize="28" fontAssetId="0:80" name="Name Style" id="0:608">
+                        <Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="550" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:608" text="Morning Light" name="Run">
+                        <DataBindContext sourcePathIds="4:1-4:3" propertyKey="268"/>
+                    </TextValueRun>
+                </Text>
+                <!-- Stars: a pale slot for each, a gold star on top when earned -->
+                <Text y="-215" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Title" id="0:605">
+                    <TextStylePaint fontSize="54" fontAssetId="0:80" name="Title Style" id="0:606">
+                        <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                        <TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:606" text="Picture complete!" name="Run"/>
+                </Text>
+                <Shape y="45" name="Card" id="0:604">
+                    <Rectangle width="680" height="690" cornerRadiusTL="44" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                </Shape>
+                <Shape y="53" name="Card Base" id="0:603">
+                    <Rectangle width="680" height="690" cornerRadiusTL="44" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF1E3550" name="C"/></Fill>
+                </Shape>
+            </Node>
+            <Shape name="Dim" id="0:601">
+                <Rectangle width="900" height="1600" originX="0" originY="0" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="59142336" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- ============================ HUD ============================ -->
+        <Text x="450" y="62" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Level" id="0:100">
+            <TextStylePaint fontSize="34" fontAssetId="0:80" letterSpacing="3" name="Level Style" id="0:101">
+                <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="600" name="Weight"/>
+            </TextStylePaint>
+            <TextValueRun styleId="0:101" text="LEVEL 1" name="Run">
+                <DataBindContext sourcePathIds="4:1-4:2" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+
+        <Text x="450" y="132" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Time" id="0:112">
+            <DataBindContext sourcePathIds="4:1-4:5" propertyKey="18" converterId="5:6"/>
+            <TextStylePaint fontSize="44" fontAssetId="0:80" name="Time Style" id="0:113">
+                <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/>
+            </TextStylePaint>
+            <TextValueRun styleId="0:113" text="1:30" name="Run">
+                <DataBindContext sourcePathIds="4:1-4:4" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+        <Text x="450" y="132" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Time Low" id="0:114">
+            <DataBindContext sourcePathIds="4:1-4:5" propertyKey="18"/>
+            <TextStylePaint fontSize="44" fontAssetId="0:80" name="Time Low Style" id="0:115">
+                <Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/>
+            </TextStylePaint>
+            <TextValueRun styleId="0:115" text="1:30" name="Run">
+                <DataBindContext sourcePathIds="4:1-4:4" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+        <Shape x="450" y="132" name="Timer Pill" id="0:111">
+            <Rectangle width="250" height="76" cornerRadiusTL="24" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+        </Shape>
+        <Shape x="450" y="138" name="Timer Base" id="0:110">
+            <Rectangle width="250" height="76" cornerRadiusTL="24" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill>
+        </Shape>
+
+        <Text x="50" y="216" originY="0.5" sizingValue="autoWidth" name="Picture Name" id="0:120">
+            <TextStylePaint fontSize="26" fontAssetId="0:80" name="Name Style" id="0:121">
+                <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="550" name="Weight"/>
+            </TextStylePaint>
+            <TextValueRun styleId="0:121" text="Morning Light" name="Run">
+                <DataBindContext sourcePathIds="4:1-4:3" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+        <Text x="850" y="216" originX="1" originY="0.5" sizingValue="autoWidth" name="Placed" id="0:122">
+            <TextStylePaint fontSize="22" fontAssetId="0:80" letterSpacing="1" name="Placed Style" id="0:123">
+                <Fill name="Fill"><SolidColor colorValue="B32E4A6B" name="C"/></Fill>
+                <TextStyleAxis tag="2003265652" axisValue="450" name="Weight"/>
+            </TextStylePaint>
+            <TextValueRun styleId="0:123" text="0 / 5 placed" name="Run">
+                <DataBindContext sourcePathIds="4:1-4:6" propertyKey="268"/>
+            </TextValueRun>
+        </Text>
+
+        <!-- Back to the picture list (chevron drawn by hand) -->
+        <Node x="76" y="132" name="Game Back" id="0:150">
+            <Shape name="Chevron">
+                <PointsPath isClosed="false" name="Path">
+                    <StraightVertex x="7" y="-15"/>
+                    <StraightVertex x="-8" y="0"/>
+                    <StraightVertex x="7" y="15"/>
+                </PointsPath>
+                <Stroke thickness="7" cap="1" join="1" name="Line"><SolidColor colorValue="FF2E4A6B" name="C"/></Stroke>
+            </Shape>
+            <Shape name="Game Back Tile" id="0:152">
+                <Rectangle width="76" height="76" cornerRadiusTL="22" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+            </Shape>
+            <Shape y="6" name="Game Back Base">
+                <Rectangle width="76" height="76" cornerRadiusTL="22" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- Peek: shows the whole picture for a moment, a few times per level (drawn by hand) -->
+        <Node x="168" y="132" name="Peek" id="0:140">
+            <DataBindContext sourcePathIds="4:1-4:19" propertyKey="18" converterId="5:7"/>
+            <Text x="30" y="-32" originX="0.5" originY="0.5" sizingValue="autoWidth" name="Badge Count" id="0:146">
+                <TextStylePaint fontSize="20" fontAssetId="0:80" name="Badge Style" id="0:147">
+                    <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+                    <TextStyleAxis tag="2003265652" axisValue="650" name="Weight"/>
+                </TextStylePaint>
+                <TextValueRun styleId="0:147" text="3" name="Run">
+                    <DataBindContext sourcePathIds="4:1-4:20" propertyKey="268"/>
+                </TextValueRun>
+            </Text>
+            <Shape x="30" y="-32" name="Badge" id="0:145">
+                <Ellipse width="34" height="34" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFE8603C" name="C"/></Fill>
+                <Stroke thickness="3" name="Ring"><SolidColor colorValue="FFFFF8EA" name="C"/></Stroke>
+            </Shape>
+            <Shape name="Pupil" id="0:144">
+                <Ellipse width="15" height="15" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+            </Shape>
+            <Shape name="Eye" id="0:143">
+                <Ellipse width="44" height="28" name="Path"/>
+                <Stroke thickness="5" name="Lid"><SolidColor colorValue="FF2E4A6B" name="C"/></Stroke>
+            </Shape>
+            <Shape name="Peek Tile" id="0:142">
+                <Rectangle width="76" height="76" cornerRadiusTL="22" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+            </Shape>
+            <Shape y="6" name="Peek Base" id="0:141">
+                <Rectangle width="76" height="76" cornerRadiusTL="22" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- Reset: a restart arrow on a raised tile (drawn by hand) -->
+        <Node x="824" y="132" name="Reset" id="0:130">
+            <Shape name="Arrow Head" id="0:134">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="16.5" y="-12.5" radius="1.5"/>
+                    <StraightVertex x="11.6" y="-25.2" radius="1.5"/>
+                    <StraightVertex x="3.0" y="-8.2" radius="1.5"/>
+                </PointsPath>
+                <Fill name="Fill"><SolidColor colorValue="FF2E4A6B" name="C"/></Fill>
+            </Shape>
+            <Shape name="Arrow Ring" id="0:133">
+                <Ellipse width="36" height="36" name="Path"/>
+                <Stroke thickness="6" cap="1" name="Ring">
+                    <SolidColor colorValue="FF2E4A6B" name="C"/>
+                    <TrimPath start="0.08" end="0.82" modeValue="1" name="Trim"/>
+                </Stroke>
+            </Shape>
+            <Shape name="Reset Tile" id="0:132">
+                <Rectangle width="76" height="76" cornerRadiusTL="22" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFF8EA" name="C"/></Fill>
+            </Shape>
+            <Shape y="6" name="Reset Base" id="0:131">
+                <Rectangle width="76" height="76" cornerRadiusTL="22" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF9DBFBC" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- ============================ BOARD ============================ -->
+        <LayoutComponent width="900" height="1600" styleId="0:11" name="Root" id="0:10">
+            <LayoutComponentStyle layoutTypeValue="stack" layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                  name="Root Style" id="0:11"/>
+            <ScriptedLayout scriptAssetId="0:93" name="Board" id="0:20"/>
+        </LayoutComponent>
+
+        <StateMachine name="Puzzle" id="0:7">
+            <StateMachineLayer name="Main" id="0:8">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:12"/></EntryState>
+                <AnyState x="0" y="-160"/>
+                <ExitState x="600" y="-160"/>
+                <AnimationState x="220" y="0" animationId="0:6" id="0:12"/>
+            </StateMachineLayer>
+            <StateMachineListenerSingle targetId="0:132" listenerTypeValue="click" name="Click Reset">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:14" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:142" listenerTypeValue="click" name="Click Peek">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:18" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:623" listenerTypeValue="click" name="Click Next">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:15" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:709" listenerTypeValue="click" name="Click Retry">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:14" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:820" listenerTypeValue="click" name="Click Play">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:28" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:825" listenerTypeValue="click" name="Click Home Levels">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:26" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:830" listenerTypeValue="click" name="Click Home Settings">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:27" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:902" listenerTypeValue="click" name="Click Levels Back">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:25" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:910" listenerTypeValue="click" name="Click Card 1">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:29" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:920" listenerTypeValue="click" name="Click Card 2">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:30" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:930" listenerTypeValue="click" name="Click Card 3">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:31" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:940" listenerTypeValue="click" name="Click Card 4">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:32" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:950" listenerTypeValue="click" name="Click Card 5">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:33" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:960" listenerTypeValue="click" name="Click Card 6">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:34" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:1012" listenerTypeValue="click" name="Click Settings Back">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:25" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:1030" listenerTypeValue="click" name="Click Sound Row">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:35" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:1040" listenerTypeValue="click" name="Click Ocean Row">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:36" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:1050" listenerTypeValue="click" name="Click Timer Row">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:37" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:1070" listenerTypeValue="click" name="Click Reset Progress">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:38" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:152" listenerTypeValue="click" name="Click Game Back">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:26" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:630" listenerTypeValue="click" name="Click Win Levels">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:26" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:712" listenerTypeValue="click" name="Click Lose Levels">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:26" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:970" listenerTypeValue="click" name="Click Card 7">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:73" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:980" listenerTypeValue="click" name="Click Card 8">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:74" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:990" listenerTypeValue="click" name="Click Card 9">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:75" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:1100" listenerTypeValue="click" name="Click Card 10">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:76" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:1110" listenerTypeValue="click" name="Click Card 11">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:77" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:1120" listenerTypeValue="click" name="Click Card 12">
+                <ListenerViewModelChange><BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="4:1-4:78" propertyKey="686" direction="true"/></BindablePropertyTrigger></ListenerViewModelChange>
+            </StateMachineListenerSingle>
+        </StateMachine>
+
+        <LinearAnimation duration="60" name="Idle" id="0:6"/>
+    </Artboard>
+
+    <!-- Converters -->
+    <!-- Park a hidden overlay off-screen so it never takes clicks: x = (1 - ceil(a)) * 5000 -->
+    <DataConverterFormula name="Park" id="5:1">
+        <FormulaTokenParenthesisOpen/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenFunction functionType="ceil"/>
+        <FormulaTokenInput/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenOperation operationType="multiply"/>
+        <FormulaTokenValue operationValue="5000"/>
+    </DataConverterFormula>
+    <!-- Star n is lit when stars >= n: min(1, max(0, stars - (n - 1))) -->
+    <DataConverterFormula name="Star 1" id="5:2">
+        <FormulaTokenFunction functionType="min"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenInput/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterFormula name="Star 2" id="5:3">
+        <FormulaTokenFunction functionType="min"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenFunction functionType="max"/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <DataConverterFormula name="Star 3" id="5:4">
+        <FormulaTokenFunction functionType="max"/>
+        <FormulaTokenValue operationValue="0"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="subtract"/>
+        <FormulaTokenValue operationValue="2"/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <!-- The result card grows in as it fades in -->
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="0.86" maxOutput="1" name="Card Pop" id="5:5"/>
+    <!-- The peek button dims once it is used up: min(1, 0.35 + peeksLeft) -->
+    <DataConverterFormula name="Peek Dim" id="5:7">
+        <FormulaTokenFunction functionType="min"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenArgumentSeparator/>
+        <FormulaTokenValue operationValue="0.35"/>
+        <FormulaTokenOperation operationType="add"/>
+        <FormulaTokenInput/>
+        <FormulaTokenParenthesisClose/>
+    </DataConverterFormula>
+    <!-- Navy timer hides while the red one shows -->
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="0" name="Invert" id="5:6"/>
+    <!-- Home title bobs on the swell; the play button breathes with it -->
+    <DataConverterRangeMapper minInput="-1" maxInput="1" minOutput="238" maxOutput="254" name="Bob" id="5:8"/>
+    <DataConverterRangeMapper minInput="-1" maxInput="1" minOutput="0.98" maxOutput="1.025" name="Breathe" id="5:11"/>
+    <!-- Toggle knob slides from off (left) to on (right) -->
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="-26" maxOutput="26" name="Knob" id="5:9"/>
+    <!-- A screen's content rises a little as it fades in -->
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="40" maxOutput="0" name="Rise" id="5:10"/>
+
+    <ViewModel defaultInstanceId="4:99" name="Puzzle" id="4:1">
+        <ViewModelPropertyString name="levelLabel" id="4:2"/>
+        <ViewModelPropertyString name="levelName" id="4:3"/>
+        <ViewModelPropertyString name="timeText" id="4:4"/>
+        <ViewModelPropertyNumber name="timeLow" id="4:5"/>
+        <ViewModelPropertyString name="placedText" id="4:6"/>
+        <ViewModelPropertyNumber name="state" id="4:7"/>
+        <ViewModelPropertyNumber name="aWin" id="4:8"/>
+        <ViewModelPropertyNumber name="aLose" id="4:9"/>
+        <ViewModelPropertyNumber name="stars" id="4:10"/>
+        <ViewModelPropertyString name="resultText" id="4:11"/>
+        <ViewModelPropertyString name="nextLabel" id="4:12"/>
+        <ViewModelPropertyNumber name="moves" id="4:13"/>
+        <ViewModelPropertyTrigger name="reset" id="4:14"/>
+        <ViewModelPropertyTrigger name="next" id="4:15"/>
+        <ViewModelPropertyTrigger name="solved" id="4:16"/>
+        <ViewModelPropertyTrigger name="timeUp" id="4:17"/>
+        <ViewModelPropertyTrigger name="peek" id="4:18"/>
+        <ViewModelPropertyNumber name="peeksLeft" id="4:19"/>
+        <ViewModelPropertyString name="peekText" id="4:20"/>
+        <!-- Screens: the script owns which one shows and eases these alphas -->
+        <ViewModelPropertyNumber name="aHome" id="4:22"/>
+        <ViewModelPropertyNumber name="aLevels" id="4:23"/>
+        <ViewModelPropertyNumber name="aSettings" id="4:24"/>
+        <ViewModelPropertyTrigger name="goHome" id="4:25"/>
+        <ViewModelPropertyTrigger name="goLevels" id="4:26"/>
+        <ViewModelPropertyTrigger name="goSettings" id="4:27"/>
+        <ViewModelPropertyTrigger name="playMain" id="4:28"/>
+        <ViewModelPropertyTrigger name="play1" id="4:29"/>
+        <ViewModelPropertyTrigger name="play2" id="4:30"/>
+        <ViewModelPropertyTrigger name="play3" id="4:31"/>
+        <ViewModelPropertyTrigger name="play4" id="4:32"/>
+        <ViewModelPropertyTrigger name="play5" id="4:33"/>
+        <ViewModelPropertyTrigger name="play6" id="4:34"/>
+        <ViewModelPropertyTrigger name="toggleSfx" id="4:35"/>
+        <ViewModelPropertyTrigger name="toggleAmb" id="4:36"/>
+        <ViewModelPropertyTrigger name="toggleTimer" id="4:37"/>
+        <ViewModelPropertyTrigger name="resetProgress" id="4:38"/>
+        <!-- Progress: best stars per level, and which levels are still locked -->
+        <ViewModelPropertyNumber name="best1" id="4:40"/>
+        <ViewModelPropertyNumber name="best2" id="4:41"/>
+        <ViewModelPropertyNumber name="best3" id="4:42"/>
+        <ViewModelPropertyNumber name="best4" id="4:43"/>
+        <ViewModelPropertyNumber name="best5" id="4:44"/>
+        <ViewModelPropertyNumber name="best6" id="4:45"/>
+        <ViewModelPropertyNumber name="lock1" id="4:46"/>
+        <ViewModelPropertyNumber name="lock2" id="4:47"/>
+        <ViewModelPropertyNumber name="lock3" id="4:48"/>
+        <ViewModelPropertyNumber name="lock4" id="4:49"/>
+        <ViewModelPropertyNumber name="lock5" id="4:50"/>
+        <ViewModelPropertyNumber name="lock6" id="4:51"/>
+        <!-- Settings (1 on, 0 off); a host may save and restore these and `progress` -->
+        <ViewModelPropertyNumber name="sfxOn" id="4:52"/>
+        <ViewModelPropertyNumber name="ambOn" id="4:53"/>
+        <ViewModelPropertyNumber name="timerOn" id="4:54"/>
+        <ViewModelPropertyNumber name="bob" id="4:55"/>
+        <ViewModelPropertyString name="progress" id="4:56"/>
+        <ViewModelPropertyString name="starsText" id="4:57"/>
+        <ViewModelPropertyString name="playLabel" id="4:58"/>
+        <ViewModelPropertyString name="contLabel" id="4:59"/>
+        <ViewModelPropertyString name="resetLabel" id="4:60"/>
+        <ViewModelPropertyNumber name="best7" id="4:61"/>
+        <ViewModelPropertyNumber name="best8" id="4:62"/>
+        <ViewModelPropertyNumber name="best9" id="4:63"/>
+        <ViewModelPropertyNumber name="best10" id="4:64"/>
+        <ViewModelPropertyNumber name="best11" id="4:65"/>
+        <ViewModelPropertyNumber name="best12" id="4:66"/>
+        <ViewModelPropertyNumber name="lock7" id="4:67"/>
+        <ViewModelPropertyNumber name="lock8" id="4:68"/>
+        <ViewModelPropertyNumber name="lock9" id="4:69"/>
+        <ViewModelPropertyNumber name="lock10" id="4:70"/>
+        <ViewModelPropertyNumber name="lock11" id="4:71"/>
+        <ViewModelPropertyNumber name="lock12" id="4:72"/>
+        <ViewModelPropertyTrigger name="play7" id="4:73"/>
+        <ViewModelPropertyTrigger name="play8" id="4:74"/>
+        <ViewModelPropertyTrigger name="play9" id="4:75"/>
+        <ViewModelPropertyTrigger name="play10" id="4:76"/>
+        <ViewModelPropertyTrigger name="play11" id="4:77"/>
+        <ViewModelPropertyTrigger name="play12" id="4:78"/>
+        <ViewModelInstance exports="true" name="Default" id="4:99">
+            <ViewModelInstanceString propertyValue="LEVEL 1" viewModelPropertyId="4:2"/>
+            <ViewModelInstanceString propertyValue="Morning Light" viewModelPropertyId="4:3"/>
+            <ViewModelInstanceString propertyValue="1:30" viewModelPropertyId="4:4"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:5"/>
+            <ViewModelInstanceString propertyValue="0 / 5 placed" viewModelPropertyId="4:6"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:7"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:8"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:9"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:10"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="4:11"/>
+            <ViewModelInstanceString propertyValue="NEXT LEVEL" viewModelPropertyId="4:12"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:13"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:14"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:15"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:16"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:17"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:18"/>
+            <ViewModelInstanceNumber propertyValue="3" viewModelPropertyId="4:19"/>
+            <ViewModelInstanceString propertyValue="3" viewModelPropertyId="4:20"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:22"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:23"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:24"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:25"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:26"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:27"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:28"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:29"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:30"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:31"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:32"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:33"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:34"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:35"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:36"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:37"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:38"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:40"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:41"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:42"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:43"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:44"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:45"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:46"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:47"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:48"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:49"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:50"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:51"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:52"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:53"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:54"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:55"/>
+            <ViewModelInstanceString propertyValue="0,0,0,0,0,0,0,0,0,0,0,0" viewModelPropertyId="4:56"/>
+            <ViewModelInstanceString propertyValue="0 / 36" viewModelPropertyId="4:57"/>
+            <ViewModelInstanceString propertyValue="PLAY" viewModelPropertyId="4:58"/>
+            <ViewModelInstanceString propertyValue="Level 1 · Morning Light" viewModelPropertyId="4:59"/>
+            <ViewModelInstanceString propertyValue="RESET PROGRESS" viewModelPropertyId="4:60"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:61"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:62"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:63"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:64"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:65"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:66"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:67"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:68"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:69"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:70"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:71"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:72"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:73"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:74"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:75"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:76"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:77"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="4:78"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>
