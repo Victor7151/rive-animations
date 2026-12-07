@@ -11,6 +11,7 @@ const EnergyShieldPage = lazy(() => import('./pages/EnergyShieldPage.jsx'));
 const HeroSelectPage = lazy(() => import('./pages/HeroSelectPage.jsx'));
 const LanternfallPage = lazy(() => import('./pages/LanternfallPage.jsx'));
 const CovePiecesPage = lazy(() => import('./pages/CovePiecesPage.jsx'));
+const ArmoryPage = lazy(() => import('./pages/ArmoryPage.jsx'));
 
 /*
  * Tiny dependency-free router.
@@ -24,6 +25,7 @@ const CovePiecesPage = lazy(() => import('./pages/CovePiecesPage.jsx'));
  * "/hero-select"   -> Hero Select (Mixamo hero in Rive, skins, magic VFX, Unity-ready)
  * "/lanternfall"   -> Lanternfall (game menu system over a live 3D lighthouse scene)
  * "/cove-pieces"   -> Cove Pieces (picture-block puzzle game; keeps its save in localStorage)
+ * "/armory"        -> Armory (weapon inspect and loadout screen around a Blender rifle)
  */
 const PAGES = {
   'desk-lamp': {
@@ -76,6 +78,11 @@ const PAGES = {
     title: 'Cove Pieces — A Picture Puzzle Game in Rive',
     Component: CovePiecesPage,
   },
+  armory: {
+    path: '/armory',
+    title: 'Armory — A Weapon Inspect & Loadout Screen in Rive',
+    Component: ArmoryPage,
+  },
 };
 
 function pageFromPath(pathname) {
@@ -89,6 +96,7 @@ function pageFromPath(pathname) {
   if (clean === '/hero-select') return 'hero-select';
   if (clean === '/lanternfall') return 'lanternfall';
   if (clean === '/cove-pieces') return 'cove-pieces';
+  if (clean === '/armory') return 'armory';
   return 'desk-lamp';
 }
 

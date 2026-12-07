@@ -11,7 +11,8 @@
     "shield:publish": "rive energy-shield --publish && node -e \"require('fs').copyFileSync('energy-shield/build/energy-shield.riv','public/energy-shield.riv')\"",
     "hero:publish": "rive hero-select --publish && node -e \"require('fs').copyFileSync('hero-select/build/hero-select.riv','public/hero-select.riv')\"",
     "lanternfall:publish": "rive lanternfall --publish && node -e \"require('fs').copyFileSync('lanternfall/build/lanternfall.riv','public/lanternfall.riv')\"",
-    "cove:publish": "rive cove-pieces --publish && node -e \"require('fs').copyFileSync('cove-pieces/build/cove-pieces.riv','public/cove-pieces.riv')\""
+    "cove:publish": "rive cove-pieces --publish && node -e \"require('fs').copyFileSync('cove-pieces/build/cove-pieces.riv','public/cove-pieces.riv')\"",
+    "armory:publish": "rive armory --publish && node -e \"require('fs').copyFileSync('armory/build/armory.riv','public/armory.riv')\""
   },
   "dependencies": {
     "@rive-app/canvas": "^2.48.0",
