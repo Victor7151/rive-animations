@@ -137,6 +137,21 @@ export default function ShowcaseNav({ currentPage, onNavigate }) {
         </svg>
       ),
     },
+    {
+      id: 'armory',
+      path: '/armory',
+      title: 'Armory',
+      badge: 'Loadout',
+      icon: (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="7" />
+          <path d="M12 2v5" />
+          <path d="M12 17v5" />
+          <path d="M2 12h5" />
+          <path d="M17 12h5" />
+        </svg>
+      ),
+    },
   ];
 
   return (
