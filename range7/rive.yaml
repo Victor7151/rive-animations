@@ -3,3 +3,6 @@ logs:
   file: build/rive.log
   problems: build/problems.log
 scripting: wasm
+pages:
+  workspaceId: 1288833
+  name: "range7"

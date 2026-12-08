@@ -1770,9 +1770,26 @@ function drawCrosshair(self: Range, renderer: Renderer): void {
             ..color = <u32>(col)));
     }
 }
+// The UI is a 1920x1080 frame scaled to fit the window ("contain") and
+// centred; the 3D view behind it fills the window. Writes uiS/uiX/uiY, which
+// the UI node binds its scale and position to.
+function fitUi(self: Range): void {
+    let w: f64 = Math.max(self.width, 1);
+    let h: f64 = Math.max(self.height, 1);
+    let k: f64 = Math.min(w / 1920, h / 1080);
+    self.uiS = k;
+    self.uiX = (w - 1920 * k) / 2;
+    self.uiY = (h - 1080 * k) / 2;
+    setNum(self, "uiS", k);
+    setNum(self, "uiX", self.uiX);
+    setNum(self, "uiY", self.uiY);
+}
+
+// HUD buttons, tested in the 1920x1080 UI frame.
 function onButton(self: Range, pos: Vector): bool {
-    let u: f64 = pos.x / Math.max(self.width, 1);
-    let v: f64 = pos.y / Math.max(self.height, 1);
+    let k: f64 = Math.max(self.uiS, 0.0001);
+    let u: f64 = (pos.x - self.uiX) / k / 1920;
+    let v: f64 = (pos.y - self.uiY) / k / 1080;
     return ((u > 0.77 && v > 0.84)) || ((u > 0.88 && v < 0.11));
 }
 
@@ -1831,6 +1848,9 @@ export class Range extends Layout {
     fov: f64 = HIP_FOV;
     pointer: Box_Vector? = null;
     aimScreen: Vector = Vector.xy(960, 480);
+    uiS: f64 = 1;
+    uiX: f64 = 0;
+    uiY: f64 = 0;
     holes: Array<Array<f64>> = new Array<Array<f64>>();
     holeNext: f64 = 1;
     tracers: Array<Tracer> = new Array<Tracer>();
@@ -1936,6 +1956,7 @@ export class Range extends Layout {
     override advance(seconds: f64): bool {
         let dt: f64 = Math.min(seconds, 0.1);
         this.time += dt;
+        fitUi(this);
         if (this.loadStep < 3) {
             this.loadStep += 1;
             let ok: bool = true;

@@ -34,6 +34,15 @@
              Each screen fades on its alpha and parks off-screen when hidden,
              so its buttons can't be clicked. -->
 
+        <!-- All five screens live in one 1920x1080 frame. The script scales and
+             centres it to fit the window (contain), while the 3D view behind
+             fills the whole window. -->
+        <Node name="UI">
+        <DataBindContext sourcePathIds="4:1-4:38" propertyKey="13"/>
+        <DataBindContext sourcePathIds="4:1-4:39" propertyKey="14"/>
+        <DataBindContext sourcePathIds="4:1-4:37" propertyKey="16"/>
+        <DataBindContext sourcePathIds="4:1-4:37" propertyKey="17"/>
+
         <!-- ========================= COUNTDOWN ========================= -->
         <Node name="Countdown">
             <DataBindContext sourcePathIds="4:1-4:15" propertyKey="18"/>
@@ -890,6 +899,8 @@
             </Shape>
         </Node>
 
+        </Node>
+
         <!-- The GPU range, full-bleed behind everything; it takes the keyboard -->
         <LayoutComponent clip="true" width="1920" height="1080" styleId="0:11" name="Root" id="0:10">
             <LayoutComponentStyle layoutTypeValue="stack" layoutWidthScaleType="fill" layoutHeightScaleType="fill"
@@ -1124,6 +1135,10 @@
         <ViewModelPropertyNumber name="lock4" id="4:34"/>
         <ViewModelPropertyNumber name="lock5" id="4:35"/>
         <ViewModelPropertyNumber name="lock6" id="4:36"/>
+        <!-- UI frame fit: scale and offset of the 1920x1080 UI in the window -->
+        <ViewModelPropertyNumber name="uiS" id="4:37"/>
+        <ViewModelPropertyNumber name="uiX" id="4:38"/>
+        <ViewModelPropertyNumber name="uiY" id="4:39"/>
         <!-- texts -->
         <ViewModelPropertyString name="progress" id="4:40"/>
         <ViewModelPropertyString name="drillTitle" id="4:41"/>
@@ -1186,6 +1201,9 @@
             <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:34"/>
             <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:35"/>
             <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:36"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="4:37"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:38"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="4:39"/>
             <ViewModelInstanceString propertyValue="0,0,0,0,0,0" viewModelPropertyId="4:40"/>
             <ViewModelInstanceString propertyValue="FUNDAMENTALS" viewModelPropertyId="4:41"/>
             <ViewModelInstanceString propertyValue="DRILL 01" viewModelPropertyId="4:42"/>
