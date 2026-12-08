@@ -12,6 +12,7 @@ const HeroSelectPage = lazy(() => import('./pages/HeroSelectPage.jsx'));
 const LanternfallPage = lazy(() => import('./pages/LanternfallPage.jsx'));
 const CovePiecesPage = lazy(() => import('./pages/CovePiecesPage.jsx'));
 const ArmoryPage = lazy(() => import('./pages/ArmoryPage.jsx'));
+const Range7Page = lazy(() => import('./pages/Range7Page.jsx'));
 
 /*
  * Tiny dependency-free router.
@@ -26,6 +27,7 @@ const ArmoryPage = lazy(() => import('./pages/ArmoryPage.jsx'));
  * "/lanternfall"   -> Lanternfall (game menu system over a live 3D lighthouse scene)
  * "/cove-pieces"   -> Cove Pieces (picture-block puzzle game; keeps its save in localStorage)
  * "/armory"        -> Armory (weapon inspect and loadout screen around a Blender rifle)
+ * "/range7"        -> Range 7 (over-the-shoulder shooting range trainer; keeps its save in localStorage)
  */
 const PAGES = {
   'desk-lamp': {
@@ -83,6 +85,11 @@ const PAGES = {
     title: 'Armory — A Weapon Inspect & Loadout Screen in Rive',
     Component: ArmoryPage,
   },
+  range7: {
+    path: '/range7',
+    title: 'Range 7 — A 3D Shooting Range Trainer in Rive',
+    Component: Range7Page,
+  },
 };
 
 function pageFromPath(pathname) {
@@ -97,6 +104,7 @@ function pageFromPath(pathname) {
   if (clean === '/lanternfall') return 'lanternfall';
   if (clean === '/cove-pieces') return 'cove-pieces';
   if (clean === '/armory') return 'armory';
+  if (clean === '/range7') return 'range7';
   return 'desk-lamp';
 }
 
