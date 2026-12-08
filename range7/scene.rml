@@ -1,7 +1,10 @@
 <Rive version="1" kind="fragment">
     <ScriptAsset file="gltf.luau" isModule="true" name="gltf" id="0:93"/>
+    <ScriptAsset file="gltf.as" name="gltf"/>
     <ScriptAsset file="anim.luau" isModule="true" name="anim" id="0:95"/>
+    <ScriptAsset file="anim.as" name="anim"/>
     <ScriptAsset file="range.luau" name="range" id="0:91"/>
+    <ScriptAsset file="range.as" name="range"/>
     <BlobAsset file="models/range.glb" name="range" id="0:96"/>
     <BlobAsset file="models/soldier.glb" name="soldier" id="0:97"/>
     <AudioAsset file="sfx/shot.wav" name="shot" id="0:100"/>
