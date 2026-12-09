@@ -105,6 +105,9 @@ export default function DesertRangerPage() {
         position: 'fixed',
         inset: 0,
         background: '#F6F0E6',
+        // keep the scene clear of the floating showcase nav at the bottom
+        paddingBottom: 'calc(80px + env(safe-area-inset-bottom))',
+        boxSizing: 'border-box',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

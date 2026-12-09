@@ -5,6 +5,7 @@ const DeskLampPage = lazy(() => import('./pages/DeskLampPage.jsx'));
 const WardrobePage = lazy(() => import('./pages/WardrobePage.jsx'));
 const HeadphonePage = lazy(() => import('./pages/HeadphonePage.jsx'));
 const DesertRangerPage = lazy(() => import('./pages/DesertRangerPage.jsx'));
+const BackpackPage = lazy(() => import('./pages/BackpackPage.jsx'));
 const RacingHudPage = lazy(() => import('./pages/RacingHudPage.jsx'));
 const LootChestPage = lazy(() => import('./pages/LootChestPage.jsx'));
 const EnergyShieldPage = lazy(() => import('./pages/EnergyShieldPage.jsx'));
@@ -20,6 +21,7 @@ const Range7Page = lazy(() => import('./pages/Range7Page.jsx'));
  * "/wardrobe"  -> Interactive oak wardrobe pitch
  * "/headphone" -> Aura Pro X (Interactive 3D Headphone Showcase)
  * "/desert-ranger" -> Desert Ranger (the run-and-gun game; keeps its save in localStorage)
+ * "/backpack" -> Ranger Pack (drag the zip to unzip a backpack)
  * "/racing-hud"    -> Apex Racing HUD (AAA Game Telemetry & Unity HUD)
  * "/loot-chest"    -> Loot Chest & Card Reveal
  * "/energy-shield" -> Energy Shield (Blender .glb in a GPU Canvas, WGSL shader)
@@ -49,6 +51,11 @@ const PAGES = {
     path: '/desert-ranger',
     title: 'Desert Ranger — A Rive Run-and-Gun',
     Component: DesertRangerPage,
+  },
+  backpack: {
+    path: '/backpack',
+    title: 'Ranger Pack — An Interactive Rive Zipper',
+    Component: BackpackPage,
   },
   'racing-hud': {
     path: '/racing-hud',
@@ -97,6 +104,7 @@ function pageFromPath(pathname) {
   if (clean === '/wardrobe') return 'wardrobe';
   if (clean === '/headphone') return 'headphone';
   if (clean === '/desert-ranger') return 'desert-ranger';
+  if (clean === '/backpack') return 'backpack';
   if (clean === '/racing-hud') return 'racing-hud';
   if (clean === '/loot-chest') return 'loot-chest';
   if (clean === '/energy-shield') return 'energy-shield';

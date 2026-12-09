@@ -54,6 +54,19 @@ export default function ShowcaseNav({ currentPage, onNavigate }) {
       ),
     },
     {
+      id: 'backpack',
+      path: '/backpack',
+      title: 'Ranger Pack',
+      badge: 'Zipper',
+      icon: (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" />
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+          <path d="M8 21v-5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5" />
+        </svg>
+      ),
+    },
+    {
       id: 'racing-hud',
       path: '/racing-hud',
       title: 'Racing HUD',

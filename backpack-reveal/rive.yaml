@@ -1,0 +1,8 @@
+name: backpack-reveal
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+scripting: wasm
+main: Pack
+exclude:
+  - tools

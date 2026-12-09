@@ -1,0 +1,385 @@
+<Rive version="1" kind="fragment">
+    <!-- Ranger Pack: drag the zip pull to unzip the pack and the gear springs out.
+         The pack, zip, lid, gear motion, title and hover cards are drawn by
+         game/backpack.as; the six pieces of gear are the small artboards
+         below, drawn by the script. -->
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:40" viewModelInstanceId="0:46" styleId="0:5" width="1920" height="1080" name="Pack" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <Fill name="Background">
+            <RadialGradient startX="960" startY="470" endX="1900" endY="470" name="Sand">
+                <GradientStop colorValue="FFFDF8EF" position="0" name="Centre"/>
+                <GradientStop colorValue="FFEADBC2" position="1" name="Edge"/>
+            </RadialGradient>
+        </Fill>
+
+        <!-- Starts the audio device outside the script: the device's first
+             start is slow, and a script call that slow is stopped. -->
+        <AudioEvent assetId="0:95" name="Warm Audio" id="0:15"/>
+
+        <!-- One box filling the artboard at any size. The script inside draws
+             the whole scene on a 1920 x 1080 stage and scales it to fit. -->
+        <LayoutComponent width="1920" height="1080" styleId="0:11" name="Root" id="0:9">
+            <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                widthUnitsValue="auto" heightUnitsValue="auto" name="Root Style" id="0:11"/>
+            <ScriptedLayout scriptAssetId="0:80" name="Backpack" id="0:10">
+                <ScriptInputArtboard artboardId="0:100" name="compass"/>
+                <ScriptInputArtboard artboardId="0:200" name="canteen"/>
+                <ScriptInputArtboard artboardId="0:300" name="map"/>
+                <ScriptInputArtboard artboardId="0:400" name="flashlight"/>
+                <ScriptInputArtboard artboardId="0:500" name="binoculars"/>
+                <ScriptInputArtboard artboardId="0:600" name="journal"/>
+            </ScriptedLayout>
+        </LayoutComponent>
+
+        <StateMachine name="Pack" id="0:7">
+            <StateMachineLayer name="Base" id="0:8">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:12"/>
+                </EntryState>
+                <AnimationState x="200" animationId="0:6" id="0:12"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation duration="60" name="Still" id="0:6">
+            <KeyedObject objectId="0:15">
+                <KeyedProperty property="trigger">
+                    <KeyFrameCallback frame="1"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <!-- ===== Gear: 200 x 200 each, drawn around the centre (100, 100) ===== -->
+
+    <Artboard x="2100" y="0" styleId="0:199" width="200" height="200" name="Compass" id="0:100">
+        <LayoutComponentStyle name="Artboard Style" id="0:199"/>
+        <Node x="100" y="108" name="Compass">
+            <Shape rotation="0.45" name="Needle">
+                <Shape name="Hub">
+                    <Ellipse width="12" height="12" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF3A2A1A" name="Color"/></Fill>
+                </Shape>
+                <PointsPath isClosed="true" isClockwise="true" name="North">
+                    <StraightVertex x="0" y="-38"/>
+                    <StraightVertex x="8" y="0"/>
+                    <StraightVertex x="-8" y="0"/>
+                </PointsPath>
+                <Fill name="Fill"><SolidColor colorValue="FFC8452F" name="Color"/></Fill>
+            </Shape>
+            <Shape rotation="0.45" name="Needle South">
+                <PointsPath isClosed="true" isClockwise="false" name="South">
+                    <StraightVertex x="0" y="38"/>
+                    <StraightVertex x="8" y="0"/>
+                    <StraightVertex x="-8" y="0"/>
+                </PointsPath>
+                <Fill name="Fill"><SolidColor colorValue="FF3D4A49" name="Color"/></Fill>
+            </Shape>
+            <Shape y="-40" name="Tick N">
+                <Rectangle width="5" height="12" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFC8452F" name="Color"/></Fill>
+            </Shape>
+            <Shape y="40" name="Tick S">
+                <Rectangle width="4" height="10" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF7A6A55" name="Color"/></Fill>
+            </Shape>
+            <Shape x="40" name="Tick E">
+                <Rectangle width="10" height="4" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF7A6A55" name="Color"/></Fill>
+            </Shape>
+            <Shape x="-40" name="Tick W">
+                <Rectangle width="10" height="4" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF7A6A55" name="Color"/></Fill>
+            </Shape>
+            <Shape name="Face">
+                <Ellipse width="98" height="98" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFF6E6" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FFE0CDA8" name="Color"/></Stroke>
+            </Shape>
+            <Shape name="Bezel">
+                <Ellipse width="128" height="128" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="-50" startY="-60" endX="50" endY="60" name="Brass">
+                        <GradientStop colorValue="FFFFE0A0" position="0" name="Light"/>
+                        <GradientStop colorValue="FFE4AC52" position="0.45" name="Mid"/>
+                        <GradientStop colorValue="FF9C6A26" position="1" name="Dark"/>
+                    </LinearGradient>
+                </Fill>
+                <Stroke thickness="4" name="Stroke"><SolidColor colorValue="FF6E4612" name="Color"/></Stroke>
+            </Shape>
+            <Shape y="-70" name="Stem">
+                <Rectangle width="18" height="14" cornerRadiusTL="4" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFC98F3A" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF6E4612" name="Color"/></Stroke>
+            </Shape>
+            <Shape y="-84" name="Ring">
+                <Ellipse width="24" height="24" name="Path"/>
+                <Stroke thickness="6" name="Stroke"><SolidColor colorValue="FFC98F3A" name="Color"/></Stroke>
+            </Shape>
+        </Node>
+    </Artboard>
+
+    <Artboard x="2360" y="0" styleId="0:299" width="200" height="200" name="Canteen" id="0:200">
+        <LayoutComponentStyle name="Artboard Style" id="0:299"/>
+        <Node x="100" y="100" name="Canteen">
+            <Shape x="-26" y="-4" name="Shine">
+                <Ellipse width="22" height="54" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="44FFFFFF" name="Color"/></Fill>
+            </Shape>
+            <Shape y="26" name="Label">
+                <Rectangle width="50" height="32" cornerRadiusTL="6" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFE8D7B0" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF8A6A45" name="Color"/></Stroke>
+            </Shape>
+            <Shape y="22" name="Body">
+                <Ellipse width="128" height="132" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="-64" startY="0" endX="64" endY="0" name="Canvas">
+                        <GradientStop colorValue="FF8E9C5C" position="0" name="Light"/>
+                        <GradientStop colorValue="FF667340" position="1" name="Dark"/>
+                    </LinearGradient>
+                </Fill>
+                <Stroke thickness="4" name="Stroke"><SolidColor colorValue="FF434E25" name="Color"/></Stroke>
+            </Shape>
+            <Shape y="-50" name="Neck">
+                <Rectangle width="26" height="20" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFB8BDBD" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF6E7474" name="Color"/></Stroke>
+            </Shape>
+            <Shape y="-66" name="Cap">
+                <Rectangle width="38" height="18" cornerRadiusTL="5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF3A3A3A" name="Color"/></Fill>
+            </Shape>
+            <Shape y="12" rotation="0.75" name="Strap">
+                <Rectangle width="12" height="196" cornerRadiusTL="5" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFC08A4E" name="Color"/></Fill>
+                <Stroke thickness="2" name="Stroke"><SolidColor colorValue="FF8A5A2B" name="Color"/></Stroke>
+            </Shape>
+        </Node>
+    </Artboard>
+
+    <Artboard x="2620" y="0" styleId="0:399" width="200" height="200" name="Map" id="0:300">
+        <LayoutComponentStyle name="Artboard Style" id="0:399"/>
+        <Node x="100" y="100" rotation="-0.05" name="Map">
+            <Shape x="46" y="-28" rotation="0.785" name="X A">
+                <Rectangle width="5" height="22" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFC8452F" name="Color"/></Fill>
+            </Shape>
+            <Shape x="46" y="-28" rotation="-0.785" name="X B">
+                <Rectangle width="5" height="22" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFC8452F" name="Color"/></Fill>
+            </Shape>
+            <Shape name="Route">
+                <PointsPath isClosed="false" name="Path">
+                    <StraightVertex x="-58" y="34"/>
+                    <StraightVertex x="-34" y="10" radius="20"/>
+                    <StraightVertex x="-6" y="22" radius="20"/>
+                    <StraightVertex x="18" y="-6" radius="20"/>
+                    <StraightVertex x="38" y="-20"/>
+                </PointsPath>
+                <Stroke thickness="4" cap="round" name="Stroke"><SolidColor colorValue="FFC8452F" name="Color"/></Stroke>
+            </Shape>
+            <Shape x="-34" y="-28" name="Oasis">
+                <Ellipse width="22" height="14" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF4A9A91" name="Color"/></Fill>
+            </Shape>
+            <Shape x="52" name="Panel Right">
+                <Rectangle width="52" height="124" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFF3E0B6" name="Color"/></Fill>
+                <Stroke thickness="2" name="Stroke"><SolidColor colorValue="FFB99A62" name="Color"/></Stroke>
+            </Shape>
+            <Shape name="Panel Middle">
+                <Rectangle width="52" height="124" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFE2C995" name="Color"/></Fill>
+                <Stroke thickness="2" name="Stroke"><SolidColor colorValue="FFB99A62" name="Color"/></Stroke>
+            </Shape>
+            <Shape x="-52" name="Panel Left">
+                <Rectangle width="52" height="124" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFF3E0B6" name="Color"/></Fill>
+                <Stroke thickness="2" name="Stroke"><SolidColor colorValue="FFB99A62" name="Color"/></Stroke>
+            </Shape>
+        </Node>
+    </Artboard>
+
+    <Artboard x="2880" y="0" styleId="0:499" width="200" height="200" name="Flashlight" id="0:400">
+        <LayoutComponentStyle name="Artboard Style" id="0:499"/>
+        <Node x="100" y="100" name="Flashlight">
+            <Shape y="-6" name="Button">
+                <Rectangle width="14" height="16" cornerRadiusTL="4" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFD9672F" name="Color"/></Fill>
+            </Shape>
+            <Shape y="24" name="Grip 1">
+                <Rectangle width="40" height="4" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF566664" name="Color"/></Fill>
+            </Shape>
+            <Shape y="36" name="Grip 2">
+                <Rectangle width="40" height="4" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF566664" name="Color"/></Fill>
+            </Shape>
+            <Shape y="48" name="Grip 3">
+                <Rectangle width="40" height="4" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF566664" name="Color"/></Fill>
+            </Shape>
+            <Shape y="68" name="End Cap">
+                <Rectangle width="46" height="12" cornerRadiusTL="4" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFE4AC52" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF9C6A26" name="Color"/></Stroke>
+            </Shape>
+            <Shape y="16" name="Body">
+                <Rectangle width="40" height="100" cornerRadiusTL="8" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF2F3B3A" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF1B2322" name="Color"/></Stroke>
+            </Shape>
+            <Shape y="-64" name="Lens">
+                <Ellipse width="58" height="14" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFFFF4C2" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF9C6A26" name="Color"/></Stroke>
+            </Shape>
+            <Shape name="Head">
+                <PointsPath isClosed="true" isClockwise="true" name="Path">
+                    <StraightVertex x="-30" y="-64"/>
+                    <StraightVertex x="30" y="-64"/>
+                    <StraightVertex x="20" y="-32"/>
+                    <StraightVertex x="-20" y="-32"/>
+                </PointsPath>
+                <Fill name="Fill"><SolidColor colorValue="FFE4AC52" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF9C6A26" name="Color"/></Stroke>
+            </Shape>
+            <Shape y="-90" name="Beam">
+                <PointsPath isClosed="true" isClockwise="false" name="Path">
+                    <StraightVertex x="-26" y="22"/>
+                    <StraightVertex x="-60" y="-12"/>
+                    <StraightVertex x="60" y="-12"/>
+                    <StraightVertex x="26" y="22"/>
+                </PointsPath>
+                <Fill name="Fill"><SolidColor colorValue="44FFE9A8" name="Color"/></Fill>
+            </Shape>
+        </Node>
+    </Artboard>
+
+    <Artboard x="3140" y="0" styleId="0:599" width="200" height="200" name="Binoculars" id="0:500">
+        <LayoutComponentStyle name="Artboard Style" id="0:599"/>
+        <Node x="100" y="104" name="Binoculars">
+            <Shape x="-38" y="44" name="Glint Left">
+                <Ellipse width="12" height="6" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="CCFFFFFF" name="Color"/></Fill>
+            </Shape>
+            <Shape x="22" y="44" name="Glint Right">
+                <Ellipse width="12" height="6" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="CCFFFFFF" name="Color"/></Fill>
+            </Shape>
+            <Shape x="-30" y="48" name="Lens Left">
+                <Ellipse width="48" height="22" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF4FA3B5" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF1B2322" name="Color"/></Stroke>
+            </Shape>
+            <Shape x="30" y="48" name="Lens Right">
+                <Ellipse width="48" height="22" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF4FA3B5" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF1B2322" name="Color"/></Stroke>
+            </Shape>
+            <Shape y="-40" name="Focus Wheel">
+                <Rectangle width="20" height="12" cornerRadiusTL="4" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF9C6A26" name="Color"/></Fill>
+            </Shape>
+            <Shape y="-14" name="Bridge">
+                <Rectangle width="28" height="44" cornerRadiusTL="6" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFE4AC52" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF9C6A26" name="Color"/></Stroke>
+            </Shape>
+            <Shape x="-30" name="Barrel Left">
+                <Rectangle width="50" height="104" cornerRadiusTL="14" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF2F4B48" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF1B2322" name="Color"/></Stroke>
+            </Shape>
+            <Shape x="30" name="Barrel Right">
+                <Rectangle width="50" height="104" cornerRadiusTL="14" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF2F4B48" name="Color"/></Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF1B2322" name="Color"/></Stroke>
+            </Shape>
+            <Shape x="-30" y="-58" name="Eyecup Left">
+                <Rectangle width="34" height="18" cornerRadiusTL="6" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF1B2322" name="Color"/></Fill>
+            </Shape>
+            <Shape x="30" y="-58" name="Eyecup Right">
+                <Rectangle width="34" height="18" cornerRadiusTL="6" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF1B2322" name="Color"/></Fill>
+            </Shape>
+        </Node>
+    </Artboard>
+
+    <Artboard x="3400" y="0" styleId="0:699" width="200" height="200" name="Journal" id="0:600">
+        <LayoutComponentStyle name="Artboard Style" id="0:699"/>
+        <Node x="100" y="100" rotation="-0.08" name="Journal">
+            <Shape x="44" y="-30" rotation="0.35" name="Pencil">
+                <Rectangle width="10" height="96" cornerRadiusTL="2" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFE4AC52" name="Color"/></Fill>
+                <Stroke thickness="2" name="Stroke"><SolidColor colorValue="FF9C6A26" name="Color"/></Stroke>
+            </Shape>
+            <Shape x="46" name="Strap">
+                <Rectangle width="16" height="128" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FF5A3A1C" name="Color"/></Fill>
+            </Shape>
+            <Shape x="-6" y="-8" name="Emboss">
+                <Ellipse width="40" height="40" name="Path"/>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FFB07A45" name="Color"/></Stroke>
+            </Shape>
+            <Shape x="4" name="Cover">
+                <Rectangle width="104" height="138" cornerRadiusTL="10" name="Path"/>
+                <Fill name="Fill">
+                    <LinearGradient startX="-52" startY="-69" endX="52" endY="69" name="Leather">
+                        <GradientStop colorValue="FF9A6234" position="0" name="Light"/>
+                        <GradientStop colorValue="FF6B3F1D" position="1" name="Dark"/>
+                    </LinearGradient>
+                </Fill>
+                <Stroke thickness="3" name="Stroke"><SolidColor colorValue="FF4A2A12" name="Color"/></Stroke>
+            </Shape>
+            <Shape x="10" y="4" name="Pages">
+                <Rectangle width="104" height="136" cornerRadiusTL="8" name="Path"/>
+                <Fill name="Fill"><SolidColor colorValue="FFF3E6CA" name="Color"/></Fill>
+                <Stroke thickness="2" name="Stroke"><SolidColor colorValue="FFC9B58E" name="Color"/></Stroke>
+            </Shape>
+        </Node>
+    </Artboard>
+
+    <ViewModel defaultInstanceId="0:46" name="Pack" id="0:40">
+        <ViewModelPropertyNumber name="progress" id="0:41"/>
+        <ViewModelPropertyBoolean name="isOpen" id="0:42"/>
+        <ViewModelPropertyNumber name="itemsOut" id="0:43"/>
+        <ViewModelPropertyString name="caption" id="0:44"/>
+        <ViewModelPropertyBoolean name="sound" id="0:45"/>
+        <ViewModelPropertyString name="hovered" id="0:47"/>
+        <ViewModelInstance exports="true" name="Default" id="0:46">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:41"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:42"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:43"/>
+            <ViewModelInstanceString propertyValue="DRAG THE ZIP TO OPEN" viewModelPropertyId="0:44"/>
+            <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:45"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:47"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <ScriptAsset file="game/backpack.as" name="backpack" id="0:80"/>
+    <FontAsset file="fonts/Montserrat.ttf" name="Montserrat" id="0:32"/>
+    <AudioAsset file="audio/tick_a.wav" name="tick_a" id="0:90"/>
+    <AudioAsset file="audio/tick_b.wav" name="tick_b" id="0:91"/>
+    <AudioAsset file="audio/pop.wav" name="pop" id="0:92"/>
+    <AudioAsset file="audio/snap.wav" name="snap" id="0:93"/>
+    <AudioAsset file="audio/open.wav" name="open" id="0:94"/>
+    <AudioAsset file="audio/silence.wav" name="silence" id="0:95"/>
+    <AudioAsset file="audio/zip_loop.wav" name="zip_loop" id="0:96"/>
+    <AudioAsset file="audio/whoosh.wav" name="whoosh" id="0:97"/>
+    <AudioAsset file="audio/flick.wav" name="flick" id="0:98"/>
+    <AudioAsset file="audio/thud.wav" name="thud" id="0:99"/>
+    <AudioAsset file="audio/closed.wav" name="closed" id="0:120"/>
+    <ImageAsset file="images/pack_frame.webp" name="pack_frame" id="0:110"/>
+    <ImageAsset file="images/pack_panel.webp" name="pack_panel" id="0:111"/>
+    <ImageAsset file="images/gear_compass.webp" name="gear_compass" id="0:112"/>
+    <ImageAsset file="images/gear_canteen.webp" name="gear_canteen" id="0:113"/>
+    <ImageAsset file="images/gear_map.webp" name="gear_map" id="0:114"/>
+    <ImageAsset file="images/gear_flashlight.webp" name="gear_flashlight" id="0:115"/>
+    <ImageAsset file="images/gear_binoculars.webp" name="gear_binoculars" id="0:116"/>
+    <ImageAsset file="images/gear_journal.webp" name="gear_journal" id="0:117"/>
+</Rive>
