@@ -1,0 +1,45 @@
+<Rive version="1" kind="fragment">
+    <!-- Every furniture artboard binds to Item: one base color per part, and
+         the rotation (0..3 quarter turns) its state machine shows. -->
+    <ViewModel defaultInstanceId="1:110" name="Item" id="1:100">
+        <ViewModelPropertyColor name="body" id="1:101"/>
+        <ViewModelPropertyColor name="accent" id="1:102"/>
+        <ViewModelPropertyColor name="detail" id="1:103"/>
+        <ViewModelPropertyColor name="glow" id="1:104"/>
+        <ViewModelPropertyNumber name="rot" id="1:105"/>
+        <ViewModelInstance exports="true" name="Default" id="1:110">
+            <ViewModelInstanceColor propertyValue="FF2F8F8A" viewModelPropertyId="1:101"/>
+            <ViewModelInstanceColor propertyValue="FFF4EEE4" viewModelPropertyId="1:102"/>
+            <ViewModelInstanceColor propertyValue="FF8A5A3C" viewModelPropertyId="1:103"/>
+            <ViewModelInstanceColor propertyValue="FFFFE6A3" viewModelPropertyId="1:104"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:105"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <!-- The three-tone rule: light faces and dark faces are the part's base
+         color moved in HSL lightness (game/tones.luau). Mid faces bind the
+         base color with no converter. -->
+    <ScriptedDataConverter scriptAssetId="1:201" name="ToneLight" id="1:120">
+        <ScriptInputNumber propertyValue="0.12" name="shift"/>
+    </ScriptedDataConverter>
+    <ScriptedDataConverter scriptAssetId="1:201" name="ToneDark" id="1:121">
+        <ScriptInputNumber propertyValue="-0.13" name="shift"/>
+    </ScriptedDataConverter>
+    <!-- the room shell's extra shades: the left wall and floor planks a touch
+         under the base, the slab's shadowed side well under it -->
+    <ScriptedDataConverter scriptAssetId="1:201" name="ToneSoft" id="1:122">
+        <ScriptInputNumber propertyValue="-0.06" name="shift"/>
+    </ScriptedDataConverter>
+    <ScriptedDataConverter scriptAssetId="1:201" name="ToneDeep" id="1:123">
+        <ScriptInputNumber propertyValue="-0.22" name="shift"/>
+    </ScriptedDataConverter>
+
+    <!-- modules first: require() only finds a module declared above it -->
+    <ScriptAsset file="game/tones.luau" isModule="true" folderPath="game" name="tones" id="1:200"/>
+    <ScriptAsset file="game/grid.luau" isModule="true" folderPath="game" name="grid" id="1:202"/>
+    <ScriptAsset file="game/tone.luau" name="tone" id="1:201"/>
+    <ScriptAsset file="game/design.luau" isModule="true" folderPath="game" name="design" id="1:204"/>
+    <ScriptAsset file="game/layers.luau" isModule="true" folderPath="game" name="layers" id="1:206"/>
+    <ScriptAsset file="game/grid_test.luau" name="grid_test" id="1:203"/>
+    <ScriptAsset file="game/design_test.luau" name="design_test" id="1:205"/>
+</Rive>

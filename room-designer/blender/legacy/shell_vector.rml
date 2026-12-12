@@ -1,0 +1,318 @@
+<Rive version="1" kind="fragment">
+    <!-- The room: a 6 x 6 floor slab and two back walls, in the same
+         isometric projection as the furniture (100 px per tile). The stage
+         origin, floor corner (0, 0, 0), sits at (30, 500) in this artboard.
+         Colors bind to the Shell view model through the tone converters, so
+         the walls and floor follow the same three-tone rule as the items. -->
+    <Artboard x="2100" y="400" width="900" height="760" viewModelId="2:100" viewModelInstanceId="2:110"
+              defaultStateMachineId="2:30" styleId="2:1" name="RoomShell" id="2:2">
+        <LayoutComponentStyle name="RoomShell Style" id="2:1"/>
+        <Node x="30" y="500" name="Stage" id="2:3">
+            <!-- earlier siblings draw on top: the pattern first, the walls last -->
+
+            <!-- the floor's pattern: plain, wood planks or tiles -->
+            <Solo activeComponentId="2:11" name="Pattern" id="2:10">
+                <Node name="Plain" id="2:11"/>
+                <Shape name="Planks" id="2:12">
+                    <PointsPath isClosed="true" name="P1">
+                        <StraightVertex x="35.4" y="-17.7"/>
+                        <StraightVertex x="459.6" y="194.5"/>
+                        <StraightVertex x="495" y="176.8"/>
+                        <StraightVertex x="70.7" y="-35.4"/>
+                    </PointsPath>
+                    <PointsPath isClosed="true" name="P2">
+                        <StraightVertex x="106.1" y="-53"/>
+                        <StraightVertex x="530.3" y="159.1"/>
+                        <StraightVertex x="565.7" y="141.4"/>
+                        <StraightVertex x="141.4" y="-70.7"/>
+                    </PointsPath>
+                    <PointsPath isClosed="true" name="P3">
+                        <StraightVertex x="176.8" y="-88.4"/>
+                        <StraightVertex x="601" y="123.7"/>
+                        <StraightVertex x="636.4" y="106.1"/>
+                        <StraightVertex x="212.1" y="-106.1"/>
+                    </PointsPath>
+                    <PointsPath isClosed="true" name="P4">
+                        <StraightVertex x="247.5" y="-123.7"/>
+                        <StraightVertex x="671.8" y="88.4"/>
+                        <StraightVertex x="707.1" y="70.7"/>
+                        <StraightVertex x="282.8" y="-141.4"/>
+                    </PointsPath>
+                    <PointsPath isClosed="true" name="P5">
+                        <StraightVertex x="318.2" y="-159.1"/>
+                        <StraightVertex x="742.5" y="53"/>
+                        <StraightVertex x="777.8" y="35.4"/>
+                        <StraightVertex x="353.6" y="-176.8"/>
+                    </PointsPath>
+                    <PointsPath isClosed="true" name="P6">
+                        <StraightVertex x="388.9" y="-194.5"/>
+                        <StraightVertex x="813.2" y="17.7"/>
+                        <StraightVertex x="848.5" y="0"/>
+                        <StraightVertex x="424.3" y="-212.1"/>
+                    </PointsPath>
+                    <Fill name="Fill">
+                        <SolidColor colorValue="FFBF9062" name="Color">
+                            <DataBindContext sourcePathIds="2:100-2:102" propertyKey="37" converterId="1:122"/>
+                        </SolidColor>
+                    </Fill>
+                </Shape>
+                <Shape name="Tiles" id="2:13">
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="70.7" y="35.4"/><StraightVertex x="141.4" y="70.7"/><StraightVertex x="212.1" y="35.4"/><StraightVertex x="141.4" y="0"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="212.1" y="106.1"/><StraightVertex x="282.8" y="141.4"/><StraightVertex x="353.6" y="106.1"/><StraightVertex x="282.8" y="70.7"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="353.6" y="176.8"/><StraightVertex x="424.3" y="212.1"/><StraightVertex x="495" y="176.8"/><StraightVertex x="424.3" y="141.4"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="70.7" y="-35.4"/><StraightVertex x="141.4" y="0"/><StraightVertex x="212.1" y="-35.4"/><StraightVertex x="141.4" y="-70.7"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="212.1" y="35.4"/><StraightVertex x="282.8" y="70.7"/><StraightVertex x="353.6" y="35.4"/><StraightVertex x="282.8" y="0"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="353.6" y="106.1"/><StraightVertex x="424.3" y="141.4"/><StraightVertex x="495" y="106.1"/><StraightVertex x="424.3" y="70.7"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="212.1" y="-35.4"/><StraightVertex x="282.8" y="0"/><StraightVertex x="353.6" y="-35.4"/><StraightVertex x="282.8" y="-70.7"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="353.6" y="35.4"/><StraightVertex x="424.3" y="70.7"/><StraightVertex x="495" y="35.4"/><StraightVertex x="424.3" y="0"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="495" y="106.1"/><StraightVertex x="565.7" y="141.4"/><StraightVertex x="636.4" y="106.1"/><StraightVertex x="565.7" y="70.7"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="212.1" y="-106.1"/><StraightVertex x="282.8" y="-70.7"/><StraightVertex x="353.6" y="-106.1"/><StraightVertex x="282.8" y="-141.4"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="353.6" y="-35.4"/><StraightVertex x="424.3" y="0"/><StraightVertex x="495" y="-35.4"/><StraightVertex x="424.3" y="-70.7"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="495" y="35.4"/><StraightVertex x="565.7" y="70.7"/><StraightVertex x="636.4" y="35.4"/><StraightVertex x="565.7" y="0"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="353.6" y="-106.1"/><StraightVertex x="424.3" y="-70.7"/><StraightVertex x="495" y="-106.1"/><StraightVertex x="424.3" y="-141.4"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="495" y="-35.4"/><StraightVertex x="565.7" y="0"/><StraightVertex x="636.4" y="-35.4"/><StraightVertex x="565.7" y="-70.7"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="636.4" y="35.4"/><StraightVertex x="707.1" y="70.7"/><StraightVertex x="777.8" y="35.4"/><StraightVertex x="707.1" y="0"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="353.6" y="-176.8"/><StraightVertex x="424.3" y="-141.4"/><StraightVertex x="495" y="-176.8"/><StraightVertex x="424.3" y="-212.1"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="495" y="-106.1"/><StraightVertex x="565.7" y="-70.7"/><StraightVertex x="636.4" y="-106.1"/><StraightVertex x="565.7" y="-141.4"/></PointsPath>
+                    <PointsPath isClosed="true" name="T"><StraightVertex x="636.4" y="-35.4"/><StraightVertex x="707.1" y="0"/><StraightVertex x="777.8" y="-35.4"/><StraightVertex x="707.1" y="-70.7"/></PointsPath>
+                    <Fill name="Fill">
+                        <SolidColor colorValue="FFD9B88E" name="Color">
+                            <DataBindContext sourcePathIds="2:100-2:102" propertyKey="37" converterId="1:120"/>
+                        </SolidColor>
+                    </Fill>
+                </Shape>
+            </Solo>
+            <Shape name="Floor">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="0" y="0"/>
+                    <StraightVertex x="424.3" y="212.1"/>
+                    <StraightVertex x="848.5" y="0"/>
+                    <StraightVertex x="424.3" y="-212.1"/>
+                </PointsPath>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFC99A6B" name="Color">
+                        <DataBindContext sourcePathIds="2:100-2:102" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape name="SlabRight">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="424.3" y="212.1"/>
+                    <StraightVertex x="848.5" y="0"/>
+                    <StraightVertex x="848.5" y="26"/>
+                    <StraightVertex x="424.3" y="238.1"/>
+                </PointsPath>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FF7E5534" name="Color">
+                        <DataBindContext sourcePathIds="2:100-2:102" propertyKey="37" converterId="1:123"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+
+            <!-- the floor slab: its two visible sides, then its top -->
+            <Shape name="SlabFront">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="0" y="0"/>
+                    <StraightVertex x="424.3" y="212.1"/>
+                    <StraightVertex x="424.3" y="238.1"/>
+                    <StraightVertex x="0" y="26"/>
+                </PointsPath>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FF9A6A42" name="Color">
+                        <DataBindContext sourcePathIds="2:100-2:102" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape name="WallEnds">
+                <PointsPath isClosed="true" name="LeftEnd">
+                    <StraightVertex x="-15.6" y="18.2"/>
+                    <StraightVertex x="0" y="26"/>
+                    <StraightVertex x="0" y="-259.8"/>
+                    <StraightVertex x="-15.6" y="-267.6"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="RightEnd">
+                    <StraightVertex x="848.5" y="26"/>
+                    <StraightVertex x="864.1" y="18.2"/>
+                    <StraightVertex x="864.1" y="-267.6"/>
+                    <StraightVertex x="848.5" y="-259.8"/>
+                </PointsPath>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFD8CCB8" name="Color">
+                        <DataBindContext sourcePathIds="2:100-2:101" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <!-- the wall tops and the two exposed wall ends -->
+            <Shape name="WallCaps">
+                <PointsPath isClosed="true" name="LeftTop">
+                    <StraightVertex x="-15.6" y="-267.6"/>
+                    <StraightVertex x="0" y="-259.8"/>
+                    <StraightVertex x="424.3" y="-471.9"/>
+                    <StraightVertex x="424.3" y="-487.5"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="RightTop">
+                    <StraightVertex x="424.3" y="-487.5"/>
+                    <StraightVertex x="424.3" y="-471.9"/>
+                    <StraightVertex x="848.5" y="-259.8"/>
+                    <StraightVertex x="864.1" y="-267.6"/>
+                </PointsPath>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFFFFFFF" name="Color">
+                        <DataBindContext sourcePathIds="2:100-2:101" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <!-- skirting boards -->
+            <Shape name="Skirting">
+                <PointsPath isClosed="true" name="Left">
+                    <StraightVertex x="0" y="0"/>
+                    <StraightVertex x="424.3" y="-212.1"/>
+                    <StraightVertex x="424.3" y="-222.5"/>
+                    <StraightVertex x="0" y="-10.4"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Right">
+                    <StraightVertex x="424.3" y="-212.1"/>
+                    <StraightVertex x="848.5" y="0"/>
+                    <StraightVertex x="848.5" y="-10.4"/>
+                    <StraightVertex x="424.3" y="-222.5"/>
+                </PointsPath>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFFFFFFF" name="Color">
+                        <DataBindContext sourcePathIds="2:100-2:101" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape name="WallRight">
+                <PointsPath isClosed="true" isClockwise="false" name="Path">
+                    <StraightVertex x="424.3" y="-212.1"/>
+                    <StraightVertex x="848.5" y="0"/>
+                    <StraightVertex x="848.5" y="-259.8"/>
+                    <StraightVertex x="424.3" y="-471.9"/>
+                </PointsPath>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFF4EEE4" name="Color">
+                        <DataBindContext sourcePathIds="2:100-2:101" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+
+            <!-- the walls: left (x = 0, faces +x) a shade under the base, right
+                 (y = 6, faces -y) the base itself -->
+            <Shape name="WallLeft">
+                <PointsPath isClosed="true" isClockwise="false" name="Path">
+                    <StraightVertex x="0" y="0"/>
+                    <StraightVertex x="424.3" y="-212.1"/>
+                    <StraightVertex x="424.3" y="-471.9"/>
+                    <StraightVertex x="0" y="-259.8"/>
+                </PointsPath>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFEFE6D6" name="Color">
+                        <DataBindContext sourcePathIds="2:100-2:101" propertyKey="37" converterId="1:122"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+        </Node>
+
+        <StateMachine name="Pattern" id="2:30">
+            <StateMachineLayer name="Pattern" id="2:31">
+                <AnyState x="0" y="-160"/>
+                <ExitState x="600" y="-160"/>
+                <EntryState x="0" y="0">
+                    <StateTransition stateToId="2:40"/>
+                </EntryState>
+                <AnimationState x="180" y="0" animationId="2:50" id="2:40">
+                    <StateTransition stateToId="2:41">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="2:100-2:103" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="2:42">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="2:100-2:103" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="380" y="0" animationId="2:51" id="2:41">
+                    <StateTransition stateToId="2:40">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="2:100-2:103" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="2:42">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="2:100-2:103" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="2"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="580" y="0" animationId="2:52" id="2:42">
+                    <StateTransition stateToId="2:40">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="2:100-2:103" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="0"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="2:41">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyNumber>
+                                    <DataBindContext sourcePathIds="2:100-2:103" propertyKey="636"/>
+                                </BindablePropertyNumber>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueNumberComparator value="1"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="1" name="Plain" id="2:50">
+            <KeyedObject objectId="2:10">
+                <KeyedProperty propertyKey="296"><KeyFrameId value="2:11" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="Planks" id="2:51">
+            <KeyedObject objectId="2:10">
+                <KeyedProperty propertyKey="296"><KeyFrameId value="2:12" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="Tiles" id="2:52">
+            <KeyedObject objectId="2:10">
+                <KeyedProperty propertyKey="296"><KeyFrameId value="2:13" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <ViewModel defaultInstanceId="2:110" name="Shell" id="2:100">
+        <ViewModelPropertyColor name="wall" id="2:101"/>
+        <ViewModelPropertyColor name="floor" id="2:102"/>
+        <ViewModelPropertyNumber name="pattern" id="2:103"/>
+        <ViewModelInstance exports="true" name="Default" id="2:110">
+            <ViewModelInstanceColor propertyValue="FFF1E8D8" viewModelPropertyId="2:101"/>
+            <ViewModelInstanceColor propertyValue="FFC99A6B" viewModelPropertyId="2:102"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="2:103"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>

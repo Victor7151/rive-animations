@@ -14,6 +14,7 @@ const LanternfallPage = lazy(() => import('./pages/LanternfallPage.jsx'));
 const CovePiecesPage = lazy(() => import('./pages/CovePiecesPage.jsx'));
 const ArmoryPage = lazy(() => import('./pages/ArmoryPage.jsx'));
 const Range7Page = lazy(() => import('./pages/Range7Page.jsx'));
+const RoomDesignerPage = lazy(() => import('./pages/RoomDesignerPage.jsx'));
 
 /*
  * Tiny dependency-free router.
@@ -30,6 +31,7 @@ const Range7Page = lazy(() => import('./pages/Range7Page.jsx'));
  * "/cove-pieces"   -> Cove Pieces (picture-block puzzle game; keeps its save in localStorage)
  * "/armory"        -> Armory (weapon inspect and loadout screen around a Blender rifle)
  * "/range7"        -> Range 7 (over-the-shoulder shooting range trainer; keeps its save in localStorage)
+ * "/room"          -> Room Designer (isometric room builder; save in localStorage, share links, PNG export)
  */
 const PAGES = {
   'desk-lamp': {
@@ -97,6 +99,11 @@ const PAGES = {
     title: 'Range 7 — A 3D Shooting Range Trainer in Rive',
     Component: Range7Page,
   },
+  room: {
+    path: '/room',
+    title: 'Room Designer — An Isometric Room Builder in Rive',
+    Component: RoomDesignerPage,
+  },
 };
 
 function pageFromPath(pathname) {
@@ -113,6 +120,7 @@ function pageFromPath(pathname) {
   if (clean === '/cove-pieces') return 'cove-pieces';
   if (clean === '/armory') return 'armory';
   if (clean === '/range7') return 'range7';
+  if (clean === '/room') return 'room';
   return 'desk-lamp';
 }
 

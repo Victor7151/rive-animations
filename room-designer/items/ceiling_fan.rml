@@ -1,0 +1,478 @@
+<Rive version="1" kind="fragment">
+<ImageAsset file="art/render/ceiling_fan/r5_glow.webp" name="ceiling_fan_r5_glow" id="26:200"/>
+<ImageAsset file="art/render/ceiling_fan/r5_detail.webp" name="ceiling_fan_r5_detail" id="26:201"/>
+<ImageAsset file="art/render/ceiling_fan/r5_accent.webp" name="ceiling_fan_r5_accent" id="26:202"/>
+<ImageAsset file="art/render/ceiling_fan/r5_body.webp" name="ceiling_fan_r5_body" id="26:203"/>
+<ImageAsset file="art/render/ceiling_fan/r4_glow.webp" name="ceiling_fan_r4_glow" id="26:204"/>
+<ImageAsset file="art/render/ceiling_fan/r4_detail.webp" name="ceiling_fan_r4_detail" id="26:205"/>
+<ImageAsset file="art/render/ceiling_fan/r4_accent.webp" name="ceiling_fan_r4_accent" id="26:206"/>
+<ImageAsset file="art/render/ceiling_fan/r4_body.webp" name="ceiling_fan_r4_body" id="26:207"/>
+<ImageAsset file="art/render/ceiling_fan/r3_glow.webp" name="ceiling_fan_r3_glow" id="26:208"/>
+<ImageAsset file="art/render/ceiling_fan/r3_detail.webp" name="ceiling_fan_r3_detail" id="26:209"/>
+<ImageAsset file="art/render/ceiling_fan/r3_accent.webp" name="ceiling_fan_r3_accent" id="26:210"/>
+<ImageAsset file="art/render/ceiling_fan/r3_body.webp" name="ceiling_fan_r3_body" id="26:211"/>
+<ImageAsset file="art/render/ceiling_fan/r2_glow.webp" name="ceiling_fan_r2_glow" id="26:212"/>
+<ImageAsset file="art/render/ceiling_fan/r2_detail.webp" name="ceiling_fan_r2_detail" id="26:213"/>
+<ImageAsset file="art/render/ceiling_fan/r2_accent.webp" name="ceiling_fan_r2_accent" id="26:214"/>
+<ImageAsset file="art/render/ceiling_fan/r2_body.webp" name="ceiling_fan_r2_body" id="26:215"/>
+<ImageAsset file="art/render/ceiling_fan/r1_glow.webp" name="ceiling_fan_r1_glow" id="26:216"/>
+<ImageAsset file="art/render/ceiling_fan/r1_detail.webp" name="ceiling_fan_r1_detail" id="26:217"/>
+<ImageAsset file="art/render/ceiling_fan/r1_accent.webp" name="ceiling_fan_r1_accent" id="26:218"/>
+<ImageAsset file="art/render/ceiling_fan/r1_body.webp" name="ceiling_fan_r1_body" id="26:219"/>
+<ImageAsset file="art/render/ceiling_fan/r0_glow.webp" name="ceiling_fan_r0_glow" id="26:220"/>
+<ImageAsset file="art/render/ceiling_fan/r0_detail.webp" name="ceiling_fan_r0_detail" id="26:221"/>
+<ImageAsset file="art/render/ceiling_fan/r0_accent.webp" name="ceiling_fan_r0_accent" id="26:222"/>
+<ImageAsset file="art/render/ceiling_fan/r0_body.webp" name="ceiling_fan_r0_body" id="26:223"/>
+<Artboard x="3360" y="2140" width="190" height="110" viewModelId="1:100" viewModelInstanceId="1:110" defaultStateMachineId="26:30" styleId="26:1" name="CeilingFan" id="26:2">
+    <LayoutComponentStyle name="CeilingFan Style" id="26:1"/>
+    <Solo activeComponentId="26:10" x="0" y="0" name="Rotations" id="26:5">
+        <Node name="r5" id="26:15">
+            <Image assetId="26:200" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="glow">
+                <CustomPropertyNumber propertyValue="4" name="part"/>
+            </Image>
+            <Image assetId="26:201" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="detail">
+                <CustomPropertyNumber propertyValue="3" name="part"/>
+            </Image>
+            <Image assetId="26:202" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="accent">
+                <CustomPropertyNumber propertyValue="2" name="part"/>
+            </Image>
+            <Image assetId="26:203" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="body">
+                <CustomPropertyNumber propertyValue="1" name="part"/>
+            </Image>
+        </Node>
+        <Node name="r4" id="26:14">
+            <Image assetId="26:204" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="glow">
+                <CustomPropertyNumber propertyValue="4" name="part"/>
+            </Image>
+            <Image assetId="26:205" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="detail">
+                <CustomPropertyNumber propertyValue="3" name="part"/>
+            </Image>
+            <Image assetId="26:206" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="accent">
+                <CustomPropertyNumber propertyValue="2" name="part"/>
+            </Image>
+            <Image assetId="26:207" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="body">
+                <CustomPropertyNumber propertyValue="1" name="part"/>
+            </Image>
+        </Node>
+        <Node name="r3" id="26:13">
+            <Image assetId="26:208" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="glow">
+                <CustomPropertyNumber propertyValue="4" name="part"/>
+            </Image>
+            <Image assetId="26:209" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="detail">
+                <CustomPropertyNumber propertyValue="3" name="part"/>
+            </Image>
+            <Image assetId="26:210" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="accent">
+                <CustomPropertyNumber propertyValue="2" name="part"/>
+            </Image>
+            <Image assetId="26:211" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="body">
+                <CustomPropertyNumber propertyValue="1" name="part"/>
+            </Image>
+        </Node>
+        <Node name="r2" id="26:12">
+            <Image assetId="26:212" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="glow">
+                <CustomPropertyNumber propertyValue="4" name="part"/>
+            </Image>
+            <Image assetId="26:213" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="detail">
+                <CustomPropertyNumber propertyValue="3" name="part"/>
+            </Image>
+            <Image assetId="26:214" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="accent">
+                <CustomPropertyNumber propertyValue="2" name="part"/>
+            </Image>
+            <Image assetId="26:215" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="body">
+                <CustomPropertyNumber propertyValue="1" name="part"/>
+            </Image>
+        </Node>
+        <Node name="r1" id="26:11">
+            <Image assetId="26:216" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="glow">
+                <CustomPropertyNumber propertyValue="4" name="part"/>
+            </Image>
+            <Image assetId="26:217" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="detail">
+                <CustomPropertyNumber propertyValue="3" name="part"/>
+            </Image>
+            <Image assetId="26:218" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="accent">
+                <CustomPropertyNumber propertyValue="2" name="part"/>
+            </Image>
+            <Image assetId="26:219" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="body">
+                <CustomPropertyNumber propertyValue="1" name="part"/>
+            </Image>
+        </Node>
+        <Node name="r0" id="26:10">
+            <Image assetId="26:220" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="glow">
+                <CustomPropertyNumber propertyValue="4" name="part"/>
+            </Image>
+            <Image assetId="26:221" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="detail">
+                <CustomPropertyNumber propertyValue="3" name="part"/>
+            </Image>
+            <Image assetId="26:222" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="accent">
+                <CustomPropertyNumber propertyValue="2" name="part"/>
+            </Image>
+            <Image assetId="26:223" originX="0" originY="0" scaleX="0.666667" scaleY="0.666667" name="body">
+                <CustomPropertyNumber propertyValue="1" name="part"/>
+            </Image>
+        </Node>
+    </Solo>
+    <StateMachine name="Rotation" id="26:30">
+        <StateMachineLayer name="Rotation" id="26:31">
+            <AnyState x="0" y="-160"/>
+            <ExitState x="700" y="-160"/>
+            <EntryState x="0" y="0">
+                <StateTransition stateToId="26:40"/>
+            </EntryState>
+            <AnimationState x="160" y="0" animationId="26:50" id="26:40">
+                <StateTransition stateToId="26:41">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="1"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:42">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="2"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:43">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="3"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:44">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="4"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:45">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="5"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+            </AnimationState>
+            <AnimationState x="340" y="140" animationId="26:51" id="26:41">
+                <StateTransition stateToId="26:40">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="0"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:42">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="2"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:43">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="3"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:44">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="4"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:45">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="5"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+            </AnimationState>
+            <AnimationState x="520" y="0" animationId="26:52" id="26:42">
+                <StateTransition stateToId="26:40">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="0"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:41">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="1"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:43">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="3"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:44">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="4"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:45">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="5"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+            </AnimationState>
+            <AnimationState x="700" y="140" animationId="26:53" id="26:43">
+                <StateTransition stateToId="26:40">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="0"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:41">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="1"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:42">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="2"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:44">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="4"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:45">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="5"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+            </AnimationState>
+            <AnimationState x="880" y="0" animationId="26:54" id="26:44">
+                <StateTransition stateToId="26:40">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="0"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:41">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="1"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:42">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="2"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:43">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="3"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:45">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="5"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+            </AnimationState>
+            <AnimationState x="1060" y="140" animationId="26:55" id="26:45">
+                <StateTransition stateToId="26:40">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="0"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:41">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="1"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:42">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="2"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:43">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="3"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:44">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="4"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+            </AnimationState>
+        </StateMachineLayer>
+    </StateMachine>
+    <LinearAnimation duration="1" name="r0" id="26:50">
+        <KeyedObject objectId="26:5">
+            <KeyedProperty propertyKey="296">
+                <KeyFrameId value="26:10" frame="0"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation duration="1" name="r1" id="26:51">
+        <KeyedObject objectId="26:5">
+            <KeyedProperty propertyKey="296">
+                <KeyFrameId value="26:11" frame="0"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation duration="1" name="r2" id="26:52">
+        <KeyedObject objectId="26:5">
+            <KeyedProperty propertyKey="296">
+                <KeyFrameId value="26:12" frame="0"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation duration="1" name="r3" id="26:53">
+        <KeyedObject objectId="26:5">
+            <KeyedProperty propertyKey="296">
+                <KeyFrameId value="26:13" frame="0"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation duration="1" name="r4" id="26:54">
+        <KeyedObject objectId="26:5">
+            <KeyedProperty propertyKey="296">
+                <KeyFrameId value="26:14" frame="0"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation duration="1" name="r5" id="26:55">
+        <KeyedObject objectId="26:5">
+            <KeyedProperty propertyKey="296">
+                <KeyFrameId value="26:15" frame="0"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+</Artboard>
+</Rive>

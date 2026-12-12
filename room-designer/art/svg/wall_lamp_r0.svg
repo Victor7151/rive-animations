@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-56 -191 112 69" width="112" height="69">
+  <g id="r0">
+    <path id="accent_dark" data-part="accent" data-tone="dark" fill="#BF8F1C" fill-rule="evenodd" d="M-15.7 -160.4 L-24.4 -159.2 L-24.4 -139.1 L-18.8 -139.8 L-14.9 -141.7 L-13.6 -143.3 L-12.0 -146.3 L-6.4 -165.6 L-7.0 -168.4 L-9.7 -163.4 Z"/>
+    <path id="accent_mid" data-part="accent" data-tone="mid" fill="#E2B13C" fill-rule="evenodd" d="M-36.1 -146.3 L-34.5 -143.3 L-33.2 -141.7 L-29.3 -139.8 L-23.7 -139.1 L-23.7 -159.2 L-32.4 -160.4 L-38.4 -163.4 L-41.1 -168.4 L-41.7 -165.6 Z"/>
+    <path id="accent_light" data-part="accent" data-tone="light" fill="#EAC671" fill-rule="evenodd" d="M-38.9 -171.9 L-41.3 -167.4 L-38.9 -162.9 L-32.6 -159.7 L-24.0 -158.6 L-15.5 -159.7 L-9.2 -162.9 L-6.8 -167.4 L-9.2 -171.9 L-15.5 -175.0 L-24.0 -176.2 L-32.6 -175.0 Z"/>
+    <path id="detail_dark" data-part="detail" data-tone="dark" fill="#1C1D20" fill-rule="evenodd" d="M2.5 -165.6 L2.5 -140.5 L3.3 -140.5 L3.0 -139.4 L4.8 -141.5 L5.2 -142.6 L5.2 -165.2 L4.7 -166.6 Z M-11.1 -152.0 L-12.7 -146.2 L-2.3 -151.4 L-1.6 -152.2 L-1.2 -153.3 L-1.2 -154.0 L-1.8 -154.3 L-2.3 -156.4 Z"/>
+    <path id="detail_mid" data-part="detail" data-tone="mid" fill="#3B3D43" fill-rule="evenodd" d="M-8.0 -168.2 L-7.1 -165.6 L-8.0 -162.6 L-8.0 -156.2 L-5.9 -157.2 L-4.0 -157.2 L-3.2 -156.8 L-2.5 -153.9 L-1.9 -153.5 L-2.8 -152.0 L-8.0 -149.3 L-8.0 -146.8 L-7.6 -145.7 L-6.9 -144.9 L1.7 -140.6 L3.2 -140.5 L3.2 -165.6 L-7.5 -170.9 L-8.0 -169.5 Z"/>
+    <path id="detail_light" data-part="detail" data-tone="light" fill="#585B64" fill-rule="evenodd" d="M-7.4 -170.8 L-7.9 -170.3 L2.8 -165.0 L5.0 -166.1 L4.0 -167.2 L-4.6 -171.5 L-8.4 -171.3 L-8.4 -170.8 Z M-9.9 -156.0 L-11.3 -151.1 L-1.9 -155.8 L-2.5 -156.3 L-2.5 -157.2 L-3.9 -157.9 L-6.0 -157.9 Z"/>
+    <path id="glow_dark" data-part="glow" data-tone="dark" fill="#FFD461" fill-rule="evenodd" d="M-24.4 -139.8 L-24.4 -136.2 L-19.4 -136.9 L-15.9 -138.6 L-13.0 -144.4 L-13.5 -144.7 L-15.3 -142.3 L-19.0 -140.5 Z"/>
+    <path id="glow_mid" data-part="glow" data-tone="mid" fill="#FFE6A3" fill-rule="evenodd" d="M-34.6 -144.7 L-35.1 -144.4 L-32.2 -138.6 L-28.7 -136.9 L-23.7 -136.2 L-23.7 -139.8 L-29.1 -140.5 L-32.7 -142.3 Z"/>
+  </g>
+</svg>

@@ -67,6 +67,20 @@ export default function ShowcaseNav({ currentPage, onNavigate }) {
       ),
     },
     {
+      id: 'room',
+      path: '/room',
+      title: 'Room Designer',
+      badge: 'Builder',
+      icon: (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 2l9 5v10l-9 5-9-5V7Z" />
+          <path d="M12 12l9-5" />
+          <path d="M12 12L3 7" />
+          <path d="M12 12v10" />
+        </svg>
+      ),
+    },
+    {
       id: 'racing-hud',
       path: '/racing-hud',
       title: 'Racing HUD',
