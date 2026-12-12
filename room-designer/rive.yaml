@@ -1,0 +1,9 @@
+name: room-designer
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+main: Room
+exclude:
+  - art
+  - blender
+  - tools

@@ -1,0 +1,5 @@
+build/
+blender/vendor/
+blender/*.whl
+blender/*.blend
+__pycache__/

@@ -14,7 +14,8 @@
     "cove:publish": "rive cove-pieces --publish && node -e \"require('fs').copyFileSync('cove-pieces/build/cove-pieces.riv','public/cove-pieces.riv')\"",
     "armory:publish": "rive armory --publish && node -e \"require('fs').copyFileSync('armory/build/armory.riv','public/armory.riv')\"",
     "range7:publish": "rive range7 --publish && node -e \"require('fs').copyFileSync('range7/build/range7.riv','public/range7.riv')\"",
-    "backpack:publish": "rive backpack-reveal --publish && node -e \"require('fs').copyFileSync('backpack-reveal/build/backpack-reveal.riv','public/backpack-reveal.riv')\""
+    "backpack:publish": "rive backpack-reveal --publish && node -e \"require('fs').copyFileSync('backpack-reveal/build/backpack-reveal.riv','public/backpack-reveal.riv')\"",
+    "room:publish": "rive room-designer --publish && node -e \"require('fs').copyFileSync('room-designer/build/room-designer.riv','public/room-designer.riv')\""
   },
   "dependencies": {
     "@rive-app/canvas": "^2.48.0",

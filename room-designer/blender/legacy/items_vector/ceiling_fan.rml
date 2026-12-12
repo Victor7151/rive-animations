@@ -1,0 +1,3023 @@
+<Rive version="1" kind="fragment">
+<Artboard x="3360" y="2140" width="202" height="121" viewModelId="1:100" viewModelInstanceId="1:110" defaultStateMachineId="26:30" styleId="26:1" name="CeilingFan" id="26:2">
+    <LayoutComponentStyle name="CeilingFan Style" id="26:1"/>
+    <Solo activeComponentId="26:10" x="101" y="279" name="Rotations" id="26:5">
+        <Node name="r5" id="26:15">
+            <Shape x="-3.05" y="-205.5" name="glow_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-0.55" y="1.89999"/>
+                    <StraightVertex x="6.35" y="2"/>
+                    <StraightVertex x="8.65" y="1.3"/>
+                    <StraightVertex x="7.75" y="0.600006"/>
+                    <StraightVertex x="-0.95" y="0.800003"/>
+                    <StraightVertex x="-8.65" y="-1.5"/>
+                    <StraightVertex x="-6.85" y="0.100006"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-5.15" y="-2"/>
+                    <StraightVertex x="-6.95" y="-2"/>
+                    <StraightVertex x="-6.95" y="-1.8"/>
+                    <StraightVertex x="-1.25" y="-0.199997"/>
+                    <StraightVertex x="-1.05" y="-0.899994"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFF7E0" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="-4.9" y="-203.5" name="glow_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-8" y="-1.39999"/>
+                    <StraightVertex x="-3.3" y="2.7"/>
+                    <StraightVertex x="1.9" y="4.3"/>
+                    <StraightVertex x="8.1" y="4.3"/>
+                    <StraightVertex x="8.8" y="2.60001"/>
+                    <StraightVertex x="1.8" y="2.60001"/>
+                    <StraightVertex x="1.7" y="1.7"/>
+                    <StraightVertex x="8.9" y="1.7"/>
+                    <StraightVertex x="8.8" y="-0.800003"/>
+                    <StraightVertex x="1.4" y="-0.800003"/>
+                    <StraightVertex x="-4.7" y="-2.5"/>
+                    <StraightVertex x="-6.1" y="-3.3"/>
+                    <StraightVertex x="-7.4" y="-4.3"/>
+                    <StraightVertex x="-8.9" y="-3.89999"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFE6A3" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="2.45" y="-201.85" name="glow_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="0.85" y="-0.649994"/>
+                    <StraightVertex x="-6.45" y="-0.649994"/>
+                    <StraightVertex x="-6.15" y="1.65001"/>
+                    <StraightVertex x="0.35" y="1.65001"/>
+                    <StraightVertex x="-0.15" y="2.85001"/>
+                    <StraightVertex x="6.15" y="0.950012"/>
+                    <StraightVertex x="6.45" y="0.550003"/>
+                    <StraightVertex x="2.45" y="-2.84999"/>
+                    <StraightVertex x="0.75" y="-2.34999"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFD461" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="-0.05" y="-259.35" name="detail_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-2.65" y="-0.649994"/>
+                    <StraightVertex x="-2.95" y="0.25"/>
+                    <StraightVertex x="-1.65" y="1.35001"/>
+                    <StraightVertex x="0.45" y="1.64999"/>
+                    <StraightVertex x="2.35" y="1.05002"/>
+                    <StraightVertex x="2.95" y="-0.149994"/>
+                    <StraightVertex x="1.25" y="-1.44998"/>
+                    <StraightVertex x="-0.25" y="-1.64999"/>
+                    <StraightVertex x="-1.55" y="-1.25"/>
+                    <StraightVertex x="-1.95" y="-0.649994"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF585B64" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-1.2" y="-241" name="detail_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.4" y="-16.8"/>
+                    <StraightVertex x="0.4" y="-16.1"/>
+                    <StraightVertex x="1.9" y="-16.1"/>
+                    <StraightVertex x="1.9" y="-17.4"/>
+                    <StraightVertex x="-0.2" y="-17.7"/>
+                    <StraightVertex x="-1.6" y="-18.7"/>
+                    <StraightVertex x="-1.9" y="-17.6"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.9" y="-8.3"/>
+                    <StraightVertex x="-1.9" y="16.8"/>
+                    <StraightVertex x="-0.9" y="18.3"/>
+                    <StraightVertex x="0.2" y="18.7"/>
+                    <StraightVertex x="1.9" y="18.7"/>
+                    <StraightVertex x="1.9" y="-8.10001"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF3B3D43" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="1.55" y="-241.25" name="detail_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="1.55" y="-8.05"/>
+                    <StraightVertex x="-1.55" y="-7.85001"/>
+                    <StraightVertex x="-1.55" y="19.05"/>
+                    <StraightVertex x="-0.55" y="19.05"/>
+                    <StraightVertex x="0.75" y="18.45"/>
+                    <StraightVertex x="0.75" y="18.95"/>
+                    <StraightVertex x="1.35" y="18.95"/>
+                    <StraightVertex x="1.55" y="16.65"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.55" y="-17.05"/>
+                    <StraightVertex x="-1.55" y="-15.75"/>
+                    <StraightVertex x="0.85" y="-16.45"/>
+                    <StraightVertex x="1.45" y="-17.05"/>
+                    <StraightVertex x="1.05" y="-19.05"/>
+                    <StraightVertex x="0.25" y="-17.65"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF1C1D20" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-0.0499992" y="-217.5" name="accent_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="12.45" y="-6.10001"/>
+                    <StraightVertex x="13.75" y="-2.5"/>
+                    <StraightVertex x="16.45" y="-0.199997"/>
+                    <StraightVertex x="77.85" y="-17.9"/>
+                    <StraightVertex x="77.35" y="-19.2"/>
+                    <StraightVertex x="71.15" y="-24.5"/>
+                    <StraightVertex x="69.05" y="-24.8"/>
+                    <StraightVertex x="10.95" y="-8"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="0.749999" y="8.2"/>
+                    <StraightVertex x="36.35" y="39.1"/>
+                    <StraightVertex x="49.35" y="35.3"/>
+                    <StraightVertex x="48.75" y="34.1"/>
+                    <StraightVertex x="14.65" y="4.5"/>
+                    <StraightVertex x="12.45" y="4.2"/>
+                    <StraightVertex x="3.45" y="6.8"/>
+                    <StraightVertex x="3.55" y="7.10001"/>
+                    <StraightVertex x="2.85" y="7.3"/>
+                    <StraightVertex x="2.05" y="7.2"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-49.25" y="-35.1"/>
+                    <StraightVertex x="-13.65" y="-4.2"/>
+                    <StraightVertex x="-12.85" y="-4.5"/>
+                    <StraightVertex x="-12.15" y="-6.7"/>
+                    <StraightVertex x="-7.85" y="-10.6"/>
+                    <StraightVertex x="-4.15" y="-11.7"/>
+                    <StraightVertex x="-35.35" y="-38.8"/>
+                    <StraightVertex x="-37.55" y="-39.1"/>
+                    <StraightVertex x="-48.05" y="-36"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-17.55" y="0.199997"/>
+                    <StraightVertex x="-76.55" y="17.2"/>
+                    <StraightVertex x="-77.85" y="18.1"/>
+                    <StraightVertex x="-70.15" y="24.8"/>
+                    <StraightVertex x="-8.75" y="7.10001"/>
+                    <StraightVertex x="-9.35" y="5.7"/>
+                    <StraightVertex x="-10.15" y="5.60001"/>
+                    <StraightVertex x="-10.05" y="5.2"/>
+                    <StraightVertex x="-15.45" y="0.5"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFD9B998" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-20.6" y="-214.8" name="accent_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="21.2" y="6.29999"/>
+                    <StraightVertex x="20.7" y="5.89999"/>
+                    <StraightVertex x="21.6" y="8.39999"/>
+                    <StraightVertex x="21.7" y="8.09999"/>
+                    <StraightVertex x="56" y="38.1"/>
+                    <StraightVertex x="57.4" y="38.4"/>
+                    <StraightVertex x="57.3" y="35.8"/>
+                    <StraightVertex x="21.7" y="4.89999"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="35.6" y="-1.60001"/>
+                    <StraightVertex x="37.4" y="-0.900009"/>
+                    <StraightVertex x="37.4" y="-3.50002"/>
+                    <StraightVertex x="33.8" y="-6.60001"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-28.8" y="-37"/>
+                    <StraightVertex x="-29.3" y="-37.4"/>
+                    <StraightVertex x="-28.4" y="-34.9"/>
+                    <StraightVertex x="-28.3" y="-35.2"/>
+                    <StraightVertex x="7.2" y="-4.20001"/>
+                    <StraightVertex x="6.8" y="-5.00002"/>
+                    <StraightVertex x="7.2" y="-6.10001"/>
+                    <StraightVertex x="7.3" y="-7.50002"/>
+                    <StraightVertex x="-28.3" y="-38.4"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-50.5" y="23.8"/>
+                    <StraightVertex x="-49.2" y="24.1"/>
+                    <StraightVertex x="-49.2" y="21.5"/>
+                    <StraightVertex x="-56.9" y="14.9"/>
+                    <StraightVertex x="-57.4" y="16.4"/>
+                    <StraightVertex x="-56.7" y="18.5"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFC99A6B" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="3.75" y="-206.25" name="accent_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="12.35" y="-12.15"/>
+                    <StraightVertex x="12.35" y="-9.55"/>
+                    <StraightVertex x="14.05" y="-9.45"/>
+                    <StraightVertex x="72.85" y="-26.55"/>
+                    <StraightVertex x="73.85" y="-27.25"/>
+                    <StraightVertex x="74.25" y="-28.35"/>
+                    <StraightVertex x="73.85" y="-29.85"/>
+                    <StraightVertex x="72.65" y="-29.65"/>
+                    <StraightVertex x="13.75" y="-12.65"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="45.25" y="23.45"/>
+                    <StraightVertex x="32.35" y="27.15"/>
+                    <StraightVertex x="32.35" y="29.75"/>
+                    <StraightVertex x="33.85" y="29.85"/>
+                    <StraightVertex x="44.35" y="26.75"/>
+                    <StraightVertex x="45.35" y="26.05"/>
+                    <StraightVertex x="45.75" y="24.85"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-74.25" y="15.45"/>
+                    <StraightVertex x="-72.55" y="15.55"/>
+                    <StraightVertex x="-14.45" y="-1.35001"/>
+                    <StraightVertex x="-14.55" y="-0.949997"/>
+                    <StraightVertex x="-12.75" y="-2.25"/>
+                    <StraightVertex x="-12.35" y="-3.35001"/>
+                    <StraightVertex x="-12.75" y="-4.85001"/>
+                    <StraightVertex x="-14.35" y="-4.55"/>
+                    <StraightVertex x="-72.55" y="12.25"/>
+                    <StraightVertex x="-74.25" y="12.85"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-17.65" y="-16.15"/>
+                    <StraightVertex x="-17.85" y="-14.75"/>
+                    <StraightVertex x="-17.65" y="-13.15"/>
+                    <StraightVertex x="-16.35" y="-16.65"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFB17941" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="0" y="-240.2" name="body_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-3" y="9.89999"/>
+                    <StraightVertex x="-8.2" y="11.4"/>
+                    <StraightVertex x="-12.8" y="15.7"/>
+                    <StraightVertex x="-12.8" y="20.2"/>
+                    <StraightVertex x="-10.9" y="17.7"/>
+                    <StraightVertex x="-8.2" y="20.1"/>
+                    <StraightVertex x="-3.3" y="21.5"/>
+                    <StraightVertex x="-3.7" y="24.1"/>
+                    <StraightVertex x="3.7" y="24.1"/>
+                    <StraightVertex x="3.3" y="21.5"/>
+                    <StraightVertex x="8.2" y="20.1"/>
+                    <StraightVertex x="10.9" y="17.7"/>
+                    <StraightVertex x="12.8" y="20.2"/>
+                    <StraightVertex x="12.8" y="15.7"/>
+                    <StraightVertex x="8.2" y="11.4"/>
+                    <StraightVertex x="3" y="9.8"/>
+                    <StraightVertex x="2.3" y="9.89999"/>
+                    <StraightVertex x="2.3" y="16"/>
+                    <StraightVertex x="1.7" y="16.9"/>
+                    <StraightVertex x="1.7" y="9.89999"/>
+                    <StraightVertex x="1" y="9.89999"/>
+                    <StraightVertex x="1" y="17.2"/>
+                    <StraightVertex x="-0.3" y="17.3"/>
+                    <StraightVertex x="-0.4" y="9.89999"/>
+                    <StraightVertex x="-1.1" y="9.89999"/>
+                    <StraightVertex x="-1.1" y="17.2"/>
+                    <StraightVertex x="-1.8" y="16.9"/>
+                    <StraightVertex x="-2.1" y="16.6"/>
+                    <StraightVertex x="-2.1" y="9.89999"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-10.1" y="-17.4"/>
+                    <StraightVertex x="-7.3" y="-15"/>
+                    <StraightVertex x="-2.7" y="-13.6"/>
+                    <StraightVertex x="2.7" y="-13.6"/>
+                    <StraightVertex x="7.3" y="-15"/>
+                    <StraightVertex x="10.1" y="-17.4"/>
+                    <StraightVertex x="10.1" y="-20.3"/>
+                    <StraightVertex x="7.3" y="-22.7"/>
+                    <StraightVertex x="2.7" y="-24.1"/>
+                    <StraightVertex x="-2.7" y="-24.1"/>
+                    <StraightVertex x="-7.3" y="-22.7"/>
+                    <StraightVertex x="-10.1" y="-20.3"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-0.7" y="-17.6"/>
+                    <StraightVertex x="-2.3" y="-18.5"/>
+                    <StraightVertex x="-2.2" y="-19.1"/>
+                    <StraightVertex x="-1.5" y="-19.2"/>
+                    <StraightVertex x="-1.2" y="-19.8"/>
+                    <StraightVertex x="-0.2" y="-20.1"/>
+                    <StraightVertex x="0.9" y="-20"/>
+                    <StraightVertex x="2.1" y="-19"/>
+                    <StraightVertex x="2.3" y="-18.4"/>
+                    <StraightVertex x="2" y="-18.1"/>
+                    <StraightVertex x="1.3" y="-17.8"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFFFFF" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-5.5" y="-232.9" name="body_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-6.6" y="6.79999"/>
+                    <StraightVertex x="-10.4" y="17.4"/>
+                    <StraightVertex x="-6" y="21.2"/>
+                    <StraightVertex x="-5.5" y="20.7"/>
+                    <StraightVertex x="-5.3" y="20.8"/>
+                    <StraightVertex x="-5.5" y="21.6"/>
+                    <StraightVertex x="-4.4" y="21.7"/>
+                    <StraightVertex x="-3.8" y="23.2"/>
+                    <StraightVertex x="-4" y="23.8"/>
+                    <StraightVertex x="-4.4" y="21.9"/>
+                    <StraightVertex x="-5.1" y="22.1"/>
+                    <StraightVertex x="-4.8" y="23.6"/>
+                    <StraightVertex x="-8.3" y="24.6"/>
+                    <StraightVertex x="-7.7" y="25.2"/>
+                    <StraightVertex x="-4.4" y="24.2"/>
+                    <StraightVertex x="-7.6" y="25.3"/>
+                    <StraightVertex x="-5.2" y="27.3"/>
+                    <StraightVertex x="-5.3" y="26.9"/>
+                    <StraightVertex x="1.4" y="28.9"/>
+                    <StraightVertex x="10.4" y="28.9"/>
+                    <StraightVertex x="10" y="28.4"/>
+                    <StraightVertex x="10" y="27.8"/>
+                    <StraightVertex x="8.5" y="26.5"/>
+                    <StraightVertex x="1.7" y="26.5"/>
+                    <StraightVertex x="3" y="13.7"/>
+                    <StraightVertex x="-2.4" y="12.2"/>
+                    <StraightVertex x="-5.5" y="9.39999"/>
+                    <StraightVertex x="-6.6" y="10.9"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-5.5" y="-21.1"/>
+                    <StraightVertex x="-4.5" y="-19.2"/>
+                    <StraightVertex x="-1.8" y="-16.9"/>
+                    <StraightVertex x="2.8" y="-15.5"/>
+                    <StraightVertex x="8.4" y="-15.5"/>
+                    <StraightVertex x="8.7" y="-17.2"/>
+                    <StraightVertex x="8.4" y="-21.6"/>
+                    <StraightVertex x="2.9" y="-21.6"/>
+                    <StraightVertex x="-1.5" y="-22.9"/>
+                    <StraightVertex x="-3.9" y="-25"/>
+                    <StraightVertex x="-3.9" y="-28.9"/>
+                    <StraightVertex x="-5.5" y="-25.8"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFF7F1E6" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="5.75" y="-232.95" name="body_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-2.65" y="23.45"/>
+                    <StraightVertex x="5.25" y="21.15"/>
+                    <StraightVertex x="5.15" y="20.85"/>
+                    <StraightVertex x="6.75" y="20.35"/>
+                    <StraightVertex x="8.55" y="20.65"/>
+                    <StraightVertex x="10.05" y="21.95"/>
+                    <StraightVertex x="10.25" y="20.35"/>
+                    <StraightVertex x="10.15" y="17.05"/>
+                    <StraightVertex x="6.45" y="6.84999"/>
+                    <StraightVertex x="6.35" y="10.95"/>
+                    <StraightVertex x="5.25" y="9.45"/>
+                    <StraightVertex x="2.15" y="12.25"/>
+                    <StraightVertex x="-3.25" y="13.75"/>
+                    <StraightVertex x="-2.85" y="16.15"/>
+                    <StraightVertex x="-9.45" y="16.15"/>
+                    <StraightVertex x="-10.25" y="27.25"/>
+                    <StraightVertex x="-3.05" y="27.25"/>
+                    <StraightVertex x="-2.75" y="27.55"/>
+                    <StraightVertex x="-1.95" y="27.25"/>
+                    <StraightVertex x="-1.95" y="28.15"/>
+                    <StraightVertex x="-1.25" y="28.85"/>
+                    <StraightVertex x="-0.45" y="28.55"/>
+                    <StraightVertex x="-4.25" y="25.25"/>
+                    <StraightVertex x="-4.15" y="25.05"/>
+                    <StraightVertex x="-3.25" y="25.05"/>
+                    <StraightVertex x="-2.15" y="23.85"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-3.95" y="23.75"/>
+                    <StraightVertex x="-3.55" y="23.45"/>
+                    <StraightVertex x="-2.65" y="23.45"/>
+                    <StraightVertex x="-4.15" y="24.85"/>
+                    <StraightVertex x="-3.75" y="23.85"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-3.25" y="-17.25"/>
+                    <StraightVertex x="-3.55" y="-15.35"/>
+                    <StraightVertex x="1.55" y="-16.85"/>
+                    <StraightVertex x="4.25" y="-19.15"/>
+                    <StraightVertex x="5.25" y="-21.05"/>
+                    <StraightVertex x="5.25" y="-25.75"/>
+                    <StraightVertex x="3.65" y="-28.85"/>
+                    <StraightVertex x="3.65" y="-24.95"/>
+                    <StraightVertex x="1.25" y="-22.85"/>
+                    <StraightVertex x="-3.55" y="-21.45"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFE7D5B4" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+        </Node>
+        <Node name="r4" id="26:14">
+            <Shape x="-6.9" y="-205.75" name="glow_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-5.3" y="-1.14999"/>
+                    <StraightVertex x="-0.6" y="1.35001"/>
+                    <StraightVertex x="5.9" y="2.25"/>
+                    <StraightVertex x="5.3" y="1.05"/>
+                    <StraightVertex x="-0.9" y="0.25"/>
+                    <StraightVertex x="-5.9" y="-2.25"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFF7E0" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="-6.95" y="-203.9" name="glow_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="7.35" y="1.89999"/>
+                    <StraightVertex x="7.35" y="0.399994"/>
+                    <StraightVertex x="7.05" y="-0.200012"/>
+                    <StraightVertex x="6.15" y="-0.300003"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-7.35" y="-4.90001"/>
+                    <StraightVertex x="-4.65" y="0.599991"/>
+                    <StraightVertex x="-3.15" y="1.89999"/>
+                    <StraightVertex x="1.15" y="4.09999"/>
+                    <StraightVertex x="7.25" y="4.89999"/>
+                    <StraightVertex x="7.35" y="2.89999"/>
+                    <StraightVertex x="5.55" y="-0.300003"/>
+                    <StraightVertex x="0.15" y="-1.10001"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFE6A3" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="6.95" y="-203.9" name="glow_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="5.65" y="-4"/>
+                    <StraightVertex x="6.35" y="-2.60001"/>
+                    <StraightVertex x="7.35" y="-4.90001"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-7.25" y="0.599991"/>
+                    <StraightVertex x="-5.15" y="4.59999"/>
+                    <StraightVertex x="-4.35" y="4.5"/>
+                    <StraightVertex x="-7.25" y="-0.900009"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-7.35" y="4.89999"/>
+                    <StraightVertex x="-5.65" y="4.7"/>
+                    <StraightVertex x="-7.25" y="1.5"/>
+                    <StraightVertex x="-7.25" y="3.59999"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFD461" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="0.05" y="-259.35" name="detail_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-2.95" y="-0.149994"/>
+                    <StraightVertex x="-2.35" y="1.05002"/>
+                    <StraightVertex x="-0.45" y="1.64999"/>
+                    <StraightVertex x="1.65" y="1.35001"/>
+                    <StraightVertex x="2.95" y="0.25"/>
+                    <StraightVertex x="2.65" y="-0.649994"/>
+                    <StraightVertex x="1.95" y="-0.649994"/>
+                    <StraightVertex x="1.55" y="-1.25"/>
+                    <StraightVertex x="0.25" y="-1.64999"/>
+                    <StraightVertex x="-1.25" y="-1.44998"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF585B64" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-1.9" y="-241.25" name="detail_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.2" y="16.35"/>
+                    <StraightVertex x="-1.9" y="15.85"/>
+                    <StraightVertex x="-0.6" y="18.25"/>
+                    <StraightVertex x="0.3" y="18.85"/>
+                    <StraightVertex x="1.9" y="19.05"/>
+                    <StraightVertex x="1.9" y="-7.64999"/>
+                    <StraightVertex x="-1.2" y="-8.14999"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-0.5" y="-16.45"/>
+                    <StraightVertex x="1.9" y="-15.75"/>
+                    <StraightVertex x="1.9" y="-17.05"/>
+                    <StraightVertex x="0.1" y="-17.65"/>
+                    <StraightVertex x="-0.7" y="-19.05"/>
+                    <StraightVertex x="-1.2" y="-17.05"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF3B3D43" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="1.2" y="-240.95" name="detail_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.9" y="-17.45"/>
+                    <StraightVertex x="-1.9" y="-16.15"/>
+                    <StraightVertex x="-0.4" y="-16.15"/>
+                    <StraightVertex x="1.4" y="-16.95"/>
+                    <StraightVertex x="1.9" y="-17.65"/>
+                    <StraightVertex x="1.6" y="-18.75"/>
+                    <StraightVertex x="0.2" y="-17.75"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="1.9" y="-8.44998"/>
+                    <StraightVertex x="-1.9" y="-8.04999"/>
+                    <StraightVertex x="-1.9" y="17.85"/>
+                    <StraightVertex x="-1.9" y="18.65"/>
+                    <StraightVertex x="-0.9" y="18.75"/>
+                    <StraightVertex x="0.9" y="18.25"/>
+                    <StraightVertex x="1.9" y="16.75"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF1C1D20" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="0" y="-217.6" name="accent_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="12.2" y="-5.59999"/>
+                    <StraightVertex x="13.5" y="-2.39999"/>
+                    <StraightVertex x="16" y="2"/>
+                    <StraightVertex x="84.5" y="-7.09999"/>
+                    <StraightVertex x="84.4" y="-8.39999"/>
+                    <StraightVertex x="81.2" y="-14.3"/>
+                    <StraightVertex x="79.2" y="-14.9"/>
+                    <StraightVertex x="13.4" y="-6.09999"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-3.4" y="8"/>
+                    <StraightVertex x="-3.4" y="8.70001"/>
+                    <StraightVertex x="15" y="42.5"/>
+                    <StraightVertex x="29.3" y="40.6"/>
+                    <StraightVertex x="29.2" y="39.4"/>
+                    <StraightVertex x="11.6" y="6.40001"/>
+                    <StraightVertex x="9.6" y="5.8"/>
+                    <StraightVertex x="-2.1" y="7.40001"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="1.1" y="-13.2"/>
+                    <StraightVertex x="0.4" y="-14.5"/>
+                    <StraightVertex x="0.4" y="-12.1"/>
+                    <StraightVertex x="1.1" y="-12"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1" y="-17.1"/>
+                    <StraightVertex x="-1.7" y="-18.4"/>
+                    <StraightVertex x="-1.7" y="-11.9"/>
+                    <StraightVertex x="-1" y="-12"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-29.3" y="-40.3"/>
+                    <StraightVertex x="-29.2" y="-39.6"/>
+                    <StraightVertex x="-11.6" y="-6.7"/>
+                    <StraightVertex x="-10.9" y="-8.09999"/>
+                    <StraightVertex x="-9.6" y="-9.39999"/>
+                    <StraightVertex x="-5.6" y="-11.4"/>
+                    <StraightVertex x="-2.4" y="-11.8"/>
+                    <StraightVertex x="-2.4" y="-19.6"/>
+                    <StraightVertex x="-14.3" y="-41.9"/>
+                    <StraightVertex x="-16.3" y="-42.5"/>
+                    <StraightVertex x="-28" y="-40.9"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-17.4" y="-2"/>
+                    <StraightVertex x="-83.2" y="6.8"/>
+                    <StraightVertex x="-84.5" y="7.5"/>
+                    <StraightVertex x="-84.4" y="8.10001"/>
+                    <StraightVertex x="-80.6" y="15"/>
+                    <StraightVertex x="-12.1" y="5.8"/>
+                    <StraightVertex x="-12.2" y="4.40001"/>
+                    <StraightVertex x="-12.6" y="4.3"/>
+                    <StraightVertex x="-15.4" y="-1.39999"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFD9B998" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-33.55" y="-216" name="accent_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="51.25" y="2.60001"/>
+                    <StraightVertex x="51.45" y="1.3"/>
+                    <StraightVertex x="51.25" y="-0.600006"/>
+                    <StraightVertex x="49.85" y="-0.399994"/>
+                    <StraightVertex x="46.85" y="-5.8"/>
+                    <StraightVertex x="46.45" y="-5.60001"/>
+                    <StraightVertex x="49.25" y="2.2"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="29.55" y="8.3"/>
+                    <StraightVertex x="29.15" y="9.8"/>
+                    <StraightVertex x="29.55" y="10"/>
+                    <StraightVertex x="29.95" y="9.10001"/>
+                    <StraightVertex x="47.85" y="42.5"/>
+                    <StraightVertex x="50.15" y="43.2"/>
+                    <StraightVertex x="50.35" y="41.8"/>
+                    <StraightVertex x="50.15" y="39.9"/>
+                    <StraightVertex x="48.85" y="40.2"/>
+                    <StraightVertex x="48.45" y="39.6"/>
+                    <StraightVertex x="30.85" y="6.8"/>
+                    <StraightVertex x="30.65" y="5.10001"/>
+                    <StraightVertex x="29.85" y="7.3"/>
+                    <StraightVertex x="29.45" y="6.60001"/>
+                    <StraightVertex x="28.85" y="6.8"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="3.75" y="-40"/>
+                    <StraightVertex x="4.75" y="-37.9"/>
+                    <StraightVertex x="21.25" y="-7.10001"/>
+                    <StraightVertex x="22.35" y="-9.10001"/>
+                    <StraightVertex x="4.95" y="-41.4"/>
+                    <StraightVertex x="4.75" y="-43.2"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-47.65" y="14.9"/>
+                    <StraightVertex x="-45.35" y="15.6"/>
+                    <StraightVertex x="-45.15" y="14.2"/>
+                    <StraightVertex x="-45.35" y="12.3"/>
+                    <StraightVertex x="-46.75" y="12.6"/>
+                    <StraightVertex x="-47.15" y="12"/>
+                    <StraightVertex x="-50.15" y="6.3"/>
+                    <StraightVertex x="-50.35" y="4.60001"/>
+                    <StraightVertex x="-51.45" y="7.8"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFC99A6B" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="2.7" y="-200.2" name="accent_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="14.5" y="-14.5"/>
+                    <StraightVertex x="14.3" y="-13.2"/>
+                    <StraightVertex x="80.5" y="-22"/>
+                    <StraightVertex x="81.7" y="-22.6"/>
+                    <StraightVertex x="82.3" y="-24.6"/>
+                    <StraightVertex x="80.9" y="-27.4"/>
+                    <StraightVertex x="81" y="-25.2"/>
+                    <StraightVertex x="14.3" y="-16.3"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="13.2" y="24.2"/>
+                    <StraightVertex x="13.4" y="26"/>
+                    <StraightVertex x="13.2" y="27.4"/>
+                    <StraightVertex x="25.3" y="25.7"/>
+                    <StraightVertex x="26.5" y="25.1"/>
+                    <StraightVertex x="27.1" y="23.2"/>
+                    <StraightVertex x="25.8" y="20.4"/>
+                    <StraightVertex x="25.9" y="22.6"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-82.1" y="-1.59999"/>
+                    <StraightVertex x="-82.3" y="-0.199982"/>
+                    <StraightVertex x="-15.9" y="-9.09999"/>
+                    <StraightVertex x="-15.7" y="-10.1"/>
+                    <StraightVertex x="-14.4" y="-10.6"/>
+                    <StraightVertex x="-14.9" y="-12.3"/>
+                    <StraightVertex x="-16.6" y="-12.2"/>
+                    <StraightVertex x="-82.3" y="-3.39999"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFB17941" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="0" y="-241.4" name="body_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-11.5" y="15.3"/>
+                    <StraightVertex x="-14" y="20.1"/>
+                    <StraightVertex x="-13.8" y="20.2"/>
+                    <StraightVertex x="-11.4" y="17.6"/>
+                    <StraightVertex x="-10.1" y="20.1"/>
+                    <StraightVertex x="-5.8" y="22.2"/>
+                    <StraightVertex x="0" y="23"/>
+                    <StraightVertex x="5.8" y="22.2"/>
+                    <StraightVertex x="10.1" y="20.1"/>
+                    <StraightVertex x="11.4" y="17.6"/>
+                    <StraightVertex x="13.8" y="20.2"/>
+                    <StraightVertex x="14" y="20.1"/>
+                    <StraightVertex x="11.5" y="15.3"/>
+                    <StraightVertex x="10" y="13.8"/>
+                    <StraightVertex x="5.8" y="11.7"/>
+                    <StraightVertex x="2.4" y="11.2"/>
+                    <StraightVertex x="2.4" y="17.1"/>
+                    <StraightVertex x="1.1" y="18"/>
+                    <StraightVertex x="1.1" y="11.1"/>
+                    <StraightVertex x="0.4" y="11"/>
+                    <StraightVertex x="0.4" y="18.4"/>
+                    <StraightVertex x="0.1" y="18.5"/>
+                    <StraightVertex x="-1" y="18.4"/>
+                    <StraightVertex x="-1" y="11.1"/>
+                    <StraightVertex x="-1.7" y="11.2"/>
+                    <StraightVertex x="-1.7" y="18.1"/>
+                    <StraightVertex x="-2.3" y="17.2"/>
+                    <StraightVertex x="-2.4" y="11.2"/>
+                    <StraightVertex x="-5.8" y="11.7"/>
+                    <StraightVertex x="-10" y="13.8"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-10.5" y="-17.6"/>
+                    <StraightVertex x="-9" y="-14.9"/>
+                    <StraightVertex x="-5.1" y="-12.9"/>
+                    <StraightVertex x="0" y="-12.2"/>
+                    <StraightVertex x="5.1" y="-12.9"/>
+                    <StraightVertex x="9" y="-14.9"/>
+                    <StraightVertex x="10.5" y="-17.6"/>
+                    <StraightVertex x="9" y="-20.4"/>
+                    <StraightVertex x="5.1" y="-22.4"/>
+                    <StraightVertex x="0" y="-23"/>
+                    <StraightVertex x="-5.1" y="-22.4"/>
+                    <StraightVertex x="-9" y="-20.4"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="2.2" y="-17.9"/>
+                    <StraightVertex x="2.2" y="-17"/>
+                    <StraightVertex x="0.7" y="-16.4"/>
+                    <StraightVertex x="-1.3" y="-16.6"/>
+                    <StraightVertex x="-2.3" y="-17.2"/>
+                    <StraightVertex x="-2.1" y="-17.8"/>
+                    <StraightVertex x="-0.9" y="-18.8"/>
+                    <StraightVertex x="0.2" y="-18.9"/>
+                    <StraightVertex x="1.2" y="-18.6"/>
+                    <StraightVertex x="1.5" y="-18"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFFFFF" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-7.9" y="-231.75" name="body_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-3.5" y="-23.65"/>
+                    <StraightVertex x="-1.1" y="-19.15"/>
+                    <StraightVertex x="2.8" y="-17.15"/>
+                    <StraightVertex x="8.3" y="-16.45"/>
+                    <StraightVertex x="8.3" y="-22.55"/>
+                    <StraightVertex x="3" y="-23.25"/>
+                    <StraightVertex x="-0.599999" y="-25.05"/>
+                    <StraightVertex x="-2.2" y="-28.05"/>
+                    <StraightVertex x="-3.5" y="-25.55"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-8.1" y="16.55"/>
+                    <StraightVertex x="-7.2" y="16.95"/>
+                    <StraightVertex x="-5.9" y="19.35"/>
+                    <StraightVertex x="-8.3" y="19.65"/>
+                    <StraightVertex x="-8" y="20.35"/>
+                    <StraightVertex x="-5.5" y="20.15"/>
+                    <StraightVertex x="-4.9" y="19.85"/>
+                    <StraightVertex x="-4.7" y="20.55"/>
+                    <StraightVertex x="-5.8" y="20.95"/>
+                    <StraightVertex x="-5.9" y="21.85"/>
+                    <StraightVertex x="-7.1" y="21.95"/>
+                    <StraightVertex x="-5.3" y="25.35"/>
+                    <StraightVertex x="-5.4" y="24.25"/>
+                    <StraightVertex x="-0.0999994" y="26.95"/>
+                    <StraightVertex x="6.7" y="27.85"/>
+                    <StraightVertex x="4.7" y="23.95"/>
+                    <StraightVertex x="4.8" y="23.35"/>
+                    <StraightVertex x="7.3" y="27.85"/>
+                    <StraightVertex x="8.1" y="28.05"/>
+                    <StraightVertex x="5.2" y="22.55"/>
+                    <StraightVertex x="8.3" y="22.15"/>
+                    <StraightVertex x="8.2" y="12.65"/>
+                    <StraightVertex x="2.3" y="11.85"/>
+                    <StraightVertex x="-1.7" y="9.85001"/>
+                    <StraightVertex x="-3.4" y="6.75"/>
+                    <StraightVertex x="-5.3" y="8.85001"/>
+                    <StraightVertex x="-7.3" y="14.55"/>
+                    <StraightVertex x="-5.3" y="18.25"/>
+                    <StraightVertex x="-5.5" y="18.75"/>
+                    <StraightVertex x="-7.5" y="14.95"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-4.9" y="19.75"/>
+                    <StraightVertex x="-5.3" y="19.05"/>
+                    <StraightVertex x="-5" y="19.05"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFF7F1E6" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="8.05" y="-233.55" name="body_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-8.45" y="14.45"/>
+                    <StraightVertex x="-8.35" y="23.95"/>
+                    <StraightVertex x="2.55" y="22.65"/>
+                    <StraightVertex x="2.95" y="22.85"/>
+                    <StraightVertex x="4.85" y="26.25"/>
+                    <StraightVertex x="5.95" y="25.75"/>
+                    <StraightVertex x="8.15" y="21.65"/>
+                    <StraightVertex x="8.45" y="19.75"/>
+                    <StraightVertex x="5.15" y="10.65"/>
+                    <StraightVertex x="3.25" y="8.54999"/>
+                    <StraightVertex x="1.55" y="11.65"/>
+                    <StraightVertex x="-2.45" y="13.65"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-8.35" y="-20.75"/>
+                    <StraightVertex x="-8.35" y="-14.65"/>
+                    <StraightVertex x="-2.95" y="-15.35"/>
+                    <StraightVertex x="0.95" y="-17.35"/>
+                    <StraightVertex x="3.35" y="-21.85"/>
+                    <StraightVertex x="3.35" y="-23.75"/>
+                    <StraightVertex x="2.05" y="-26.25"/>
+                    <StraightVertex x="0.45" y="-23.25"/>
+                    <StraightVertex x="-3.15" y="-21.45"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFE7D5B4" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+        </Node>
+        <Node name="r3" id="26:13">
+            <Shape x="0" y="-205.8" name="glow_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="7.1" y="1.2"/>
+                    <StraightVertex x="10.4" y="0.300003"/>
+                    <StraightVertex x="10.3" y="0.100006"/>
+                    <StraightVertex x="11.7" y="-1.2"/>
+                    <StraightVertex x="7.1" y="0.199997"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-11.7" y="-1.2"/>
+                    <StraightVertex x="-10.3" y="0.100006"/>
+                    <StraightVertex x="-10.4" y="0.300003"/>
+                    <StraightVertex x="-7.6" y="1"/>
+                    <StraightVertex x="-7.6" y="0"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFF7E0" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="-10.7" y="-204.9" name="glow_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-3.1" y="-2.10001"/>
+                    <StraightVertex x="-2.2" y="0"/>
+                    <StraightVertex x="2.5" y="4.09999"/>
+                    <StraightVertex x="3.1" y="4.29999"/>
+                    <StraightVertex x="3.1" y="-0.600006"/>
+                    <StraightVertex x="-0.3" y="-1.90001"/>
+                    <StraightVertex x="-3.1" y="-4.3"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFE6A3" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="10.45" y="-204.8" name="glow_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-3.35" y="-0.500015"/>
+                    <StraightVertex x="-3.35" y="4.39999"/>
+                    <StraightVertex x="-2.25" y="3.99998"/>
+                    <StraightVertex x="2.45" y="-0.100006"/>
+                    <StraightVertex x="3.35" y="-2.20001"/>
+                    <StraightVertex x="3.35" y="-4.40001"/>
+                    <StraightVertex x="0.55" y="-2.00002"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFD461" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="0" y="-259.4" name="detail_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-2" y="-0.399994"/>
+                    <StraightVertex x="-2.8" y="-0.200012"/>
+                    <StraightVertex x="-2.7" y="0.799988"/>
+                    <StraightVertex x="-1.1" y="1.60001"/>
+                    <StraightVertex x="1.1" y="1.60001"/>
+                    <StraightVertex x="2.7" y="0.799988"/>
+                    <StraightVertex x="2.8" y="-0.200012"/>
+                    <StraightVertex x="2" y="-0.399994"/>
+                    <StraightVertex x="2" y="-1"/>
+                    <StraightVertex x="0.8" y="-1.60001"/>
+                    <StraightVertex x="-0.8" y="-1.60001"/>
+                    <StraightVertex x="-2" y="-1"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF585B64" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-1.35" y="-241.25" name="detail_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-0.75" y="-16.25"/>
+                    <StraightVertex x="1.85" y="-15.75"/>
+                    <StraightVertex x="1.25" y="-17.45"/>
+                    <StraightVertex x="0.45" y="-17.35"/>
+                    <StraightVertex x="-0.75" y="-17.95"/>
+                    <StraightVertex x="-0.85" y="-19.15"/>
+                    <StraightVertex x="-1.85" y="-17.55"/>
+                    <StraightVertex x="-1.45" y="-16.85"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="1.75" y="-7.85001"/>
+                    <StraightVertex x="-1.75" y="-8.05"/>
+                    <StraightVertex x="-1.75" y="16.85"/>
+                    <StraightVertex x="-1.35" y="18.05"/>
+                    <StraightVertex x="-0.85" y="18.55"/>
+                    <StraightVertex x="1.15" y="19.15"/>
+                    <StraightVertex x="1.75" y="18.35"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF3B3D43" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="1.1" y="-241.3" name="detail_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-0.2" y="-17.3"/>
+                    <StraightVertex x="-1.9" y="-17.3"/>
+                    <StraightVertex x="-1.3" y="-15.7"/>
+                    <StraightVertex x="1" y="-16.2"/>
+                    <StraightVertex x="1.7" y="-16.8"/>
+                    <StraightVertex x="2.1" y="-17.5"/>
+                    <StraightVertex x="1.1" y="-19.1"/>
+                    <StraightVertex x="1" y="-17.9"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.4" y="18.2"/>
+                    <StraightVertex x="-2.1" y="19.1"/>
+                    <StraightVertex x="-0.7" y="19.1"/>
+                    <StraightVertex x="1.1" y="18.6"/>
+                    <StraightVertex x="1.1" y="19"/>
+                    <StraightVertex x="2" y="16.9"/>
+                    <StraightVertex x="2" y="-8.00002"/>
+                    <StraightVertex x="-1.4" y="-7.80002"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF1C1D20" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="0" y="-212.85" name="accent_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="14.2" y="-5.64999"/>
+                    <StraightVertex x="15.2" y="-2.45"/>
+                    <StraightVertex x="14.1" y="-2.04999"/>
+                    <StraightVertex x="14.6" y="-0.75"/>
+                    <StraightVertex x="85.4" y="-0.75"/>
+                    <StraightVertex x="85.8" y="-1.84999"/>
+                    <StraightVertex x="85.8" y="-7.95"/>
+                    <StraightVertex x="85.4" y="-8.54999"/>
+                    <StraightVertex x="84.1" y="-8.95"/>
+                    <StraightVertex x="15.9" y="-8.95"/>
+                    <StraightVertex x="14.6" y="-8.54999"/>
+                    <StraightVertex x="14.2" y="-7.95"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-7.8" y="3.05"/>
+                    <StraightVertex x="-7.8" y="37.15"/>
+                    <StraightVertex x="-7.4" y="38.25"/>
+                    <StraightVertex x="7.4" y="38.25"/>
+                    <StraightVertex x="7.8" y="37.15"/>
+                    <StraightVertex x="7.8" y="3.05"/>
+                    <StraightVertex x="7.4" y="2.45001"/>
+                    <StraightVertex x="6.1" y="2.05"/>
+                    <StraightVertex x="-6.1" y="2.05"/>
+                    <StraightVertex x="-7.4" y="2.45001"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="1.6" y="-16.75"/>
+                    <StraightVertex x="2.9" y="-16.75"/>
+                    <StraightVertex x="7.8" y="-15.35"/>
+                    <StraightVertex x="7.8" y="-38.25"/>
+                    <StraightVertex x="7" y="-37.55"/>
+                    <StraightVertex x="2.6" y="-36.25"/>
+                    <StraightVertex x="1.6" y="-36.25"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-2.3" y="-16.75"/>
+                    <StraightVertex x="-1.6" y="-16.75"/>
+                    <StraightVertex x="-1.6" y="-36.25"/>
+                    <StraightVertex x="-2.3" y="-36.25"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-7.8" y="-38.25"/>
+                    <StraightVertex x="-7.8" y="-19.15"/>
+                    <StraightVertex x="-7.8" y="-15.35"/>
+                    <StraightVertex x="-2.4" y="-16.75"/>
+                    <StraightVertex x="-2.4" y="-36.25"/>
+                    <StraightVertex x="-7" y="-37.55"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-15.9" y="-8.95"/>
+                    <StraightVertex x="-84.1" y="-8.95"/>
+                    <StraightVertex x="-85.4" y="-8.54999"/>
+                    <StraightVertex x="-85.8" y="-7.95"/>
+                    <StraightVertex x="-85.8" y="-1.84999"/>
+                    <StraightVertex x="-85.4" y="-0.75"/>
+                    <StraightVertex x="-14.6" y="-0.75"/>
+                    <StraightVertex x="-14.1" y="-2.04999"/>
+                    <StraightVertex x="-15.2" y="-2.45"/>
+                    <StraightVertex x="-14.2" y="-5.64999"/>
+                    <StraightVertex x="-14.2" y="-7.95"/>
+                    <StraightVertex x="-14.6" y="-8.54999"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFD9B998" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-34.95" y="-211.85" name="accent_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="50.05" y="0.0500031"/>
+                    <StraightVertex x="49.75" y="0.25"/>
+                    <StraightVertex x="51.35" y="0.75"/>
+                    <StraightVertex x="51.25" y="-2.54999"/>
+                    <StraightVertex x="50.05" y="-2.45"/>
+                    <StraightVertex x="49.55" y="-3.84999"/>
+                    <StraightVertex x="49.15" y="-2.84999"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="48.75" y="-7.95"/>
+                    <StraightVertex x="49.85" y="-4.95"/>
+                    <StraightVertex x="49.85" y="-10.45"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="26.65" y="3.25"/>
+                    <StraightVertex x="26.55" y="37.35"/>
+                    <StraightVertex x="27.55" y="39.25"/>
+                    <StraightVertex x="29.35" y="39.75"/>
+                    <StraightVertex x="29.35" y="36.45"/>
+                    <StraightVertex x="28.05" y="36.55"/>
+                    <StraightVertex x="27.85" y="36.05"/>
+                    <StraightVertex x="27.85" y="0.550003"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="26.55" y="-16.15"/>
+                    <StraightVertex x="27.85" y="-16.55"/>
+                    <StraightVertex x="27.85" y="-33.95"/>
+                    <StraightVertex x="27.85" y="-38.65"/>
+                    <StraightVertex x="26.55" y="-39.75"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-50.15" y="-10.45"/>
+                    <StraightVertex x="-51.35" y="-7.75"/>
+                    <StraightVertex x="-51.35" y="-1.54999"/>
+                    <StraightVertex x="-50.45" y="0.25"/>
+                    <StraightVertex x="-48.65" y="0.75"/>
+                    <StraightVertex x="-48.65" y="-2.54999"/>
+                    <StraightVertex x="-49.95" y="-2.45"/>
+                    <StraightVertex x="-50.15" y="-2.95"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFC99A6B" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="1" y="-211.9" name="accent_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="14.6" y="-2.5"/>
+                    <StraightVertex x="14.7" y="0.699997"/>
+                    <StraightVertex x="83.1" y="0.699997"/>
+                    <StraightVertex x="84.4" y="0.299988"/>
+                    <StraightVertex x="85.3" y="-1.5"/>
+                    <StraightVertex x="85.3" y="-7.70001"/>
+                    <StraightVertex x="84.1" y="-10.4"/>
+                    <StraightVertex x="83.9" y="-2.40001"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-7.3" y="36.5"/>
+                    <StraightVertex x="-7.3" y="39.7"/>
+                    <StraightVertex x="5.1" y="39.7"/>
+                    <StraightVertex x="6.4" y="39.3"/>
+                    <StraightVertex x="7" y="38.2"/>
+                    <StraightVertex x="7.4" y="38.9"/>
+                    <StraightVertex x="7.4" y="3.29999"/>
+                    <StraightVertex x="6.1" y="0.599991"/>
+                    <StraightVertex x="5.9" y="36.6"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="6.1" y="-38.6"/>
+                    <StraightVertex x="6.1" y="-16.5"/>
+                    <StraightVertex x="7.3" y="-16.1"/>
+                    <StraightVertex x="7.3" y="-39.7"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-14.8" y="-7.90001"/>
+                    <StraightVertex x="-15.9" y="-10.4"/>
+                    <StraightVertex x="-15.9" y="-4.90001"/>
+                    <StraightVertex x="-15.8" y="-4.90001"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-85.3" y="-2.5"/>
+                    <StraightVertex x="-85.3" y="0.699997"/>
+                    <StraightVertex x="-16.9" y="0.699997"/>
+                    <StraightVertex x="-16.3" y="0.5"/>
+                    <StraightVertex x="-15.2" y="-2.8"/>
+                    <StraightVertex x="-15.6" y="-3.8"/>
+                    <StraightVertex x="-16.1" y="-2.40001"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFB17941" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="0" y="-240.2" name="body_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-2.4" y="9.89999"/>
+                    <StraightVertex x="-8.2" y="11.4"/>
+                    <StraightVertex x="-12.8" y="15.7"/>
+                    <StraightVertex x="-12.8" y="20.2"/>
+                    <StraightVertex x="-10.9" y="17.7"/>
+                    <StraightVertex x="-8.2" y="20.1"/>
+                    <StraightVertex x="-3.3" y="21.5"/>
+                    <StraightVertex x="-3.7" y="24.1"/>
+                    <StraightVertex x="3.7" y="24.1"/>
+                    <StraightVertex x="3.3" y="21.5"/>
+                    <StraightVertex x="8.2" y="20.1"/>
+                    <StraightVertex x="10.9" y="17.7"/>
+                    <StraightVertex x="12.8" y="20.2"/>
+                    <StraightVertex x="12.8" y="15.7"/>
+                    <StraightVertex x="11.2" y="14"/>
+                    <StraightVertex x="8.2" y="11.4"/>
+                    <StraightVertex x="2.9" y="9.89999"/>
+                    <StraightVertex x="1.6" y="9.89999"/>
+                    <StraightVertex x="1.6" y="17"/>
+                    <StraightVertex x="-0.3" y="17.3"/>
+                    <StraightVertex x="-1.6" y="17"/>
+                    <StraightVertex x="-1.6" y="9.89999"/>
+                    <StraightVertex x="-2.3" y="9.89999"/>
+                    <StraightVertex x="-2.3" y="15.9"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-10.1" y="-20.3"/>
+                    <StraightVertex x="-10.1" y="-17.4"/>
+                    <StraightVertex x="-7.3" y="-15"/>
+                    <StraightVertex x="-2.7" y="-13.6"/>
+                    <StraightVertex x="2.7" y="-13.6"/>
+                    <StraightVertex x="7.3" y="-15"/>
+                    <StraightVertex x="10.1" y="-17.4"/>
+                    <StraightVertex x="10.1" y="-20.3"/>
+                    <StraightVertex x="7.3" y="-22.7"/>
+                    <StraightVertex x="2.7" y="-24.1"/>
+                    <StraightVertex x="-2.7" y="-24.1"/>
+                    <StraightVertex x="-7.3" y="-22.7"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="1.3" y="-19.7"/>
+                    <StraightVertex x="1.3" y="-19"/>
+                    <StraightVertex x="2.4" y="-18.6"/>
+                    <StraightVertex x="1.8" y="-17.9"/>
+                    <StraightVertex x="1" y="-17.7"/>
+                    <StraightVertex x="-1" y="-17.7"/>
+                    <StraightVertex x="-1.8" y="-17.9"/>
+                    <StraightVertex x="-2.4" y="-18.6"/>
+                    <StraightVertex x="-1.3" y="-19"/>
+                    <StraightVertex x="-1.3" y="-19.7"/>
+                    <StraightVertex x="-0.6" y="-20.1"/>
+                    <StraightVertex x="0.6" y="-20.1"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFFFFF" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-9.1" y="-233.45" name="body_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.9" y="-25.25"/>
+                    <StraightVertex x="-1.9" y="-20.55"/>
+                    <StraightVertex x="-0.9" y="-18.65"/>
+                    <StraightVertex x="1.8" y="-16.35"/>
+                    <StraightVertex x="6.9" y="-14.85"/>
+                    <StraightVertex x="6.6" y="-16.75"/>
+                    <StraightVertex x="6.9" y="-20.95"/>
+                    <StraightVertex x="2.1" y="-22.35"/>
+                    <StraightVertex x="-0.299999" y="-24.45"/>
+                    <StraightVertex x="-0.299999" y="-28.35"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-6.9" y="21.85"/>
+                    <StraightVertex x="-6.5" y="23.65"/>
+                    <StraightVertex x="-2.3" y="27.35"/>
+                    <StraightVertex x="1.5" y="28.35"/>
+                    <StraightVertex x="1.5" y="25.05"/>
+                    <StraightVertex x="2.2" y="23.65"/>
+                    <StraightVertex x="5.6" y="23.55"/>
+                    <StraightVertex x="6.6" y="14.25"/>
+                    <StraightVertex x="1.2" y="12.75"/>
+                    <StraightVertex x="-1.9" y="9.95"/>
+                    <StraightVertex x="-3" y="11.45"/>
+                    <StraightVertex x="-3.1" y="7.34999"/>
+                    <StraightVertex x="-6.8" y="17.55"/>
+                    <StraightVertex x="-6.8" y="18.65"/>
+                    <StraightVertex x="-5.9" y="18.95"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFF7F1E6" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="5.85" y="-233.35" name="body_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-9.55" y="16.55"/>
+                    <StraightVertex x="-10.05" y="23.45"/>
+                    <StraightVertex x="1.05" y="23.55"/>
+                    <StraightVertex x="1.25" y="28.45"/>
+                    <StraightVertex x="5.55" y="27.25"/>
+                    <StraightVertex x="9.75" y="23.55"/>
+                    <StraightVertex x="10.05" y="21.35"/>
+                    <StraightVertex x="9.15" y="18.85"/>
+                    <StraightVertex x="10.05" y="18.55"/>
+                    <StraightVertex x="10.05" y="17.45"/>
+                    <StraightVertex x="6.35" y="7.24998"/>
+                    <StraightVertex x="6.25" y="11.35"/>
+                    <StraightVertex x="5.15" y="9.84999"/>
+                    <StraightVertex x="2.05" y="12.65"/>
+                    <StraightVertex x="-3.35" y="14.15"/>
+                    <StraightVertex x="-2.95" y="16.55"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-9.05" y="-18.55"/>
+                    <StraightVertex x="-8.75" y="-15.05"/>
+                    <StraightVertex x="-3.15" y="-15.05"/>
+                    <StraightVertex x="1.45" y="-16.45"/>
+                    <StraightVertex x="4.15" y="-18.75"/>
+                    <StraightVertex x="5.15" y="-20.65"/>
+                    <StraightVertex x="5.15" y="-25.35"/>
+                    <StraightVertex x="3.55" y="-28.45"/>
+                    <StraightVertex x="3.55" y="-24.55"/>
+                    <StraightVertex x="1.15" y="-22.45"/>
+                    <StraightVertex x="-3.25" y="-21.15"/>
+                    <StraightVertex x="-8.75" y="-21.15"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFE7D5B4" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+        </Node>
+        <Node name="r2" id="26:12">
+            <Shape x="6.85" y="-205.75" name="glow_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-5.95" y="2.25"/>
+                    <StraightVertex x="0.65" y="1.35001"/>
+                    <StraightVertex x="5.25" y="-0.850006"/>
+                    <StraightVertex x="5.75" y="-1.35001"/>
+                    <StraightVertex x="5.55" y="-1.55"/>
+                    <StraightVertex x="5.95" y="-2.25"/>
+                    <StraightVertex x="0.95" y="0.25"/>
+                    <StraightVertex x="-5.25" y="1.05"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFF7E0" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="-6.95" y="-203.9" name="glow_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="7.35" y="4.89999"/>
+                    <StraightVertex x="7.35" y="1.5"/>
+                    <StraightVertex x="5.55" y="4.7"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="7.35" y="-0.900009"/>
+                    <StraightVertex x="4.35" y="4.5"/>
+                    <StraightVertex x="5.15" y="4.59999"/>
+                    <StraightVertex x="7.35" y="0.599991"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-7.35" y="-4.90001"/>
+                    <StraightVertex x="-6.35" y="-2.60001"/>
+                    <StraightVertex x="-5.65" y="-4"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFE6A3" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="7" y="-204.35" name="glow_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-7.3" y="3.25"/>
+                    <StraightVertex x="-7.3" y="5.35001"/>
+                    <StraightVertex x="-1.2" y="4.55"/>
+                    <StraightVertex x="3.1" y="2.35001"/>
+                    <StraightVertex x="4.6" y="1.05"/>
+                    <StraightVertex x="6.4" y="-2.45"/>
+                    <StraightVertex x="6.9" y="-2.45"/>
+                    <StraightVertex x="7.3" y="-5.34999"/>
+                    <StraightVertex x="6.6" y="-5.34999"/>
+                    <StraightVertex x="6.4" y="-3.95"/>
+                    <StraightVertex x="-0.2" y="-0.649994"/>
+                    <StraightVertex x="-5.7" y="0.150009"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-6.2" y="0.150009"/>
+                    <StraightVertex x="-7.1" y="0.25"/>
+                    <StraightVertex x="-7.3" y="0.850006"/>
+                    <StraightVertex x="-7.3" y="2.35001"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFD461" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="-0.05" y="-259.35" name="detail_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.95" y="-0.649994"/>
+                    <StraightVertex x="-2.65" y="-0.649994"/>
+                    <StraightVertex x="-2.95" y="0.25"/>
+                    <StraightVertex x="-1.65" y="1.35001"/>
+                    <StraightVertex x="0.45" y="1.64999"/>
+                    <StraightVertex x="2.35" y="1.05002"/>
+                    <StraightVertex x="2.95" y="-0.149994"/>
+                    <StraightVertex x="1.25" y="-1.44998"/>
+                    <StraightVertex x="-0.25" y="-1.64999"/>
+                    <StraightVertex x="-1.55" y="-1.25"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF585B64" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-1.2" y="-241" name="detail_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.4" y="-16.8"/>
+                    <StraightVertex x="0.4" y="-16.1"/>
+                    <StraightVertex x="1.9" y="-16.1"/>
+                    <StraightVertex x="1.9" y="-17.4"/>
+                    <StraightVertex x="-0.2" y="-17.7"/>
+                    <StraightVertex x="-1.6" y="-18.7"/>
+                    <StraightVertex x="-1.9" y="-17.6"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.9" y="16.8"/>
+                    <StraightVertex x="-0.9" y="18.3"/>
+                    <StraightVertex x="0.2" y="18.7"/>
+                    <StraightVertex x="1.9" y="18.7"/>
+                    <StraightVertex x="1.9" y="-8"/>
+                    <StraightVertex x="-1.9" y="-8.39999"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF3B3D43" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="1.55" y="-241.25" name="detail_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.55" y="-17.05"/>
+                    <StraightVertex x="-1.55" y="-15.75"/>
+                    <StraightVertex x="-0.05" y="-16.05"/>
+                    <StraightVertex x="1.55" y="-16.95"/>
+                    <StraightVertex x="1.05" y="-19.05"/>
+                    <StraightVertex x="0.25" y="-17.65"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="1.55" y="-8.14999"/>
+                    <StraightVertex x="-1.55" y="-7.64999"/>
+                    <StraightVertex x="-1.55" y="19.05"/>
+                    <StraightVertex x="-0.55" y="19.05"/>
+                    <StraightVertex x="0.75" y="18.45"/>
+                    <StraightVertex x="0.75" y="18.95"/>
+                    <StraightVertex x="1.35" y="18.95"/>
+                    <StraightVertex x="1.55" y="16.65"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF1C1D20" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="0" y="-217.6" name="accent_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="12.6" y="4.3"/>
+                    <StraightVertex x="12.2" y="4.40001"/>
+                    <StraightVertex x="12.1" y="5.8"/>
+                    <StraightVertex x="80.6" y="15"/>
+                    <StraightVertex x="84.4" y="8.10001"/>
+                    <StraightVertex x="84.5" y="7.5"/>
+                    <StraightVertex x="83.2" y="6.8"/>
+                    <StraightVertex x="17.4" y="-2"/>
+                    <StraightVertex x="15.4" y="-1.39999"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="2.3" y="-19.5"/>
+                    <StraightVertex x="2.3" y="-11.8"/>
+                    <StraightVertex x="5.6" y="-11.4"/>
+                    <StraightVertex x="9.6" y="-9.39999"/>
+                    <StraightVertex x="10.9" y="-8.09999"/>
+                    <StraightVertex x="11.6" y="-6.7"/>
+                    <StraightVertex x="29.2" y="-39.6"/>
+                    <StraightVertex x="29.3" y="-40.3"/>
+                    <StraightVertex x="28" y="-40.9"/>
+                    <StraightVertex x="16.3" y="-42.5"/>
+                    <StraightVertex x="14.3" y="-41.9"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-11.6" y="6.40001"/>
+                    <StraightVertex x="-29.2" y="39.4"/>
+                    <StraightVertex x="-29.3" y="40.6"/>
+                    <StraightVertex x="-15" y="42.5"/>
+                    <StraightVertex x="3.4" y="8.60001"/>
+                    <StraightVertex x="3.4" y="8"/>
+                    <StraightVertex x="2.1" y="7.40001"/>
+                    <StraightVertex x="-9.6" y="5.8"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="1.7" y="-11.9"/>
+                    <StraightVertex x="1.7" y="-18.4"/>
+                    <StraightVertex x="1" y="-17.1"/>
+                    <StraightVertex x="1" y="-12"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-0.4" y="-14.5"/>
+                    <StraightVertex x="-1.1" y="-13.2"/>
+                    <StraightVertex x="-1.1" y="-12"/>
+                    <StraightVertex x="-0.4" y="-12.1"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-84.5" y="-7.09999"/>
+                    <StraightVertex x="-16" y="2"/>
+                    <StraightVertex x="-13.5" y="-2.39999"/>
+                    <StraightVertex x="-12.2" y="-5.59999"/>
+                    <StraightVertex x="-13.4" y="-6.09999"/>
+                    <StraightVertex x="-79.2" y="-14.9"/>
+                    <StraightVertex x="-81.2" y="-14.3"/>
+                    <StraightVertex x="-84.4" y="-8.39999"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFD9B998" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-2.7" y="-200.2" name="accent_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="14.9" y="-12.3"/>
+                    <StraightVertex x="14.4" y="-10.6"/>
+                    <StraightVertex x="15.7" y="-10.1"/>
+                    <StraightVertex x="15.9" y="-9.09999"/>
+                    <StraightVertex x="82.3" y="-0.199982"/>
+                    <StraightVertex x="82.1" y="-1.59999"/>
+                    <StraightVertex x="82.3" y="-3.39999"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-13.2" y="24.2"/>
+                    <StraightVertex x="-25.9" y="22.6"/>
+                    <StraightVertex x="-25.8" y="20.4"/>
+                    <StraightVertex x="-27.1" y="23.2"/>
+                    <StraightVertex x="-26.5" y="25.1"/>
+                    <StraightVertex x="-25.3" y="25.7"/>
+                    <StraightVertex x="-13.2" y="27.4"/>
+                    <StraightVertex x="-13.4" y="26"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-81.7" y="-22.6"/>
+                    <StraightVertex x="-79.9" y="-21.8"/>
+                    <StraightVertex x="-14.3" y="-13.2"/>
+                    <StraightVertex x="-14.5" y="-14.5"/>
+                    <StraightVertex x="-14.3" y="-16.3"/>
+                    <StraightVertex x="-81" y="-25.2"/>
+                    <StraightVertex x="-80.9" y="-27.4"/>
+                    <StraightVertex x="-82.3" y="-24.6"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFC99A6B" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="33.55" y="-215.65" name="accent_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="45.35" y="11.95"/>
+                    <StraightVertex x="45.15" y="13.85"/>
+                    <StraightVertex x="45.35" y="15.25"/>
+                    <StraightVertex x="47.65" y="14.55"/>
+                    <StraightVertex x="51.45" y="7.45001"/>
+                    <StraightVertex x="50.35" y="4.25002"/>
+                    <StraightVertex x="50.15" y="5.95001"/>
+                    <StraightVertex x="47.15" y="11.65"/>
+                    <StraightVertex x="46.75" y="12.25"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-22.35" y="-9.45"/>
+                    <StraightVertex x="-21.25" y="-7.45"/>
+                    <StraightVertex x="-4.15" y="-39.55"/>
+                    <StraightVertex x="-3.75" y="-38.65"/>
+                    <StraightVertex x="-3.35" y="-38.85"/>
+                    <StraightVertex x="-3.75" y="-40.45"/>
+                    <StraightVertex x="-3.55" y="-40.85"/>
+                    <StraightVertex x="-3.85" y="-41.05"/>
+                    <StraightVertex x="-4.75" y="-43.55"/>
+                    <StraightVertex x="-4.95" y="-41.75"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-48.85" y="42.55"/>
+                    <StraightVertex x="-49.25" y="43.35"/>
+                    <StraightVertex x="-48.65" y="43.55"/>
+                    <StraightVertex x="-28.85" y="6.45001"/>
+                    <StraightVertex x="-29.45" y="6.25002"/>
+                    <StraightVertex x="-29.85" y="6.95001"/>
+                    <StraightVertex x="-30.65" y="4.75002"/>
+                    <StraightVertex x="-30.85" y="6.45001"/>
+                    <StraightVertex x="-48.45" y="39.25"/>
+                    <StraightVertex x="-48.85" y="39.85"/>
+                    <StraightVertex x="-50.15" y="39.55"/>
+                    <StraightVertex x="-50.35" y="41.45"/>
+                    <StraightVertex x="-50.15" y="42.85"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-51.45" y="0.950012"/>
+                    <StraightVertex x="-51.25" y="2.25002"/>
+                    <StraightVertex x="-49.25" y="1.85001"/>
+                    <StraightVertex x="-46.45" y="-5.95"/>
+                    <StraightVertex x="-46.85" y="-6.14999"/>
+                    <StraightVertex x="-49.85" y="-0.749985"/>
+                    <StraightVertex x="-51.25" y="-0.949997"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFB17941" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="0" y="-241.4" name="body_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-10" y="13.8"/>
+                    <StraightVertex x="-11.5" y="15.3"/>
+                    <StraightVertex x="-14" y="20.1"/>
+                    <StraightVertex x="-13.8" y="20.2"/>
+                    <StraightVertex x="-11.4" y="17.6"/>
+                    <StraightVertex x="-10.1" y="20.1"/>
+                    <StraightVertex x="-5.8" y="22.2"/>
+                    <StraightVertex x="0" y="23"/>
+                    <StraightVertex x="5.8" y="22.2"/>
+                    <StraightVertex x="10.1" y="20.1"/>
+                    <StraightVertex x="11.4" y="17.6"/>
+                    <StraightVertex x="13.8" y="20.2"/>
+                    <StraightVertex x="14" y="20.1"/>
+                    <StraightVertex x="11.5" y="15.3"/>
+                    <StraightVertex x="10" y="13.8"/>
+                    <StraightVertex x="5.8" y="11.7"/>
+                    <StraightVertex x="2.3" y="11.2"/>
+                    <StraightVertex x="2.3" y="17.2"/>
+                    <StraightVertex x="1.7" y="18.1"/>
+                    <StraightVertex x="1.7" y="11.2"/>
+                    <StraightVertex x="1" y="11.1"/>
+                    <StraightVertex x="0.9" y="18.5"/>
+                    <StraightVertex x="-0.4" y="18.5"/>
+                    <StraightVertex x="-0.4" y="11"/>
+                    <StraightVertex x="-1.1" y="11.1"/>
+                    <StraightVertex x="-1.1" y="18.4"/>
+                    <StraightVertex x="-2.1" y="17.8"/>
+                    <StraightVertex x="-2.1" y="11.2"/>
+                    <StraightVertex x="-5.8" y="11.7"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-10.5" y="-17.6"/>
+                    <StraightVertex x="-9" y="-14.9"/>
+                    <StraightVertex x="-5.1" y="-12.9"/>
+                    <StraightVertex x="0" y="-12.2"/>
+                    <StraightVertex x="5.1" y="-12.9"/>
+                    <StraightVertex x="9" y="-14.9"/>
+                    <StraightVertex x="10.5" y="-17.6"/>
+                    <StraightVertex x="9" y="-20.4"/>
+                    <StraightVertex x="5.1" y="-22.4"/>
+                    <StraightVertex x="0" y="-23"/>
+                    <StraightVertex x="-5.1" y="-22.4"/>
+                    <StraightVertex x="-9" y="-20.4"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-0.7" y="-16.4"/>
+                    <StraightVertex x="-2.3" y="-17.3"/>
+                    <StraightVertex x="-2.2" y="-17.9"/>
+                    <StraightVertex x="-1.5" y="-18"/>
+                    <StraightVertex x="-1.2" y="-18.6"/>
+                    <StraightVertex x="-0.2" y="-18.9"/>
+                    <StraightVertex x="0.9" y="-18.8"/>
+                    <StraightVertex x="2.1" y="-17.8"/>
+                    <StraightVertex x="2.3" y="-17.2"/>
+                    <StraightVertex x="2" y="-16.9"/>
+                    <StraightVertex x="1.3" y="-16.6"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFFFFF" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-8.05" y="-233.55" name="body_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-3.25" y="-21.85"/>
+                    <StraightVertex x="-0.95" y="-17.35"/>
+                    <StraightVertex x="2.95" y="-15.35"/>
+                    <StraightVertex x="8.45" y="-14.65"/>
+                    <StraightVertex x="8.45" y="-20.75"/>
+                    <StraightVertex x="3.15" y="-21.45"/>
+                    <StraightVertex x="-0.45" y="-23.25"/>
+                    <StraightVertex x="-2.05" y="-26.25"/>
+                    <StraightVertex x="-3.25" y="-23.75"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-8.45" y="19.75"/>
+                    <StraightVertex x="-8.15" y="21.65"/>
+                    <StraightVertex x="-5.95" y="25.75"/>
+                    <StraightVertex x="-4.85" y="26.25"/>
+                    <StraightVertex x="-2.95" y="22.85"/>
+                    <StraightVertex x="-2.55" y="22.65"/>
+                    <StraightVertex x="8.45" y="23.95"/>
+                    <StraightVertex x="8.45" y="14.45"/>
+                    <StraightVertex x="2.45" y="13.65"/>
+                    <StraightVertex x="-1.55" y="11.65"/>
+                    <StraightVertex x="-3.25" y="8.54999"/>
+                    <StraightVertex x="-5.15" y="10.65"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFF7F1E6" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="7.85" y="-231.75" name="body_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-8.15" y="12.65"/>
+                    <StraightVertex x="-8.15" y="22.15"/>
+                    <StraightVertex x="-5.05" y="22.55"/>
+                    <StraightVertex x="-4.65" y="23.95"/>
+                    <StraightVertex x="-6.75" y="27.85"/>
+                    <StraightVertex x="0.15" y="26.95"/>
+                    <StraightVertex x="5.45" y="24.25"/>
+                    <StraightVertex x="5.35" y="25.35"/>
+                    <StraightVertex x="7.15" y="21.95"/>
+                    <StraightVertex x="5.95" y="21.55"/>
+                    <StraightVertex x="7.25" y="21.75"/>
+                    <StraightVertex x="7.65" y="21.15"/>
+                    <StraightVertex x="5.95" y="20.85"/>
+                    <StraightVertex x="5.95" y="19.35"/>
+                    <StraightVertex x="7.25" y="16.95"/>
+                    <StraightVertex x="8.15" y="16.55"/>
+                    <StraightVertex x="7.55" y="14.95"/>
+                    <StraightVertex x="5.55" y="18.75"/>
+                    <StraightVertex x="5.35" y="18.25"/>
+                    <StraightVertex x="7.35" y="14.55"/>
+                    <StraightVertex x="5.35" y="8.85001"/>
+                    <StraightVertex x="3.45" y="6.75"/>
+                    <StraightVertex x="1.75" y="9.85001"/>
+                    <StraightVertex x="-2.25" y="11.85"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="5.35" y="19.05"/>
+                    <StraightVertex x="4.95" y="19.75"/>
+                    <StraightVertex x="5.05" y="19.05"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="4.95" y="19.85"/>
+                    <StraightVertex x="5.25" y="20.05"/>
+                    <StraightVertex x="5.25" y="20.65"/>
+                    <StraightVertex x="4.75" y="20.55"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-8.15" y="-22.55"/>
+                    <StraightVertex x="-8.15" y="-16.45"/>
+                    <StraightVertex x="-2.75" y="-17.15"/>
+                    <StraightVertex x="1.15" y="-19.15"/>
+                    <StraightVertex x="3.45" y="-23.65"/>
+                    <StraightVertex x="3.45" y="-25.55"/>
+                    <StraightVertex x="2.25" y="-28.05"/>
+                    <StraightVertex x="0.65" y="-25.05"/>
+                    <StraightVertex x="-2.95" y="-23.25"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-7.25" y="27.85"/>
+                    <StraightVertex x="-5.15" y="24.05"/>
+                    <StraightVertex x="-5.75" y="23.75"/>
+                    <StraightVertex x="-8.05" y="28.05"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFE7D5B4" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+        </Node>
+        <Node name="r1" id="26:11">
+            <Shape x="2.6" y="-205.55" name="glow_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="9.1" y="-1.45"/>
+                    <StraightVertex x="1.4" y="0.850006"/>
+                    <StraightVertex x="-6.7" y="0.850006"/>
+                    <StraightVertex x="-7.6" y="1.55"/>
+                    <StraightVertex x="-6.2" y="1.95"/>
+                    <StraightVertex x="1" y="1.95"/>
+                    <StraightVertex x="7.3" y="0.150009"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-6.5" y="-0.75"/>
+                    <StraightVertex x="-9.1" y="-0.949997"/>
+                    <StraightVertex x="-9.1" y="-0.75"/>
+                    <StraightVertex x="-5.8" y="0.150009"/>
+                    <StraightVertex x="-5.7" y="-0.149994"/>
+                    <StraightVertex x="1.6" y="-0.149994"/>
+                    <StraightVertex x="1.6" y="-0.449997"/>
+                    <StraightVertex x="1.7" y="-0.149994"/>
+                    <StraightVertex x="7.4" y="-1.75"/>
+                    <StraightVertex x="7.4" y="-1.95"/>
+                    <StraightVertex x="5.6" y="-1.95"/>
+                    <StraightVertex x="1.5" y="-0.849991"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFF7E0" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="-2.95" y="-202.1" name="glow_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.45" y="-2.39999"/>
+                    <StraightVertex x="-5.65" y="1.20001"/>
+                    <StraightVertex x="0.65" y="3.10001"/>
+                    <StraightVertex x="0.15" y="1.90001"/>
+                    <StraightVertex x="6.65" y="1.90001"/>
+                    <StraightVertex x="6.85" y="-2.2"/>
+                    <StraightVertex x="-0.55" y="-2.2"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-6.85" y="-0.199997"/>
+                    <StraightVertex x="-6.45" y="0.400009"/>
+                    <StraightVertex x="-2.75" y="-2.79999"/>
+                    <StraightVertex x="-3.55" y="-3.09999"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFE6A3" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="4.95" y="-203.5" name="glow_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="6.05" y="-3.3"/>
+                    <StraightVertex x="4.65" y="-2.5"/>
+                    <StraightVertex x="-1.75" y="-0.699997"/>
+                    <StraightVertex x="-1.85" y="2.60001"/>
+                    <StraightVertex x="-8.85" y="2.60001"/>
+                    <StraightVertex x="-8.15" y="4.3"/>
+                    <StraightVertex x="-1.95" y="4.3"/>
+                    <StraightVertex x="3.25" y="2.7"/>
+                    <StraightVertex x="7.95" y="-1.39999"/>
+                    <StraightVertex x="8.85" y="-3.89999"/>
+                    <StraightVertex x="7.35" y="-4.3"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFD461" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="0.05" y="-259.35" name="detail_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.25" y="-1.44998"/>
+                    <StraightVertex x="-2.95" y="-0.149994"/>
+                    <StraightVertex x="-2.35" y="1.05002"/>
+                    <StraightVertex x="-0.45" y="1.64999"/>
+                    <StraightVertex x="1.65" y="1.35001"/>
+                    <StraightVertex x="2.95" y="0.25"/>
+                    <StraightVertex x="2.65" y="-0.649994"/>
+                    <StraightVertex x="1.95" y="-0.649994"/>
+                    <StraightVertex x="1.55" y="-1.25"/>
+                    <StraightVertex x="0.25" y="-1.64999"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF585B64" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-1.9" y="-241.25" name="detail_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.2" y="16.35"/>
+                    <StraightVertex x="-1.9" y="15.85"/>
+                    <StraightVertex x="-0.6" y="18.25"/>
+                    <StraightVertex x="0.3" y="18.85"/>
+                    <StraightVertex x="1.9" y="19.05"/>
+                    <StraightVertex x="1.9" y="-7.85001"/>
+                    <StraightVertex x="-1.2" y="-8.05"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-0.5" y="-16.45"/>
+                    <StraightVertex x="1.9" y="-15.75"/>
+                    <StraightVertex x="1.9" y="-17.05"/>
+                    <StraightVertex x="0.1" y="-17.65"/>
+                    <StraightVertex x="-0.7" y="-19.05"/>
+                    <StraightVertex x="-1.2" y="-17.05"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF3B3D43" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="1.2" y="-240.95" name="detail_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.9" y="-17.45"/>
+                    <StraightVertex x="-1.9" y="-16.15"/>
+                    <StraightVertex x="-0.4" y="-16.15"/>
+                    <StraightVertex x="1.4" y="-16.95"/>
+                    <StraightVertex x="1.9" y="-17.65"/>
+                    <StraightVertex x="1.6" y="-18.75"/>
+                    <StraightVertex x="0.2" y="-17.75"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="1.9" y="-8.34999"/>
+                    <StraightVertex x="-1.9" y="-8.14999"/>
+                    <StraightVertex x="-1.9" y="17.85"/>
+                    <StraightVertex x="-1.9" y="18.65"/>
+                    <StraightVertex x="-0.9" y="18.75"/>
+                    <StraightVertex x="0.9" y="18.25"/>
+                    <StraightVertex x="1.9" y="16.75"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF1C1D20" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="0.0499992" y="-217.5" name="accent_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="10.15" y="5.60001"/>
+                    <StraightVertex x="9.35" y="5.7"/>
+                    <StraightVertex x="8.75" y="7.10001"/>
+                    <StraightVertex x="70.15" y="24.8"/>
+                    <StraightVertex x="77.85" y="18.1"/>
+                    <StraightVertex x="76.55" y="17.2"/>
+                    <StraightVertex x="17.55" y="0.199997"/>
+                    <StraightVertex x="15.45" y="0.5"/>
+                    <StraightVertex x="10.05" y="5.2"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="4.15" y="-11.7"/>
+                    <StraightVertex x="7.85" y="-10.6"/>
+                    <StraightVertex x="12.15" y="-6.7"/>
+                    <StraightVertex x="12.85" y="-4.5"/>
+                    <StraightVertex x="13.65" y="-4.2"/>
+                    <StraightVertex x="49.25" y="-35.1"/>
+                    <StraightVertex x="48.05" y="-36"/>
+                    <StraightVertex x="37.55" y="-39.1"/>
+                    <StraightVertex x="35.35" y="-38.8"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-48.75" y="34.1"/>
+                    <StraightVertex x="-49.35" y="35.3"/>
+                    <StraightVertex x="-36.35" y="39.1"/>
+                    <StraightVertex x="-0.749999" y="8.2"/>
+                    <StraightVertex x="-2.05" y="7.2"/>
+                    <StraightVertex x="-2.85" y="7.3"/>
+                    <StraightVertex x="-3.55" y="7.10001"/>
+                    <StraightVertex x="-3.45" y="6.8"/>
+                    <StraightVertex x="-12.45" y="4.2"/>
+                    <StraightVertex x="-14.65" y="4.5"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-77.85" y="-17.9"/>
+                    <StraightVertex x="-16.45" y="-0.199997"/>
+                    <StraightVertex x="-13.75" y="-2.5"/>
+                    <StraightVertex x="-12.25" y="-6.7"/>
+                    <StraightVertex x="-10.95" y="-8"/>
+                    <StraightVertex x="-69.05" y="-24.8"/>
+                    <StraightVertex x="-71.15" y="-24.5"/>
+                    <StraightVertex x="-77.35" y="-19.2"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFD9B998" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-3.75" y="-206.25" name="accent_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="11.95" y="-4.25"/>
+                    <StraightVertex x="12.75" y="-2.25"/>
+                    <StraightVertex x="14.55" y="-0.949997"/>
+                    <StraightVertex x="14.45" y="-1.35001"/>
+                    <StraightVertex x="72.55" y="15.55"/>
+                    <StraightVertex x="74.25" y="15.45"/>
+                    <StraightVertex x="74.25" y="12.85"/>
+                    <StraightVertex x="72.85" y="12.35"/>
+                    <StraightVertex x="14.35" y="-4.55"/>
+                    <StraightVertex x="12.75" y="-4.85001"/>
+                    <StraightVertex x="12.45" y="-3.95"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="17.65" y="-13.15"/>
+                    <StraightVertex x="17.65" y="-16.15"/>
+                    <StraightVertex x="16.35" y="-16.65"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-73.85" y="-27.25"/>
+                    <StraightVertex x="-72.05" y="-25.95"/>
+                    <StraightVertex x="-72.15" y="-26.35"/>
+                    <StraightVertex x="-14.05" y="-9.45"/>
+                    <StraightVertex x="-12.35" y="-9.55"/>
+                    <StraightVertex x="-12.35" y="-12.15"/>
+                    <StraightVertex x="-13.45" y="-12.55"/>
+                    <StraightVertex x="-73.85" y="-29.85"/>
+                    <StraightVertex x="-74.25" y="-28.35"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-45.35" y="26.05"/>
+                    <StraightVertex x="-44.35" y="26.75"/>
+                    <StraightVertex x="-33.85" y="29.85"/>
+                    <StraightVertex x="-32.35" y="29.75"/>
+                    <StraightVertex x="-32.35" y="27.15"/>
+                    <StraightVertex x="-44.05" y="23.65"/>
+                    <StraightVertex x="-45.25" y="23.45"/>
+                    <StraightVertex x="-45.75" y="24.85"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFC99A6B" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="20.6" y="-214.45" name="accent_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="49.2" y="21.15"/>
+                    <StraightVertex x="49.2" y="23.75"/>
+                    <StraightVertex x="50.5" y="23.45"/>
+                    <StraightVertex x="56.7" y="18.15"/>
+                    <StraightVertex x="57.4" y="16.05"/>
+                    <StraightVertex x="56.9" y="14.55"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="28.3" y="-38.75"/>
+                    <StraightVertex x="-7.3" y="-7.85001"/>
+                    <StraightVertex x="-6.9" y="-5.35001"/>
+                    <StraightVertex x="-6" y="-5.55"/>
+                    <StraightVertex x="28.1" y="-35.15"/>
+                    <StraightVertex x="28.9" y="-37.25"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-57.3" y="35.45"/>
+                    <StraightVertex x="-57.4" y="38.05"/>
+                    <StraightVertex x="-56.8" y="37.95"/>
+                    <StraightVertex x="-57.2" y="38.75"/>
+                    <StraightVertex x="-21.9" y="8.14999"/>
+                    <StraightVertex x="-21.1" y="6.05"/>
+                    <StraightVertex x="-21.7" y="4.55"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-37.4" y="-1.25"/>
+                    <StraightVertex x="-35.6" y="-1.95"/>
+                    <StraightVertex x="-33.8" y="-6.95"/>
+                    <StraightVertex x="-37.4" y="-3.85001"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFB17941" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="0" y="-240.2" name="body_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.7" y="16.6"/>
+                    <StraightVertex x="-2.3" y="16"/>
+                    <StraightVertex x="-2.4" y="9.89999"/>
+                    <StraightVertex x="-8.2" y="11.4"/>
+                    <StraightVertex x="-12.8" y="15.7"/>
+                    <StraightVertex x="-12.8" y="20.2"/>
+                    <StraightVertex x="-10.9" y="17.7"/>
+                    <StraightVertex x="-8.2" y="20.1"/>
+                    <StraightVertex x="-3.3" y="21.5"/>
+                    <StraightVertex x="-3.7" y="24.1"/>
+                    <StraightVertex x="3.7" y="24.1"/>
+                    <StraightVertex x="3.3" y="21.5"/>
+                    <StraightVertex x="8.2" y="20.1"/>
+                    <StraightVertex x="10.9" y="17.7"/>
+                    <StraightVertex x="12.8" y="20.2"/>
+                    <StraightVertex x="12.8" y="15.7"/>
+                    <StraightVertex x="8.2" y="11.4"/>
+                    <StraightVertex x="3" y="9.89999"/>
+                    <StraightVertex x="2.1" y="9.89999"/>
+                    <StraightVertex x="2.1" y="16.6"/>
+                    <StraightVertex x="1.1" y="17.2"/>
+                    <StraightVertex x="1.1" y="9.89999"/>
+                    <StraightVertex x="0.4" y="9.89999"/>
+                    <StraightVertex x="0.3" y="17.3"/>
+                    <StraightVertex x="0" y="17.3"/>
+                    <StraightVertex x="0" y="16.8"/>
+                    <StraightVertex x="-1" y="16.7"/>
+                    <StraightVertex x="-1" y="9.89999"/>
+                    <StraightVertex x="-1.7" y="9.89999"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-10.1" y="-17.4"/>
+                    <StraightVertex x="-7.3" y="-15"/>
+                    <StraightVertex x="-2.7" y="-13.6"/>
+                    <StraightVertex x="2.7" y="-13.6"/>
+                    <StraightVertex x="7.3" y="-15"/>
+                    <StraightVertex x="10.1" y="-17.4"/>
+                    <StraightVertex x="10.1" y="-20.3"/>
+                    <StraightVertex x="7.3" y="-22.7"/>
+                    <StraightVertex x="2.7" y="-24.1"/>
+                    <StraightVertex x="-2.7" y="-24.1"/>
+                    <StraightVertex x="-7.3" y="-22.7"/>
+                    <StraightVertex x="-10.1" y="-20.3"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.3" y="-17.8"/>
+                    <StraightVertex x="-2.3" y="-18.4"/>
+                    <StraightVertex x="-2.1" y="-19"/>
+                    <StraightVertex x="-0.9" y="-20"/>
+                    <StraightVertex x="0.2" y="-20.1"/>
+                    <StraightVertex x="1.2" y="-19.8"/>
+                    <StraightVertex x="1.5" y="-19.2"/>
+                    <StraightVertex x="2.2" y="-19.1"/>
+                    <StraightVertex x="2.3" y="-18.5"/>
+                    <StraightVertex x="0.7" y="-17.6"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFFFFF" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-5.7" y="-232.9" name="body_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-5.3" y="9.39999"/>
+                    <StraightVertex x="-6.4" y="10.9"/>
+                    <StraightVertex x="-6.5" y="6.79999"/>
+                    <StraightVertex x="-10.2" y="17"/>
+                    <StraightVertex x="-10.1" y="21.9"/>
+                    <StraightVertex x="-8.6" y="20.6"/>
+                    <StraightVertex x="-6.8" y="20.3"/>
+                    <StraightVertex x="-4.7" y="21"/>
+                    <StraightVertex x="-4.8" y="21.2"/>
+                    <StraightVertex x="2.9" y="23.4"/>
+                    <StraightVertex x="3.5" y="23.4"/>
+                    <StraightVertex x="3.9" y="23.7"/>
+                    <StraightVertex x="-1.2" y="28.1"/>
+                    <StraightVertex x="-0.4" y="28.3"/>
+                    <StraightVertex x="4.3" y="24.2"/>
+                    <StraightVertex x="4.5" y="24.6"/>
+                    <StraightVertex x="3.8" y="26.2"/>
+                    <StraightVertex x="0.8" y="28.9"/>
+                    <StraightVertex x="10.1" y="28.9"/>
+                    <StraightVertex x="10.2" y="26.5"/>
+                    <StraightVertex x="9.4" y="16.1"/>
+                    <StraightVertex x="2.8" y="16.1"/>
+                    <StraightVertex x="3.2" y="13.7"/>
+                    <StraightVertex x="-2.2" y="12.2"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-5.3" y="-21.1"/>
+                    <StraightVertex x="-4.3" y="-19.2"/>
+                    <StraightVertex x="-1.6" y="-16.9"/>
+                    <StraightVertex x="3.5" y="-15.4"/>
+                    <StraightVertex x="3.3" y="-16.9"/>
+                    <StraightVertex x="8.9" y="-16.9"/>
+                    <StraightVertex x="8.9" y="-19.3"/>
+                    <StraightVertex x="3.2" y="-19.3"/>
+                    <StraightVertex x="3.5" y="-21.5"/>
+                    <StraightVertex x="-1.3" y="-22.9"/>
+                    <StraightVertex x="-3.7" y="-25"/>
+                    <StraightVertex x="-3.7" y="-28.9"/>
+                    <StraightVertex x="-5.3" y="-25.8"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFF7F1E6" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="6.3" y="-232.85" name="body_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-2.5" y="26.85"/>
+                    <StraightVertex x="-2.6" y="28.95"/>
+                    <StraightVertex x="4.5" y="26.85"/>
+                    <StraightVertex x="4.4" y="27.25"/>
+                    <StraightVertex x="5.2" y="26.65"/>
+                    <StraightVertex x="6.8" y="25.25"/>
+                    <StraightVertex x="4.1" y="24.45"/>
+                    <StraightVertex x="4" y="24.15"/>
+                    <StraightVertex x="4.7" y="24.15"/>
+                    <StraightVertex x="3" y="23.05"/>
+                    <StraightVertex x="3.3" y="22.35"/>
+                    <StraightVertex x="8.2" y="23.95"/>
+                    <StraightVertex x="8.9" y="23.45"/>
+                    <StraightVertex x="4.1" y="22.05"/>
+                    <StraightVertex x="9.6" y="17.35"/>
+                    <StraightVertex x="9.6" y="16.35"/>
+                    <StraightVertex x="5.9" y="6.74998"/>
+                    <StraightVertex x="5.8" y="10.85"/>
+                    <StraightVertex x="4.7" y="9.34999"/>
+                    <StraightVertex x="1.6" y="12.15"/>
+                    <StraightVertex x="-3.8" y="13.65"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-9.2" y="-21.65"/>
+                    <StraightVertex x="-9.5" y="-18.65"/>
+                    <StraightVertex x="-3.8" y="-18.65"/>
+                    <StraightVertex x="-3.8" y="-17.65"/>
+                    <StraightVertex x="-9.6" y="-17.65"/>
+                    <StraightVertex x="-9.2" y="-15.55"/>
+                    <StraightVertex x="-3.6" y="-15.55"/>
+                    <StraightVertex x="1" y="-16.95"/>
+                    <StraightVertex x="3.7" y="-19.25"/>
+                    <StraightVertex x="4.7" y="-21.15"/>
+                    <StraightVertex x="4.7" y="-25.85"/>
+                    <StraightVertex x="3.1" y="-28.95"/>
+                    <StraightVertex x="3.1" y="-25.05"/>
+                    <StraightVertex x="0.7" y="-22.95"/>
+                    <StraightVertex x="-3.7" y="-21.65"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFE7D5B4" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+        </Node>
+        <Node name="r0" id="26:10">
+            <Shape x="0" y="-205.4" name="glow_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-8.8" y="-0.600006"/>
+                    <StraightVertex x="-9.6" y="-0.200012"/>
+                    <StraightVertex x="-7.5" y="1"/>
+                    <StraightVertex x="0" y="2"/>
+                    <StraightVertex x="7.5" y="1"/>
+                    <StraightVertex x="9.6" y="-0.200012"/>
+                    <StraightVertex x="8.8" y="-0.600006"/>
+                    <StraightVertex x="8.3" y="-0.400009"/>
+                    <StraightVertex x="8.4" y="-1.10001"/>
+                    <StraightVertex x="9.8" y="-1.3"/>
+                    <StraightVertex x="9.8" y="-1.8"/>
+                    <StraightVertex x="6.3" y="-1.5"/>
+                    <StraightVertex x="6.3" y="-1.10001"/>
+                    <StraightVertex x="7.7" y="-1.10001"/>
+                    <StraightVertex x="7.6" y="-0.100006"/>
+                    <StraightVertex x="0" y="0.899994"/>
+                    <StraightVertex x="-7.8" y="-0.100006"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-9.7" y="-2"/>
+                    <StraightVertex x="-9.8" y="-1.3"/>
+                    <StraightVertex x="-6.3" y="-1.10001"/>
+                    <StraightVertex x="-6.3" y="-1.5"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFF7E0" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="-6" y="-202.7" name="glow_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-2.9" y="-3.3"/>
+                    <StraightVertex x="-6.1" y="-1.7"/>
+                    <StraightVertex x="-5.6" y="-0.600006"/>
+                    <StraightVertex x="-4.1" y="0.699997"/>
+                    <StraightVertex x="0.2" y="2.89999"/>
+                    <StraightVertex x="6.3" y="3.7"/>
+                    <StraightVertex x="6.3" y="-1.3"/>
+                    <StraightVertex x="-0.8" y="-2.3"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-6.3" y="-2.40001"/>
+                    <StraightVertex x="-6.1" y="-1.7"/>
+                    <StraightVertex x="-2.9" y="-3.3"/>
+                    <StraightVertex x="-3.7" y="-3.7"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFE6A3" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="6.1" y="-202.7" name="glow_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="2.8" y="-3.3"/>
+                    <StraightVertex x="6" y="-1.7"/>
+                    <StraightVertex x="6.4" y="-2.3"/>
+                    <StraightVertex x="3.6" y="-3.7"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="2.8" y="-3.3"/>
+                    <StraightVertex x="0.7" y="-2.3"/>
+                    <StraightVertex x="-6.4" y="-1.3"/>
+                    <StraightVertex x="-6.4" y="3.7"/>
+                    <StraightVertex x="-0.3" y="2.89999"/>
+                    <StraightVertex x="4.3" y="0.5"/>
+                    <StraightVertex x="4.7" y="0.800003"/>
+                    <StraightVertex x="6" y="-1.7"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFD461" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:104" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+                <CustomPropertyNumber propertyValue="1" name="emissive"/>
+            </Shape>
+            <Shape x="0" y="-258.8" name="detail_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-2.7" y="0.199982"/>
+                    <StraightVertex x="-1.1" y="1"/>
+                    <StraightVertex x="1.1" y="1"/>
+                    <StraightVertex x="2.7" y="0.199982"/>
+                    <StraightVertex x="2.8" y="-0.800018"/>
+                    <StraightVertex x="1.6" y="-1"/>
+                    <StraightVertex x="0.6" y="-0.5"/>
+                    <StraightVertex x="-0.6" y="-0.5"/>
+                    <StraightVertex x="-1.6" y="-1"/>
+                    <StraightVertex x="-2.8" y="-0.800018"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF585B64" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-1.1" y="-241.3" name="detail_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-2" y="-8.10001"/>
+                    <StraightVertex x="-2" y="16.9"/>
+                    <StraightVertex x="-1.6" y="18.1"/>
+                    <StraightVertex x="-1.1" y="18.6"/>
+                    <StraightVertex x="0.7" y="19.1"/>
+                    <StraightVertex x="2.1" y="19.1"/>
+                    <StraightVertex x="1.5" y="18.2"/>
+                    <StraightVertex x="1.4" y="-7.60001"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1" y="-16.2"/>
+                    <StraightVertex x="1.6" y="-15.7"/>
+                    <StraightVertex x="1" y="-17.4"/>
+                    <StraightVertex x="0.2" y="-17.3"/>
+                    <StraightVertex x="-1" y="-17.9"/>
+                    <StraightVertex x="-1.1" y="-19.1"/>
+                    <StraightVertex x="-2.1" y="-17.5"/>
+                    <StraightVertex x="-1.7" y="-16.8"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF3B3D43" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="1.2" y="-241.25" name="detail_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-0.3" y="-17.35"/>
+                    <StraightVertex x="-2" y="-17.35"/>
+                    <StraightVertex x="-1.5" y="-15.85"/>
+                    <StraightVertex x="0.9" y="-16.25"/>
+                    <StraightVertex x="1.6" y="-16.85"/>
+                    <StraightVertex x="2" y="-17.55"/>
+                    <StraightVertex x="1" y="-19.15"/>
+                    <StraightVertex x="0.9" y="-17.95"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.5" y="18.35"/>
+                    <StraightVertex x="-1" y="19.15"/>
+                    <StraightVertex x="0.4" y="18.85"/>
+                    <StraightVertex x="1.5" y="18.05"/>
+                    <StraightVertex x="1.9" y="16.85"/>
+                    <StraightVertex x="1.9" y="-8.14999"/>
+                    <StraightVertex x="-1.5" y="-7.64999"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FF1C1D20" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:103" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="0" y="-217.45" name="accent_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="8.4" y="-10.15"/>
+                    <StraightVertex x="9.6" y="-9.55"/>
+                    <StraightVertex x="10.9" y="-8.25"/>
+                    <StraightVertex x="13.1" y="-3.65001"/>
+                    <StraightVertex x="15.6" y="-2.35001"/>
+                    <StraightVertex x="65.9" y="-27.55"/>
+                    <StraightVertex x="64.9" y="-28.65"/>
+                    <StraightVertex x="56.3" y="-32.95"/>
+                    <StraightVertex x="54.1" y="-32.95"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="5.9" y="6.64999"/>
+                    <StraightVertex x="4.9" y="7.84999"/>
+                    <StraightVertex x="55.2" y="32.95"/>
+                    <StraightVertex x="65.9" y="27.65"/>
+                    <StraightVertex x="64.9" y="26.55"/>
+                    <StraightVertex x="16.7" y="2.45"/>
+                    <StraightVertex x="14.5" y="2.45"/>
+                    <StraightVertex x="7" y="6.14999"/>
+                    <StraightVertex x="7" y="6.64999"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-16.7" y="2.45"/>
+                    <StraightVertex x="-64.9" y="26.55"/>
+                    <StraightVertex x="-65.9" y="27.65"/>
+                    <StraightVertex x="-55.2" y="32.95"/>
+                    <StraightVertex x="-4.9" y="7.84999"/>
+                    <StraightVertex x="-5.9" y="6.64999"/>
+                    <StraightVertex x="-7" y="6.64999"/>
+                    <StraightVertex x="-7" y="6.14999"/>
+                    <StraightVertex x="-14.5" y="2.45"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-65.9" y="-27.55"/>
+                    <StraightVertex x="-15.6" y="-2.35001"/>
+                    <StraightVertex x="-13.1" y="-3.65001"/>
+                    <StraightVertex x="-10.9" y="-8.25"/>
+                    <StraightVertex x="-9.6" y="-9.55"/>
+                    <StraightVertex x="-8.4" y="-10.15"/>
+                    <StraightVertex x="-54.1" y="-32.95"/>
+                    <StraightVertex x="-56.3" y="-32.95"/>
+                    <StraightVertex x="-64.9" y="-28.65"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFD9B998" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-5.25" y="-213.9" name="accent_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="59.95" y="28.4"/>
+                    <StraightVertex x="10.45" y="3.7"/>
+                    <StraightVertex x="9.95" y="5.2"/>
+                    <StraightVertex x="11.05" y="7.2"/>
+                    <StraightVertex x="59.15" y="31.3"/>
+                    <StraightVertex x="60.05" y="31.7"/>
+                    <StraightVertex x="59.95" y="31.3"/>
+                    <StraightVertex x="60.75" y="31.4"/>
+                    <StraightVertex x="60.75" y="28.8"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="19.45" y="-4.20001"/>
+                    <StraightVertex x="21.15" y="-3.90001"/>
+                    <StraightVertex x="21.15" y="-6.5"/>
+                    <StraightVertex x="17.95" y="-8.20001"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-59.65" y="-28.3"/>
+                    <StraightVertex x="-11.55" y="-4.10001"/>
+                    <StraightVertex x="-10.65" y="-3.70001"/>
+                    <StraightVertex x="-10.75" y="-4"/>
+                    <StraightVertex x="-9.95" y="-3.90001"/>
+                    <StraightVertex x="-9.95" y="-6.5"/>
+                    <StraightVertex x="-10.75" y="-7"/>
+                    <StraightVertex x="-60.25" y="-31.7"/>
+                    <StraightVertex x="-60.75" y="-30.2"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-60.35" y="26.2"/>
+                    <StraightVertex x="-59.65" y="27"/>
+                    <StraightVertex x="-51.05" y="31.3"/>
+                    <StraightVertex x="-49.55" y="31.4"/>
+                    <StraightVertex x="-49.55" y="28.8"/>
+                    <StraightVertex x="-60.25" y="23.5"/>
+                    <StraightVertex x="-60.75" y="25"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFC99A6B" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="5.25" y="-213.9" name="accent_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="9.95" y="-6.5"/>
+                    <StraightVertex x="9.95" y="-3.90001"/>
+                    <StraightVertex x="10.75" y="-4"/>
+                    <StraightVertex x="10.65" y="-3.70001"/>
+                    <StraightVertex x="59.65" y="-28.2"/>
+                    <StraightVertex x="60.35" y="-29"/>
+                    <StraightVertex x="60.75" y="-30.2"/>
+                    <StraightVertex x="60.25" y="-31.7"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="60.25" y="23.5"/>
+                    <StraightVertex x="49.55" y="28.8"/>
+                    <StraightVertex x="49.55" y="31.4"/>
+                    <StraightVertex x="51.05" y="31.3"/>
+                    <StraightVertex x="59.65" y="27"/>
+                    <StraightVertex x="60.35" y="26.2"/>
+                    <StraightVertex x="60.75" y="25"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-59.95" y="31.3"/>
+                    <StraightVertex x="-60.05" y="31.7"/>
+                    <StraightVertex x="-11.95" y="7.59999"/>
+                    <StraightVertex x="-12.15" y="8.39999"/>
+                    <StraightVertex x="-10.35" y="6.39999"/>
+                    <StraightVertex x="-9.95" y="5.2"/>
+                    <StraightVertex x="-10.45" y="3.7"/>
+                    <StraightVertex x="-60.75" y="28.8"/>
+                    <StraightVertex x="-60.75" y="31.4"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-21.15" y="-3.90001"/>
+                    <StraightVertex x="-19.45" y="-4.20001"/>
+                    <StraightVertex x="-17.95" y="-8.20001"/>
+                    <StraightVertex x="-21.15" y="-6.5"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFB17941" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:102" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="0" y="-241.4" name="body_light">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-10" y="13.8"/>
+                    <StraightVertex x="-11.5" y="15.3"/>
+                    <StraightVertex x="-14" y="20.1"/>
+                    <StraightVertex x="-13.8" y="20.2"/>
+                    <StraightVertex x="-11.4" y="17.6"/>
+                    <StraightVertex x="-10.1" y="20.1"/>
+                    <StraightVertex x="-5.8" y="22.2"/>
+                    <StraightVertex x="0" y="23"/>
+                    <StraightVertex x="5.8" y="22.2"/>
+                    <StraightVertex x="10.1" y="20.1"/>
+                    <StraightVertex x="11.4" y="17.6"/>
+                    <StraightVertex x="13.8" y="20.2"/>
+                    <StraightVertex x="14" y="20.1"/>
+                    <StraightVertex x="11.5" y="15.3"/>
+                    <StraightVertex x="10" y="13.8"/>
+                    <StraightVertex x="5.8" y="11.7"/>
+                    <StraightVertex x="2.4" y="11.3"/>
+                    <StraightVertex x="2.3" y="17.1"/>
+                    <StraightVertex x="2.3" y="11.2"/>
+                    <StraightVertex x="1.6" y="11.1"/>
+                    <StraightVertex x="1.6" y="18.2"/>
+                    <StraightVertex x="0.4" y="18.5"/>
+                    <StraightVertex x="0.4" y="11"/>
+                    <StraightVertex x="-0.4" y="11"/>
+                    <StraightVertex x="-0.4" y="18.5"/>
+                    <StraightVertex x="-1.6" y="18.2"/>
+                    <StraightVertex x="-1.6" y="11.1"/>
+                    <StraightVertex x="-2.3" y="11.2"/>
+                    <StraightVertex x="-2.3" y="17.1"/>
+                    <StraightVertex x="-2.4" y="11.3"/>
+                    <StraightVertex x="-5.8" y="11.7"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-10.5" y="-17.6"/>
+                    <StraightVertex x="-9" y="-14.9"/>
+                    <StraightVertex x="-5.1" y="-12.9"/>
+                    <StraightVertex x="0" y="-12.2"/>
+                    <StraightVertex x="5.1" y="-12.9"/>
+                    <StraightVertex x="9" y="-14.9"/>
+                    <StraightVertex x="10.5" y="-17.6"/>
+                    <StraightVertex x="9" y="-20.4"/>
+                    <StraightVertex x="5.1" y="-22.4"/>
+                    <StraightVertex x="0" y="-23"/>
+                    <StraightVertex x="-5.1" y="-22.4"/>
+                    <StraightVertex x="-9" y="-20.4"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="0" y="-16.4"/>
+                    <StraightVertex x="-1.8" y="-16.7"/>
+                    <StraightVertex x="-2.4" y="-17.4"/>
+                    <StraightVertex x="-1.7" y="-17.7"/>
+                    <StraightVertex x="-0.8" y="-17.2"/>
+                    <StraightVertex x="0.8" y="-17.2"/>
+                    <StraightVertex x="1.7" y="-17.7"/>
+                    <StraightVertex x="2.4" y="-17.4"/>
+                    <StraightVertex x="1.8" y="-16.7"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFFFFFFF" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37" converterId="1:120"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="-8" y="-231.75" name="body_mid">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-3.3" y="-23.65"/>
+                    <StraightVertex x="-1" y="-19.15"/>
+                    <StraightVertex x="2.9" y="-17.15"/>
+                    <StraightVertex x="8.3" y="-16.45"/>
+                    <StraightVertex x="8.3" y="-22.55"/>
+                    <StraightVertex x="3.1" y="-23.25"/>
+                    <StraightVertex x="-0.5" y="-25.05"/>
+                    <StraightVertex x="-2.1" y="-28.05"/>
+                    <StraightVertex x="-3.3" y="-25.55"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-1.6" y="26.15"/>
+                    <StraightVertex x="1.8" y="24.45"/>
+                    <StraightVertex x="-1.6" y="26.15"/>
+                    <StraightVertex x="0" y="26.95"/>
+                    <StraightVertex x="8.3" y="28.05"/>
+                    <StraightVertex x="8.3" y="12.65"/>
+                    <StraightVertex x="2.4" y="11.85"/>
+                    <StraightVertex x="-1.6" y="9.85001"/>
+                    <StraightVertex x="-3.3" y="6.75"/>
+                    <StraightVertex x="-5.2" y="8.85001"/>
+                    <StraightVertex x="-8.3" y="17.35"/>
+                    <StraightVertex x="-6.7" y="17.35"/>
+                    <StraightVertex x="0.199999" y="20.85"/>
+                    <StraightVertex x="0.199999" y="21.25"/>
+                    <StraightVertex x="2" y="21.85"/>
+                    <StraightVertex x="1.5" y="22.15"/>
+                    <StraightVertex x="1.9" y="23.55"/>
+                    <StraightVertex x="-2.4" y="25.75"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="2.5" y="23.15"/>
+                    <StraightVertex x="2.3" y="22.35"/>
+                    <StraightVertex x="2.6" y="23.05"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFF7F1E6" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+            <Shape x="8" y="-231.75" name="body_dark">
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-8.3" y="28.05"/>
+                    <StraightVertex x="0" y="26.95"/>
+                    <StraightVertex x="1.6" y="26.15"/>
+                    <StraightVertex x="-1.8" y="24.45"/>
+                    <StraightVertex x="1.6" y="26.15"/>
+                    <StraightVertex x="2.4" y="25.75"/>
+                    <StraightVertex x="-1.9" y="23.55"/>
+                    <StraightVertex x="-1.5" y="22.15"/>
+                    <StraightVertex x="-2" y="21.85"/>
+                    <StraightVertex x="-0.199999" y="21.25"/>
+                    <StraightVertex x="-0.199999" y="20.85"/>
+                    <StraightVertex x="6.7" y="17.35"/>
+                    <StraightVertex x="8.3" y="17.35"/>
+                    <StraightVertex x="5.2" y="8.85001"/>
+                    <StraightVertex x="3.3" y="6.75"/>
+                    <StraightVertex x="1.6" y="9.85001"/>
+                    <StraightVertex x="-2.4" y="11.85"/>
+                    <StraightVertex x="-8.3" y="12.65"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-2.5" y="23.15"/>
+                    <StraightVertex x="-2.6" y="23.05"/>
+                    <StraightVertex x="-2.3" y="22.35"/>
+                </PointsPath>
+                <PointsPath isClosed="true" name="Path">
+                    <StraightVertex x="-8.3" y="-16.45"/>
+                    <StraightVertex x="-2.9" y="-17.15"/>
+                    <StraightVertex x="1" y="-19.15"/>
+                    <StraightVertex x="3.3" y="-23.65"/>
+                    <StraightVertex x="3.3" y="-25.55"/>
+                    <StraightVertex x="2.1" y="-28.05"/>
+                    <StraightVertex x="0.5" y="-25.05"/>
+                    <StraightVertex x="-3.1" y="-23.25"/>
+                    <StraightVertex x="-8.3" y="-22.55"/>
+                </PointsPath>
+                <Fill fillRule="1" name="Fill">
+                    <SolidColor colorValue="FFE7D5B4" name="Color">
+                        <DataBindContext sourcePathIds="1:100-1:101" propertyKey="37" converterId="1:121"/>
+                    </SolidColor>
+                </Fill>
+            </Shape>
+        </Node>
+    </Solo>
+    <StateMachine name="Rotation" id="26:30">
+        <StateMachineLayer name="Rotation" id="26:31">
+            <AnyState x="0" y="-160"/>
+            <ExitState x="700" y="-160"/>
+            <EntryState x="0" y="0">
+                <StateTransition stateToId="26:40"/>
+            </EntryState>
+            <AnimationState x="160" y="0" animationId="26:50" id="26:40">
+                <StateTransition stateToId="26:41">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="1"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:42">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="2"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:43">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="3"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:44">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="4"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:45">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="5"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+            </AnimationState>
+            <AnimationState x="340" y="140" animationId="26:51" id="26:41">
+                <StateTransition stateToId="26:40">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="0"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:42">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="2"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:43">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="3"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:44">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="4"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:45">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="5"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+            </AnimationState>
+            <AnimationState x="520" y="0" animationId="26:52" id="26:42">
+                <StateTransition stateToId="26:40">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="0"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:41">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="1"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:43">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="3"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:44">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="4"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:45">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="5"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+            </AnimationState>
+            <AnimationState x="700" y="140" animationId="26:53" id="26:43">
+                <StateTransition stateToId="26:40">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="0"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:41">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="1"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:42">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="2"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:44">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="4"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:45">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="5"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+            </AnimationState>
+            <AnimationState x="880" y="0" animationId="26:54" id="26:44">
+                <StateTransition stateToId="26:40">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="0"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:41">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="1"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:42">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="2"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:43">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="3"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:45">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="5"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+            </AnimationState>
+            <AnimationState x="1060" y="140" animationId="26:55" id="26:45">
+                <StateTransition stateToId="26:40">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="0"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:41">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="1"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:42">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="2"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:43">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="3"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+                <StateTransition stateToId="26:44">
+                    <TransitionViewModelCondition opValue="equal">
+                        <TransitionPropertyViewModelComparator>
+                            <BindablePropertyNumber>
+                                <DataBindContext sourcePathIds="1:100-1:105" propertyKey="636"/>
+                            </BindablePropertyNumber>
+                        </TransitionPropertyViewModelComparator>
+                        <TransitionValueNumberComparator value="4"/>
+                    </TransitionViewModelCondition>
+                </StateTransition>
+            </AnimationState>
+        </StateMachineLayer>
+    </StateMachine>
+    <LinearAnimation duration="1" name="r0" id="26:50">
+        <KeyedObject objectId="26:5">
+            <KeyedProperty propertyKey="296">
+                <KeyFrameId value="26:10" frame="0"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation duration="1" name="r1" id="26:51">
+        <KeyedObject objectId="26:5">
+            <KeyedProperty propertyKey="296">
+                <KeyFrameId value="26:11" frame="0"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation duration="1" name="r2" id="26:52">
+        <KeyedObject objectId="26:5">
+            <KeyedProperty propertyKey="296">
+                <KeyFrameId value="26:12" frame="0"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation duration="1" name="r3" id="26:53">
+        <KeyedObject objectId="26:5">
+            <KeyedProperty propertyKey="296">
+                <KeyFrameId value="26:13" frame="0"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation duration="1" name="r4" id="26:54">
+        <KeyedObject objectId="26:5">
+            <KeyedProperty propertyKey="296">
+                <KeyFrameId value="26:14" frame="0"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation duration="1" name="r5" id="26:55">
+        <KeyedObject objectId="26:5">
+            <KeyedProperty propertyKey="296">
+                <KeyFrameId value="26:15" frame="0"/>
+            </KeyedProperty>
+        </KeyedObject>
+    </LinearAnimation>
+</Artboard>
+</Rive>

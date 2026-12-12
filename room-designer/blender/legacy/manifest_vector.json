@@ -1,0 +1,562 @@
+{
+  "sofa": {
+    "id": "sofa",
+    "kind": "floor",
+    "footprint": [
+      3,
+      1
+    ],
+    "height": 0.98,
+    "base": 0.0,
+    "frames": 4,
+    "parts": [
+      "body",
+      "accent",
+      "detail"
+    ],
+    "defaults": {
+      "body": "#2F8F8A",
+      "accent": "#F4EEE4",
+      "detail": "#8A5A3C"
+    },
+    "canvas": [
+      311,
+      242
+    ],
+    "pivot": [
+      155,
+      166
+    ],
+    "paths_per_rotation": [
+      8,
+      9,
+      9,
+      8
+    ]
+  },
+  "floor_lamp": {
+    "id": "floor_lamp",
+    "kind": "floor",
+    "footprint": [
+      1,
+      1
+    ],
+    "height": 1.8,
+    "base": 0.0,
+    "frames": 4,
+    "parts": [
+      "accent",
+      "detail",
+      "glow"
+    ],
+    "defaults": {
+      "accent": "#E2B13C",
+      "detail": "#3B3D43",
+      "glow": "#FFE6A3"
+    },
+    "canvas": [
+      148,
+      227
+    ],
+    "pivot": [
+      74,
+      181
+    ],
+    "paths_per_rotation": [
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  "tv_unit": {
+    "id": "tv_unit",
+    "kind": "floor",
+    "footprint": [
+      2,
+      1
+    ],
+    "height": 1.52,
+    "base": 0.0,
+    "frames": 4,
+    "parts": [
+      "body",
+      "accent",
+      "detail",
+      "glow"
+    ],
+    "defaults": {
+      "body": "#C99A6B",
+      "accent": "#3B3D43",
+      "detail": "#8A5A3C",
+      "glow": "#2E3F66"
+    },
+    "canvas": [
+      220,
+      235
+    ],
+    "pivot": [
+      110,
+      174
+    ],
+    "paths_per_rotation": [
+      12,
+      12,
+      10,
+      10
+    ]
+  },
+  "armchair": {
+    "id": "armchair",
+    "kind": "floor",
+    "footprint": [
+      1,
+      1
+    ],
+    "height": 0.96,
+    "base": 0.0,
+    "frames": 4,
+    "parts": [
+      "body",
+      "accent",
+      "detail"
+    ],
+    "defaults": {
+      "body": "#E2B13C",
+      "accent": "#F4EEE4",
+      "detail": "#8A5A3C"
+    },
+    "canvas": [
+      167,
+      173
+    ],
+    "pivot": [
+      83,
+      127
+    ],
+    "paths_per_rotation": [
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  "bed": {
+    "id": "bed",
+    "kind": "floor",
+    "footprint": [
+      2,
+      3
+    ],
+    "height": 1.1,
+    "base": 0.0,
+    "frames": 4,
+    "parts": [
+      "body",
+      "accent",
+      "detail"
+    ],
+    "defaults": {
+      "body": "#C99A6B",
+      "accent": "#9DB592",
+      "detail": "#F7F1E6"
+    },
+    "canvas": [
+      370,
+      291
+    ],
+    "pivot": [
+      185,
+      194
+    ],
+    "paths_per_rotation": [
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  "coffee_table": {
+    "id": "coffee_table",
+    "kind": "floor",
+    "footprint": [
+      2,
+      1
+    ],
+    "height": 0.57,
+    "base": 0.0,
+    "frames": 4,
+    "parts": [
+      "body",
+      "accent",
+      "detail"
+    ],
+    "defaults": {
+      "body": "#C99A6B",
+      "accent": "#C86B4E",
+      "detail": "#8A5A3C"
+    },
+    "canvas": [
+      220,
+      162
+    ],
+    "pivot": [
+      110,
+      101
+    ],
+    "paths_per_rotation": [
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  "fridge": {
+    "id": "fridge",
+    "kind": "floor",
+    "footprint": [
+      1,
+      1
+    ],
+    "height": 1.9,
+    "base": 0.0,
+    "frames": 4,
+    "parts": [
+      "body",
+      "accent",
+      "detail"
+    ],
+    "defaults": {
+      "body": "#E4DED2",
+      "accent": "#F7F1E6",
+      "detail": "#3B3D43"
+    },
+    "canvas": [
+      152,
+      255
+    ],
+    "pivot": [
+      76,
+      209
+    ],
+    "paths_per_rotation": [
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  "bookshelf": {
+    "id": "bookshelf",
+    "kind": "floor",
+    "footprint": [
+      2,
+      1
+    ],
+    "height": 1.821,
+    "base": -0.021,
+    "frames": 4,
+    "parts": [
+      "body",
+      "accent",
+      "detail"
+    ],
+    "defaults": {
+      "body": "#C99A6B",
+      "accent": "#C86B4E",
+      "detail": "#2E3F66"
+    },
+    "canvas": [
+      229,
+      282
+    ],
+    "pivot": [
+      115,
+      219
+    ],
+    "paths_per_rotation": [
+      9,
+      9,
+      7,
+      4
+    ]
+  },
+  "wardrobe": {
+    "id": "wardrobe",
+    "kind": "floor",
+    "footprint": [
+      2,
+      1
+    ],
+    "height": 2.12,
+    "base": 0.0,
+    "frames": 4,
+    "parts": [
+      "body",
+      "accent",
+      "detail"
+    ],
+    "defaults": {
+      "body": "#E3C9A0",
+      "accent": "#F7F1E6",
+      "detail": "#8A5A3C"
+    },
+    "canvas": [
+      232,
+      309
+    ],
+    "pivot": [
+      116,
+      248
+    ],
+    "paths_per_rotation": [
+      9,
+      9,
+      8,
+      8
+    ]
+  },
+  "potted_plant": {
+    "id": "potted_plant",
+    "kind": "floor",
+    "footprint": [
+      1,
+      1
+    ],
+    "height": 1.44,
+    "base": 0.0,
+    "frames": 4,
+    "parts": [
+      "body",
+      "accent",
+      "detail"
+    ],
+    "defaults": {
+      "body": "#C86B4E",
+      "accent": "#3F6B4B",
+      "detail": "#5A4030"
+    },
+    "canvas": [
+      148,
+      197
+    ],
+    "pivot": [
+      74,
+      151
+    ],
+    "paths_per_rotation": [
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  "rug": {
+    "id": "rug",
+    "kind": "rug",
+    "footprint": [
+      3,
+      2
+    ],
+    "height": 0.05,
+    "base": 0.0,
+    "frames": 4,
+    "parts": [
+      "body",
+      "accent",
+      "detail"
+    ],
+    "defaults": {
+      "body": "#C86B4E",
+      "accent": "#F7F1E6",
+      "detail": "#E2B13C"
+    },
+    "canvas": [
+      372,
+      202
+    ],
+    "pivot": [
+      186,
+      102
+    ],
+    "paths_per_rotation": [
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  "ac_unit": {
+    "id": "ac_unit",
+    "kind": "wall",
+    "footprint": [
+      2,
+      1
+    ],
+    "height": 2.62,
+    "base": 2.24,
+    "frames": 2,
+    "parts": [
+      "body",
+      "accent",
+      "detail"
+    ],
+    "defaults": {
+      "body": "#F7F1E6",
+      "accent": "#DCD3C4",
+      "detail": "#3B3D43"
+    },
+    "canvas": [
+      172,
+      119
+    ],
+    "pivot": [
+      86,
+      264
+    ],
+    "paths_per_rotation": [
+      9,
+      9
+    ]
+  },
+  "window": {
+    "id": "window",
+    "kind": "wall",
+    "footprint": [
+      2,
+      1
+    ],
+    "height": 2.44,
+    "base": 0.7,
+    "frames": 2,
+    "parts": [
+      "body",
+      "accent",
+      "detail",
+      "glow"
+    ],
+    "defaults": {
+      "body": "#FFFFFF",
+      "accent": "#9DB592",
+      "detail": "#C99A6B",
+      "glow": "#BFE0F2"
+    },
+    "canvas": [
+      192,
+      250
+    ],
+    "pivot": [
+      96,
+      257
+    ],
+    "paths_per_rotation": [
+      10,
+      11
+    ]
+  },
+  "picture": {
+    "id": "picture",
+    "kind": "wall",
+    "footprint": [
+      1,
+      1
+    ],
+    "height": 1.86,
+    "base": 1.3,
+    "frames": 2,
+    "parts": [
+      "body",
+      "accent",
+      "detail"
+    ],
+    "defaults": {
+      "body": "#3B3D43",
+      "accent": "#E3C9A0",
+      "detail": "#C86B4E"
+    },
+    "canvas": [
+      87,
+      103
+    ],
+    "pivot": [
+      43,
+      187
+    ],
+    "paths_per_rotation": [
+      9,
+      9
+    ]
+  },
+  "wall_lamp": {
+    "id": "wall_lamp",
+    "kind": "wall",
+    "footprint": [
+      1,
+      1
+    ],
+    "height": 2.08,
+    "base": 1.66,
+    "frames": 2,
+    "parts": [
+      "accent",
+      "detail",
+      "glow"
+    ],
+    "defaults": {
+      "accent": "#E2B13C",
+      "detail": "#3B3D43",
+      "glow": "#FFE6A3"
+    },
+    "canvas": [
+      112,
+      69
+    ],
+    "pivot": [
+      56,
+      191
+    ],
+    "paths_per_rotation": [
+      8,
+      8
+    ]
+  },
+  "ceiling_fan": {
+    "id": "ceiling_fan",
+    "kind": "ceiling",
+    "footprint": [
+      1,
+      1
+    ],
+    "height": 3.0,
+    "base": 2.36,
+    "frames": 6,
+    "parts": [
+      "body",
+      "accent",
+      "detail",
+      "glow"
+    ],
+    "defaults": {
+      "body": "#F7F1E6",
+      "accent": "#C99A6B",
+      "detail": "#3B3D43",
+      "glow": "#FFE6A3"
+    },
+    "canvas": [
+      202,
+      121
+    ],
+    "pivot": [
+      101,
+      279
+    ],
+    "paths_per_rotation": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ]
+  }
+}
