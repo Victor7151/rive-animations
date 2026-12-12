@@ -2,6 +2,11 @@
 
 Decisions, Rive limitations met on the way, and the fallbacks chosen.
 
+Published: https://room-designer-nea5ku.rive.to (Rive web page, workspace
+Johnmark3D; free plan, so it expires 15 Dec 2026 and shows the Rive splash).
+On the site: `/room` once PR #8 is merged. The hosted page keeps no state,
+so save and share work only on the site.
+
 ## Pipeline (rendered, since the realism pass)
 
 The furniture and the room shell are rendered in Blender (Cycles) and drawn
